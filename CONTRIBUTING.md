@@ -8,7 +8,7 @@
 
 ## Deploys
 
-sweepframe.dev deploys through Cloudflare Pages' Git integration: production from `main`, previews from every other branch. Build command `pnpm site`, output `dist/site`.
+sweepframe.dev is a static-assets Worker (`wrangler.jsonc`) deployed by Cloudflare Workers Builds: production from `main`, preview versions from other branches. Build command `pnpm site`, deploy command `npx wrangler deploy`.
 
 ## Secrets
 
