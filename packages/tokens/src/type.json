@@ -1,0 +1,12 @@
+{
+  "font": {
+    "family": { "$type": "fontFamily", "$value": ["Antonio", "Arial Narrow", "sans-serif"] },
+    "size": {
+      "sm": { "$type": "dimension", "$value": "0.875rem" },
+      "md": { "$type": "dimension", "$value": "1rem" },
+      "lg": { "$type": "dimension", "$value": "1.25rem" },
+      "xl": { "$type": "dimension", "$value": "2rem" }
+    },
+    "tracking": { "$type": "dimension", "$value": "0.05em" }
+  }
+}

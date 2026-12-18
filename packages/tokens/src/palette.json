@@ -1,0 +1,17 @@
+{
+  "ref": {
+    "$description": "Reference palette. Components never use these directly; system roles point at them. Values are placeholders until the design grammar lands.",
+    "black": { "$type": "color", "$value": "#000000" },
+    "ivory": { "$type": "color", "$value": "#f5f0e6" },
+    "orange": {
+      "400": { "$type": "color", "$value": "#ff9c3a" },
+      "600": { "$type": "color", "$value": "#d97a1c" }
+    },
+    "tan": { "300": { "$type": "color", "$value": "#ffcc99" } },
+    "lilac": { "300": { "$type": "color", "$value": "#cc99ff" } },
+    "periwinkle": { "300": { "$type": "color", "$value": "#9999ff" } },
+    "gold": { "300": { "$type": "color", "$value": "#ffcc33" } },
+    "red": { "400": { "$type": "color", "$value": "#ff5544" } },
+    "gray": { "400": { "$type": "color", "$value": "#9a9aa8" } }
+  }
+}

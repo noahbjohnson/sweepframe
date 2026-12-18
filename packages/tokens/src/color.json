@@ -1,0 +1,21 @@
+{
+  "color": {
+    "surface": { "$type": "color", "$value": "{ref.black}" },
+    "on-surface": { "$type": "color", "$value": "{ref.ivory}" },
+    "primary": { "$type": "color", "$value": "{ref.orange.400}" },
+    "on-primary": { "$type": "color", "$value": "{ref.black}" },
+    "secondary": { "$type": "color", "$value": "{ref.tan.300}" },
+    "on-secondary": { "$type": "color", "$value": "{ref.black}" },
+    "tertiary": { "$type": "color", "$value": "{ref.lilac.300}" },
+    "on-tertiary": { "$type": "color", "$value": "{ref.black}" },
+    "accent": { "$type": "color", "$value": "{ref.periwinkle.300}" },
+    "on-accent": { "$type": "color", "$value": "{ref.black}" },
+    "caution": { "$type": "color", "$value": "{ref.gold.300}" },
+    "on-caution": { "$type": "color", "$value": "{ref.black}" },
+    "alert": { "$type": "color", "$value": "{ref.red.400}" },
+    "on-alert": { "$type": "color", "$value": "{ref.black}" },
+    "neutral": { "$type": "color", "$value": "{ref.gray.400}" },
+    "on-neutral": { "$type": "color", "$value": "{ref.black}" },
+    "focus": { "$type": "color", "$value": "{ref.ivory}" }
+  }
+}

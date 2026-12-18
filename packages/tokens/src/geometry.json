@@ -1,0 +1,12 @@
+{
+  "geometry": {
+    "$description": "Frame geometry. Placeholders until the elbow spike and design grammar settle the ratios.",
+    "bar-thickness": { "$type": "dimension", "$value": "1.5rem" },
+    "sidebar-width": { "$type": "dimension", "$value": "9rem" },
+    "elbow-outer-radius": { "$type": "dimension", "$value": "3rem" },
+    "elbow-inner-radius": { "$type": "dimension", "$value": "1.5rem" },
+    "segment-gap": { "$type": "dimension", "$value": "0.25rem" },
+    "pill-radius": { "$type": "dimension", "$value": "999px" },
+    "target-min": { "$type": "dimension", "$value": "24px" }
+  }
+}

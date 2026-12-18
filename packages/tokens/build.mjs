@@ -1,23 +1,47 @@
-// M0 placeholder build. M1 replaces this with Style Dictionary.
-import { mkdir, readFile, writeFile } from 'node:fs/promises';
+import StyleDictionary from 'style-dictionary';
+import { formattedVariables } from 'style-dictionary/utils';
 
-const source = JSON.parse(await readFile(new URL('./src/tokens.json', import.meta.url), 'utf8'));
+StyleDictionary.registerFormat({
+  name: 'sweepframe/css-layer',
+  format: ({ dictionary, options }) => {
+    const vars = formattedVariables({
+      format: 'css',
+      dictionary,
+      outputReferences: options.outputReferences,
+      usesDtcg: true,
+      formatting: { indentation: '    ' },
+    });
+    return `@layer sf.tokens {\n  :root {\n${vars}\n  }\n}\n`;
+  },
+});
 
-export function flatten(tree, prefix = []) {
-  return Object.entries(tree).flatMap(([key, node]) =>
-    node && typeof node === 'object' && '$value' in node
-      ? [[[...prefix, key].join('-'), node.$value]]
-      : flatten(node, [...prefix, key]),
-  );
-}
+const sd = new StyleDictionary({
+  source: ['src/**/*.json'],
+  usesDtcg: true,
+  log: { verbosity: 'default' },
+  platforms: {
+    css: {
+      transformGroup: 'css',
+      prefix: 'sf',
+      buildPath: 'dist/',
+      files: [
+        {
+          destination: 'tokens.css',
+          format: 'sweepframe/css-layer',
+          options: { outputReferences: true },
+        },
+      ],
+    },
+    js: {
+      transformGroup: 'js',
+      buildPath: 'dist/',
+      files: [
+        { destination: 'tokens.js', format: 'javascript/es6' },
+        { destination: 'tokens.json', format: 'json/nested' },
+      ],
+    },
+  },
+});
 
-const vars = flatten(source).map(([name, value]) => `  --sf-${name}: ${value};`);
-const css = `@layer sf.tokens {\n  :root {\n${vars.map((v) => `  ${v}`).join('\n')}\n  }\n}\n`;
-
-await mkdir(new URL('./dist/', import.meta.url), { recursive: true });
-await writeFile(new URL('./dist/tokens.css', import.meta.url), css);
-await writeFile(
-  new URL('./dist/tokens.json', import.meta.url),
-  `${JSON.stringify(source, null, 2)}\n`,
-);
-console.log(`tokens: wrote ${vars.length} custom properties`);
+await sd.cleanAllPlatforms();
+await sd.buildAllPlatforms();
