@@ -24,7 +24,7 @@ test:
 site: install
 	pnpm site
 
-dev:
+dev: install
 	pnpm dev
 
 release: install
