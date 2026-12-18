@@ -1,0 +1,85 @@
+.demo-spike {
+  margin: 0;
+  padding: var(--sf-space-8);
+  line-height: 1.5;
+}
+
+.demo-spike p {
+  max-inline-size: 70ch;
+}
+
+.demo-controls {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(16rem, 1fr));
+  gap: var(--sf-space-3) var(--sf-space-8);
+  margin-block: var(--sf-space-6);
+}
+
+.demo-controls label {
+  display: flex;
+  align-items: center;
+  gap: var(--sf-space-2);
+}
+
+.demo-controls input[type="range"] {
+  flex: 1;
+  min-block-size: var(--sf-geometry-target-min);
+}
+
+.demo-ratios {
+  color: var(--sf-color-secondary);
+}
+
+.demo-compare {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--sf-space-6);
+}
+
+.demo-matrix {
+  display: grid;
+  grid-template-columns: repeat(3, max-content);
+  align-items: start;
+  gap: var(--sf-space-6);
+}
+
+.demo-figure {
+  margin: 0;
+}
+
+.demo-figure figcaption {
+  margin-block-start: var(--sf-space-2);
+  font-size: var(--sf-font-size-sm);
+  color: var(--sf-color-neutral);
+}
+
+.demo-stage {
+  inline-size: max-content;
+}
+
+.demo-elbow-css {
+  background: var(--sf-color-primary);
+  border-start-start-radius: min(var(--sf-spike-outer), calc(var(--sf-spike-bar) + var(--sf-spike-inner)), calc(var(--sf-spike-side) + var(--sf-spike-inner)));
+  mask:
+    linear-gradient(black 0 0) top left / 100% var(--sf-spike-bar) no-repeat,
+    linear-gradient(black 0 0) top left / var(--sf-spike-side) 100% no-repeat,
+    radial-gradient(circle at 100% 100%, transparent calc(var(--sf-spike-inner) - 0.5px), black var(--sf-spike-inner))
+      var(--sf-spike-side) var(--sf-spike-bar) / var(--sf-spike-inner) var(--sf-spike-inner) no-repeat;
+}
+
+.demo-elbow-svg {
+  display: block;
+  fill: var(--sf-color-primary);
+}
+
+.demo-overlay {
+  position: relative;
+  isolation: isolate;
+  background: var(--sf-color-surface);
+}
+
+.demo-overlay .demo-elbow-svg {
+  position: absolute;
+  inset: 0;
+  mix-blend-mode: difference;
+}

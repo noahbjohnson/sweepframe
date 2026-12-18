@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Elbow spike</title>
+    <script type="module" src="/elbow-spike.js"></script>
+  </head>
+  <body class="sf-root demo-spike">
+    <h1>Elbow spike</h1>
+    <p>
+      Draws the same elbow two ways: one element with a CSS mask, and an inline SVG path. Overlay
+      mode stacks them with a difference blend, so any pixel that differs shows as color and a
+      perfect match is black.
+    </p>
+
+    <form class="demo-controls" id="controls">
+      <label>Bar thickness <input type="range" name="bar" min="8" max="64" value="24" /> <output></output></label>
+      <label>Sidebar width <input type="range" name="side" min="48" max="240" value="144" /> <output></output></label>
+      <label>Outer radius <input type="range" name="outer" min="0" max="160" value="48" /> <output></output></label>
+      <label>Inner radius <input type="range" name="inner" min="0" max="96" value="24" /> <output></output></label>
+      <label>Zoom <input type="range" name="zoom" min="1" max="3" step="0.25" value="1" /> <output></output></label>
+      <label><input type="checkbox" name="overlay" /> Overlay with difference blend</label>
+    </form>
+    <p class="demo-ratios" id="ratios"></p>
+
+    <section class="demo-compare" id="live" aria-label="Live comparison"></section>
+
+    <h2>Preset matrix</h2>
+    <p>Inner to outer radius ratio across columns, bar to sidebar ratio across rows, each at three zoom levels to expose subpixel seams.</p>
+    <section class="demo-matrix" id="matrix" aria-label="Preset matrix"></section>
+  </body>
+</html>
