@@ -10,7 +10,9 @@
   "exports": {
     "./tokens.css": "./dist/tokens.css",
     "./tokens.json": "./dist/tokens.json",
-    "./tokens.js": "./dist/tokens.js"
+    "./tokens.js": "./dist/tokens.js",
+    "./era-late.json": "./dist/era-late.json",
+    "./era-early.json": "./dist/era-early.json"
   },
   "scripts": {
     "build": "node build.mjs",

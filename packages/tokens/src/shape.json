@@ -1,0 +1,6 @@
+{
+  "shape": {
+    "pill-radius": { "$type": "dimension", "$value": "999px" },
+    "target-min": { "$type": "dimension", "$value": "24px" }
+  }
+}

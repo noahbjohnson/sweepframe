@@ -13,7 +13,8 @@ const targets = browserslistToTargets(
 
 const tokens = await readFile(require.resolve('@sweepframe/tokens/tokens.css'), 'utf8');
 const layers = await readFile(new URL('./src/index.css', import.meta.url), 'utf8');
-const source = Buffer.from(`${layers}\n${tokens}`);
+const geometry = await readFile(new URL('./src/geometry.css', import.meta.url), 'utf8');
+const source = Buffer.from(`${layers}\n${tokens}\n${geometry}`);
 
 await mkdir(new URL('./dist/', import.meta.url), { recursive: true });
 for (const [file, minify] of [

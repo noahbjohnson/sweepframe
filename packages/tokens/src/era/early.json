@@ -1,0 +1,23 @@
+{
+  "geometry": {
+    "$description": "Earlier television era. Ratios from the design grammar (draft 1, midpoints).",
+    "control-height": {
+      "$type": "dimension",
+      "$value": "1.5rem",
+      "$description": "U. Never below 24px (WCAG 2.5.8)."
+    },
+    "bar-ratio": { "$type": "number", "$value": 1.1, "$description": "U / B (G1: about 1.1)" },
+    "sidebar-ratio": {
+      "$type": "number",
+      "$value": 2.5,
+      "$description": "w / t for frame elbows (G5: 2.2 to 2.8)"
+    },
+    "outer-ratio": {
+      "$type": "number",
+      "$value": 1.875,
+      "$description": "R / t, from R = 0.75 w (G6: 0.5 to 1.0 w)"
+    },
+    "inner-ratio": { "$type": "number", "$value": 0.45, "$description": "r / R (G7: about 0.45)" },
+    "gap-ratio": { "$type": "number", "$value": 0.25, "$description": "g / U (G2: 0.2 to 0.4)" }
+  }
+}

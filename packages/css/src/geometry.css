@@ -1,0 +1,15 @@
+/*
+ * Frame geometry derived from the era ratio tokens. Declared on every element that sets an
+ * era so nested eras recompute instead of inheriting the outer era's resolved lengths.
+ */
+@layer sf.tokens {
+  :root,
+  [data-sf-era] {
+    --sf-control-height: max(var(--sf-geometry-control-height), var(--sf-shape-target-min));
+    --sf-bar-thickness: calc(var(--sf-control-height) / var(--sf-geometry-bar-ratio));
+    --sf-sidebar-width: calc(var(--sf-bar-thickness) * var(--sf-geometry-sidebar-ratio));
+    --sf-elbow-outer-radius: calc(var(--sf-bar-thickness) * var(--sf-geometry-outer-ratio));
+    --sf-elbow-inner-radius: calc(var(--sf-elbow-outer-radius) * var(--sf-geometry-inner-ratio));
+    --sf-segment-gap: calc(var(--sf-control-height) * var(--sf-geometry-gap-ratio));
+  }
+}

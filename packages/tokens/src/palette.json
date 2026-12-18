@@ -1,17 +1,21 @@
 {
   "ref": {
-    "$description": "Reference palette. Components never use these directly; system roles point at them. Values are placeholders until the design grammar lands.",
+    "$description": "Reference palette for the classic theme (later television era). Hues follow the grammar's three families (C2); values are Sweepframe's own picks, checked for contrast in CI.",
     "black": { "$type": "color", "$value": "#000000" },
     "ivory": { "$type": "color", "$value": "#f5f0e6" },
-    "orange": {
-      "400": { "$type": "color", "$value": "#ff9c3a" },
-      "600": { "$type": "color", "$value": "#d97a1c" }
+    "orange": { "$type": "color", "$value": "#ff9933" },
+    "tan": { "$type": "color", "$value": "#ffcc99" },
+    "peach": { "$type": "color", "$value": "#ff9966" },
+    "gold": { "$type": "color", "$value": "#ffbb33" },
+    "lilac": { "$type": "color", "$value": "#cc99ff" },
+    "mauve": {
+      "$type": "color",
+      "$value": "#cc6699",
+      "$description": "Darker tier (C5). Decorative fills only, never behind text."
     },
-    "tan": { "300": { "$type": "color", "$value": "#ffcc99" } },
-    "lilac": { "300": { "$type": "color", "$value": "#cc99ff" } },
-    "periwinkle": { "300": { "$type": "color", "$value": "#9999ff" } },
-    "gold": { "300": { "$type": "color", "$value": "#ffcc33" } },
-    "red": { "400": { "$type": "color", "$value": "#ff5544" } },
-    "gray": { "400": { "$type": "color", "$value": "#9a9aa8" } }
+    "periwinkle": { "$type": "color", "$value": "#9999ff" },
+    "frost": { "$type": "color", "$value": "#dde4f0" },
+    "red": { "$type": "color", "$value": "#ff6655" },
+    "yellow": { "$type": "color", "$value": "#ffe066" }
   }
 }
