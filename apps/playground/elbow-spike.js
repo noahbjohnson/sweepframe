@@ -1,5 +1,7 @@
 import '@sweepframe/css';
 import './elbow-spike.css';
+import early from '@sweepframe/tokens/era-early.json';
+import late from '@sweepframe/tokens/era-late.json';
 
 const W = 320;
 const H = 200;
@@ -105,6 +107,28 @@ function renderMatrix() {
       }
     }
   }
+}
+
+// Presets come straight from the era tokens, at a 24px control height.
+function applyPreset({ geometry: g }) {
+  const form = document.getElementById('controls');
+  const control = 24;
+  const bar = control / g['bar-ratio'];
+  const outer = bar * g['outer-ratio'];
+  const values = {
+    bar: Math.round(bar),
+    side: Math.round(bar * g['sidebar-ratio']),
+    outer: Math.round(outer),
+    inner: Math.round(outer * g['inner-ratio']),
+  };
+  for (const [name, value] of Object.entries(values)) form.elements[name].value = value;
+  renderLive();
+}
+
+for (const button of document.querySelectorAll('[data-era]')) {
+  button.addEventListener('click', () =>
+    applyPreset(button.dataset.era === 'early' ? early : late),
+  );
 }
 
 document.getElementById('controls').addEventListener('input', renderLive);

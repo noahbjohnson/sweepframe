@@ -44,6 +44,9 @@ importers:
       '@sweepframe/elements':
         specifier: workspace:*
         version: link:../../packages/elements
+      '@sweepframe/tokens':
+        specifier: workspace:*
+        version: link:../../packages/tokens
 
   packages/css:
     dependencies:

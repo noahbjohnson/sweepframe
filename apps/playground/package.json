@@ -9,6 +9,7 @@
   },
   "dependencies": {
     "@sweepframe/css": "workspace:*",
-    "@sweepframe/elements": "workspace:*"
+    "@sweepframe/elements": "workspace:*",
+    "@sweepframe/tokens": "workspace:*"
   }
 }

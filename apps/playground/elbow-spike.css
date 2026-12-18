@@ -26,6 +26,40 @@
   min-block-size: var(--sf-geometry-target-min);
 }
 
+.demo-presets {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--sf-space-3);
+  margin: var(--sf-space-6) 0 0;
+  padding: 0;
+  border: 0;
+}
+
+.demo-presets legend {
+  float: inline-start;
+  margin-inline-end: var(--sf-space-3);
+  color: var(--sf-color-neutral);
+}
+
+.demo-presets button {
+  min-block-size: var(--sf-control-height);
+  padding-inline: var(--sf-space-4);
+  border: 0;
+  border-radius: var(--sf-shape-pill-radius);
+  background: var(--sf-color-secondary);
+  color: var(--sf-color-on-secondary);
+  font: inherit;
+  text-transform: uppercase;
+  letter-spacing: var(--sf-font-tracking);
+  cursor: pointer;
+}
+
+.demo-presets button:focus-visible {
+  outline: 2px solid var(--sf-color-focus);
+  outline-offset: 3px;
+}
+
 .demo-ratios {
   color: var(--sf-color-secondary);
 }
