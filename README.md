@@ -25,7 +25,7 @@ make site      # build sweepframe.dev into dist/site
 
 ## Homage
 
-Sweepframe is an homage to Star Trek's Okudagrams and to the work of Michael and Denise Okuda. All code, artwork and sounds in this project are original.
+Sweepframe is an homage to Star Trek's Okudagrams and to the people who made them: Michael and Denise Okuda, who designed the panels and signage, and production designers Herman Zimmerman and Richard James, under whose supervision that work was done. All code, artwork and sounds in this project are original.
 
 Sweepframe is not affiliated with or endorsed by Paramount or CBS. Star Trek is a trademark of its respective owners.
 
