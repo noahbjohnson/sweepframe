@@ -9,12 +9,17 @@
   ],
   "exports": {
     ".": "./dist/sweepframe.css",
-    "./sweepframe.css": "./dist/sweepframe.css"
+    "./sweepframe.css": "./dist/sweepframe.css",
+    "./sweepframe.min.css": "./dist/sweepframe.min.css"
   },
   "scripts": {
     "build": "node build.mjs"
   },
   "dependencies": {
     "@sweepframe/tokens": "workspace:*"
+  },
+  "devDependencies": {
+    "browserslist": "^4.29.6",
+    "lightningcss": "^1.33.0"
   }
 }
