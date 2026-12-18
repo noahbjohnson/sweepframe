@@ -14,7 +14,7 @@ A web UI library of CSS and web components inspired by the displays of Star Trek
 
 ## Development
 
-Requires Node 22+ and pnpm 10.
+Requires Node 26+ and pnpm 10.
 
 ```sh
 make install   # install dependencies
