@@ -1,0 +1,20 @@
+{
+  "name": "@sweepframe/css",
+  "version": "0.0.0",
+  "description": "Pure CSS layer for Sweepframe",
+  "license": "MIT",
+  "type": "module",
+  "files": [
+    "dist"
+  ],
+  "exports": {
+    ".": "./dist/sweepframe.css",
+    "./sweepframe.css": "./dist/sweepframe.css"
+  },
+  "scripts": {
+    "build": "node build.mjs"
+  },
+  "dependencies": {
+    "@sweepframe/tokens": "workspace:*"
+  }
+}

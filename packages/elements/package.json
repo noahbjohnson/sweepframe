@@ -1,0 +1,23 @@
+{
+  "name": "@sweepframe/elements",
+  "version": "0.0.0",
+  "description": "Sweepframe web components",
+  "license": "MIT",
+  "type": "module",
+  "files": [
+    "dist"
+  ],
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    }
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit"
+  },
+  "dependencies": {
+    "@sweepframe/css": "workspace:*"
+  }
+}
