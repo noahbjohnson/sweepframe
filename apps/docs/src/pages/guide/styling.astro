@@ -1,0 +1,41 @@
+---
+import * as code from '../../data/guide-snippets';
+import Guide from '../../layouts/Guide.astro';
+---
+
+<Guide section="styling" description="Using Sweepframe's CSS without JavaScript, and changing its colors.">
+    <h2 id="css">Use the CSS without JavaScript</h2>
+    <p>
+      If you can't or don't want to run JavaScript, <code>@sweepframe/css</code> gives you the
+      same shapes as classes on ordinary HTML. Pills, blocks, bars, elbows, panels and the
+      frame layout are all available this way.
+    </p>
+    <pre tabindex="0"><code>{code.cssOnly}</code></pre>
+    <p>
+      The classes only handle appearance. Behavior that the elements add, such as arrow keys
+      in a group or the tabs pattern, is yours to provide when you use the classes alone. The
+      <a href="/storybook/?path=/story/css-frame--single">CSS frame story</a> shows the full
+      markup of a frame built from classes.
+    </p>
+
+    <h2 id="colors">Change the colors</h2>
+    <p>
+      Start by picking one of the <a href="/themes/">seven themes</a>. Themes and frames can
+      be nested, so one section of a page can look different from the rest. Add
+      <code>sf-root</code> to the nested element so it takes the theme's background too:
+    </p>
+    <pre tabindex="0"><code>{code.nested}</code></pre>
+    <p>
+      Every color is a CSS custom property, so you can also override single roles or build a
+      palette of your own. A few elements have their own properties as well, such as
+      <code>--sf-frame-color</code> for the frame and <code>--sf-panel-color</code> for a
+      panel's bracket.
+    </p>
+    <pre tabindex="0"><code>{code.custom}</code></pre>
+    <p>
+      If you change colors, check the contrast yourself. Text and labels are drawn in the
+      surface color on top of each role color, so every role color needs at least 4.5:1
+      against the background to stay readable. The built-in themes are tested for this; your
+      own colors are not.
+    </p>
+</Guide>

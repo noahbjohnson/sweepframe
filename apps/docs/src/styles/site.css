@@ -124,3 +124,24 @@ body {
   padding: 1rem;
   border: 1px solid color-mix(in srgb, var(--sf-color-on-surface) 25%, var(--sf-color-surface));
 }
+
+.docs-subnav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--sf-segment-gap);
+  margin-block-end: 1.5rem;
+}
+
+/* The current guide page: a different color and a bar beneath, so it is not color alone. */
+.docs-subnav a[aria-current] {
+  background: var(--sf-color-primary);
+  box-shadow: 0 0.4rem 0 var(--sf-color-surface), 0 0.6rem 0 var(--sf-color-primary);
+}
+
+.docs-next {
+  margin-block-start: 2.5rem;
+}
+
+.docs-framework-tabs {
+  margin-block: 1rem;
+}

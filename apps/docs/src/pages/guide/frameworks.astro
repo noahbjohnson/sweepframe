@@ -1,0 +1,84 @@
+---
+import * as code from '../../data/guide-snippets';
+import Guide from '../../layouts/Guide.astro';
+---
+
+<Guide
+  section="frameworks"
+  description="Using Sweepframe with React, Vue, Svelte, Angular, Solid and Preact."
+>
+    <h2 id="frameworks">Use it with a framework</h2>
+    <p>
+      The elements are standard custom elements, so they work in plain HTML and in any
+      framework. React, Vue, Svelte, Solid and Preact each get typed props and events,
+      generated from the same description of the elements, so they always match. Pick your
+      framework:
+    </p>
+    <sf-tabs label="Framework" orientation="horizontal" class="docs-framework-tabs">
+      <sf-tab>React</sf-tab>
+      <sf-tab>Vue</sf-tab>
+      <sf-tab>Svelte</sf-tab>
+      <sf-tab>Angular</sf-tab>
+      <sf-tab>Solid</sf-tab>
+      <sf-tab>Preact</sf-tab>
+      <sf-tab-panel>
+    <p>
+      Install <code>@sweepframe/react</code> and import components
+      instead of writing tags. Props are typed, events arrive as handler props such as
+      <code>onChange</code> and <code>onSfChange</code>, and importing a component registers
+      its element for you. The package works with React 18 and 19 and with server rendering.
+    </p>
+    <pre tabindex="0"><code>{code.react}</code></pre>
+      </sf-tab-panel>
+      <sf-tab-panel>
+    <p>
+      Vue uses the tags directly. Tell the compiler that
+      <code>sf-</code> tags are custom elements, and add the type declarations so templates
+      are checked:
+    </p>
+    <pre tabindex="0"><code>{code.vue}</code></pre>
+    <pre tabindex="0"><code>{code.vueTemplate}</code></pre>
+      </sf-tab-panel>
+      <sf-tab-panel>
+    <p>
+      Svelte also uses the tags directly and needs no configuration.
+      Add <code>"@sweepframe/elements/svelte"</code> to the <code>types</code> in your
+      tsconfig for typed attributes and events.
+    </p>
+    <pre tabindex="0"><code>{code.svelte}</code></pre>
+      </sf-tab-panel>
+      <sf-tab-panel>
+    <p>
+      Angular uses the tags directly once a component lists
+      <code>CUSTOM_ELEMENTS_SCHEMA</code>. Bind properties with square brackets and events
+      with parentheses, as for any element. The schema turns off Angular's checking for
+      these tags, so there are no template types, and <code>ngModel</code> does not bind to
+      <code>sf-toggle</code>; use the <code>checked</code> property and the
+      <code>change</code> event as shown.
+    </p>
+    <pre tabindex="0"><code>{code.angular}</code></pre>
+      </sf-tab-panel>
+      <sf-tab-panel>
+    <p>
+      Solid uses the tags directly. For typed JSX in Solid 2, add
+      <code>"@sweepframe/elements/solid"</code> to the <code>types</code> in your tsconfig.
+      Custom events are written as <code>on</code> plus the event name with a capital first
+      letter, so <code>sf-change</code> becomes <code>onSf-change</code>.
+    </p>
+    <pre tabindex="0"><code>{code.solid}</code></pre>
+      </sf-tab-panel>
+      <sf-tab-panel>
+    <p>
+      Preact also uses the tags directly. Add
+      <code>"@sweepframe/elements/preact"</code> to the <code>types</code> for typed JSX. The
+      tabs event is written <code>onsf-change</code>.
+    </p>
+    <pre tabindex="0"><code>{code.preact}</code></pre>
+      </sf-tab-panel>
+    </sf-tabs>
+    <p>
+      For server-rendered pages in any framework, the tags can be in the HTML from the start.
+      They show their content right away and gain their full look as soon as the script has
+      loaded. This site is built that way.
+    </p>
+</Guide>

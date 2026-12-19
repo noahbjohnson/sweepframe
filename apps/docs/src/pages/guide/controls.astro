@@ -1,0 +1,92 @@
+---
+import * as code from '../../data/guide-snippets';
+import Guide from '../../layouts/Guide.astro';
+---
+
+<Guide section="controls" description="Buttons, forms, tabs, panels and readouts in Sweepframe.">
+    <h2 id="buttons">Add buttons</h2>
+    <p>
+      <code>sf-button</code> is a pill button. Its <code>tone</code> attribute picks one of the
+      role colors: <code>primary</code>, <code>secondary</code>, <code>tertiary</code>,
+      <code>accent</code>, <code>neutral</code>, <code>alert</code> or <code>caution</code>.
+      The <code>cap</code> attribute controls which ends are round, so buttons can sit flush
+      against each other.
+    </p>
+    <pre tabindex="0"><code>{code.buttons}</code></pre>
+    <div class="docs-controls docs-example">
+      <sf-button tone="primary">Engage</sf-button>
+      <sf-button tone="secondary" disabled>Hold</sf-button>
+      <sf-button-group label="Helm" orientation="horizontal">
+        <sf-button>Scan</sf-button>
+        <sf-button tone="secondary">Route</sf-button>
+        <sf-button tone="primary">Engage</sf-button>
+      </sf-button-group>
+    </div>
+    <p>
+      When several buttons belong together, wrap them in <code>sf-button-group</code> and give
+      it a <code>label</code>. The group then takes a single Tab stop, and the arrow keys move
+      between its buttons, which is much quicker for keyboard users than tabbing through a
+      long column of controls.
+    </p>
+
+    <h2 id="forms">Use them in forms</h2>
+    <p>
+      Buttons and toggles take part in ordinary HTML forms. A button with
+      <code>type="submit"</code> submits the form it sits in, and a toggle with a
+      <code>name</code> sends its value when it is on, exactly like a checkbox.
+    </p>
+    <pre tabindex="0"><code>{code.form}</code></pre>
+    <p>
+      A toggle always shows the word "on" or "off" beside its label, so its state is readable
+      without relying on color. You can change the words with <code>on-label</code> and
+      <code>off-label</code>, and listen for the <code>change</code> event to react when the
+      user flips it.
+    </p>
+
+    <h2 id="tabs">Switch views with tabs</h2>
+    <p>
+      Put <code>sf-tab</code> and <code>sf-tab-panel</code> elements inside
+      <code>sf-tabs</code>, in matching order. The first tab shows the first panel, and so on.
+      Tabs are vertical by default, like a side arm; set
+      <code>orientation="horizontal"</code> for a row.
+    </p>
+    <pre tabindex="0"><code>{code.tabs}</code></pre>
+    <div class="docs-example">
+      <sf-tabs label="Sections">
+        <sf-tab>Systems</sf-tab>
+        <sf-tab>Sensors</sf-tab>
+        <sf-tab-panel>All systems nominal.</sf-tab-panel>
+        <sf-tab-panel>Twelve sensors active.</sf-tab-panel>
+      </sf-tabs>
+    </div>
+    <p>
+      The <code>selected</code> attribute holds the index of the open tab, and the element
+      fires <code>sf-change</code> whenever it changes:
+    </p>
+    <pre tabindex="0"><code>{code.tabsEvent}</code></pre>
+
+    <h2 id="panels">Group content in panels</h2>
+    <p>
+      <code>sf-panel</code> draws a bracket around a group of controls and gives it a heading.
+      With <code>collapsible</code>, the heading becomes a button that shows and hides the
+      body. <code>sf-readout</code> shows a number in large figures; with
+      <code>count-up</code> it counts to each new value, and with <code>live</code> screen
+      readers hear the final value.
+    </p>
+    <pre tabindex="0"><code>{code.panels}</code></pre>
+    <div class="docs-example">
+      <sf-panel heading="Status" collapsible>
+        <div class="docs-controls">
+          <sf-readout value="47" label="Systems"></sf-readout>
+          <sf-readout value="1048" label="Warp field"></sf-readout>
+        </div>
+      </sf-panel>
+    </div>
+    <h2 id="together">See them together</h2>
+    <p>
+      Storybook has full pages built from these pieces:
+      a <a href="/storybook/?path=/story/compositions-console--tabbed-sections">frame with tabbed sections</a>,
+      a <a href="/storybook/?path=/story/compositions-console--settings-form">settings form</a> and
+      a <a href="/storybook/?path=/story/compositions-console--console">console</a>.
+    </p>
+</Guide>

@@ -1,0 +1,45 @@
+---
+import * as code from '../../data/guide-snippets';
+import Guide from '../../layouts/Guide.astro';
+---
+
+<Guide section="frame" description="How to build a page with Sweepframe, starting with the frame.">
+    <p>
+      This guide walks through building a page with Sweepframe, one topic per page. It
+      assumes you have installed the packages and called <code>defineSweepframe()</code>, as
+      shown on the <a href="/">start page</a>.
+    </p>
+
+    <h2 id="frame">Build the frame</h2>
+    <p>
+      A page starts with <code>sf-root</code> on the body, which sets the background, the text
+      color and the font. Inside it, <code>sf-frame</code> draws the side arm, the two elbows
+      and the header and footer bars, and puts your content in the middle.
+    </p>
+    <pre tabindex="0"><code>{code.frame}</code></pre>
+    <p>The frame fills its named slots like this:</p>
+    <ul>
+      <li><code>title</code> is the heading at the end of the header bar.</li>
+      <li>
+        <code>nav</code> holds the items of the side arm. Links with the
+        <code>sf-block</code> class become its colored segments, and a role class such as
+        <code>sf-role-secondary</code> picks each segment's color.
+      </li>
+      <li>
+        <code>header</code> and <code>footer</code> take extra bar segments, if you want more
+        color in the bars.
+      </li>
+      <li>Everything else becomes the content.</li>
+    </ul>
+    <p>
+      An item with <code>sf-frame__spacer</code> stretches to fill the leftover height of the
+      side arm, which is how the consoles get their one tall block. Mark the link for the
+      current page with <code>aria-current="page"</code> and it gets a notch on its inner edge.
+      The <code>landmarks</code> attribute turns the header bar and the side arm into page
+      landmarks, which you want when the frame is the main layout of the page.
+    </p>
+    <p>
+      On screens narrower than 36rem, the side arm turns into a rail above the content and the
+      elbows shrink to caps. You don't need to do anything for this.
+    </p>
+</Guide>

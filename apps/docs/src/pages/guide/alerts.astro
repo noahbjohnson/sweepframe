@@ -1,0 +1,30 @@
+---
+import * as code from '../../data/guide-snippets';
+import Guide from '../../layouts/Guide.astro';
+---
+
+<Guide section="alerts" description="Alert banners and alert frame colors in Sweepframe.">
+    <h2 id="alerts">Raise an alert</h2>
+    <p>
+      <code>sf-alert</code> shows a banner for a red, yellow or blue alert. Each level has its
+      own pattern as well as its own color, and you can replace the default label with your
+      own text. Screen readers announce red and blue alerts the moment they appear, and yellow
+      alerts at the next pause, so add the element to the page when the alert starts instead
+      of keeping it there hidden.
+    </p>
+    <pre tabindex="0"><code>{code.alerts}</code></pre>
+    <p>
+      To recolor the whole interface during an alert, as the bridge consoles did, set
+      <code>data-sf-alert-frame</code> on the frame and remove it when the alert ends:
+    </p>
+    <pre tabindex="0"><code>{code.alertFrame}</code></pre>
+    <p>
+      The optional <code>pulse</code> attribute fades the banner's ends a few times and then
+      stops. Sweepframe never flashes anything quickly, and nothing moves for readers who have
+      asked for reduced motion.
+    </p>
+    <p>
+      Storybook shows a
+      <a href="/storybook/?path=/story/compositions-console--red-alert">whole frame at red alert</a>.
+    </p>
+</Guide>

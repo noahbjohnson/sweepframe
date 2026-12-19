@@ -19,21 +19,11 @@ import Site from '../layouts/Site.astro';
     <h2 id="install">Install</h2>
     <p>Most projects only need the elements package, which brings the other two with it:</p>
     <pre tabindex="0"><code>npm install @sweepframe/elements</code></pre>
-    <p>The library comes as three packages, and you can use each one on its own:</p>
-    <ul>
-      <li>
-        <code>@sweepframe/tokens</code> holds the colors, geometry and motion values as CSS
-        custom properties, JSON and JavaScript.
-      </li>
-      <li>
-        <code>@sweepframe/css</code> adds a stylesheet of classes on top of the tokens, for
-        pages that want the look without any JavaScript.
-      </li>
-      <li>
-        <code>@sweepframe/elements</code> provides the web components, built with Lit. Each one
-        carries its own styles.
-      </li>
-    </ul>
+    <p>
+      It brings <code>@sweepframe/css</code> and <code>@sweepframe/tokens</code> with it.
+      Both also work on their own, for pages that want the look without JavaScript. For
+      React there is <code>@sweepframe/react</code>.
+    </p>
 
     <h2>Start</h2>
     <p>Load the stylesheet and register the elements once, anywhere in your app:</p>
@@ -76,20 +66,14 @@ defineSweepframe();`}</code></pre>
 
     <h2>Accessibility</h2>
     <p>
-      Accessibility is part of the design here, not an extra. Every theme meets WCAG 2.2 AA
-      for contrast, and the Bynar theme goes further and meets AAA. No state is shown by color
-      alone: a toggle also says "on" or "off", and each alert level has its own pattern.
-      Keyboard behavior follows the ARIA authoring practices, and animations stop by
-      themselves or don't run at all when the reader has asked for reduced motion. Every
-      component is checked automatically with axe in Chromium, Firefox and WebKit.
+      Every theme meets WCAG 2.2 AA, no state is shown by color alone, and everything works
+      from the keyboard and respects reduced motion.
     </p>
 
     <h2>Next steps</h2>
     <p>
-      The <a href="/guide/">guide</a> shows how to build a page step by step: the frame,
-      buttons and forms, tabs, panels, alerts, CSS-only use and custom colors. The
-      <a href="/elements/">elements page</a> lists every component with a link to its live
-      examples.
+      The <a href="/guide/">guide</a> builds a page step by step, and the
+      <a href="/elements/">elements page</a> links every component to its live examples.
     </p>
   </div>
 </Site>

@@ -42,7 +42,7 @@ Two independent settings work on any element, and nest:
 - `data-sf-theme` sets the colors: `relics` (the default), `haven`, `all-good-things`, `emissary`, `tapestry`, `qpid`, or `bynar` for high contrast.
 - `data-sf-frame` sets the geometry: `standard` (the default) or `narrow`.
 
-For React there is `@sweepframe/react`, with typed components for every element. Vue, Svelte, Solid and Preact use the tags directly, with type declarations at `@sweepframe/elements/vue`, `/svelte`, `/solid` and `/preact`. Angular works with `CUSTOM_ELEMENTS_SCHEMA`. See the [guide](https://sweepframe.dev/guide/#frameworks).
+For React there is `@sweepframe/react`, with typed components for every element. Vue, Svelte, Solid and Preact use the tags directly, with type declarations at `@sweepframe/elements/vue`, `/svelte`, `/solid` and `/preact`. Angular works with `CUSTOM_ELEMENTS_SCHEMA`. See the [guide](https://sweepframe.dev/guide/frameworks/).
 
 The typeface is Antonio, which you load yourself, for example from `@fontsource/antonio`. Every element is documented in the [Storybook workbench](https://sweepframe.dev/storybook/).
 

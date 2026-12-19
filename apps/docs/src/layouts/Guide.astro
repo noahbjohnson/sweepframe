@@ -1,0 +1,47 @@
+---
+import Site from './Site.astro';
+
+interface Props {
+  section: 'frame' | 'controls' | 'alerts' | 'styling' | 'frameworks';
+  description: string;
+}
+
+const { section, description } = Astro.props;
+const sections = [
+  { key: 'frame', href: '/guide/', label: 'Frame' },
+  { key: 'controls', href: '/guide/controls/', label: 'Controls' },
+  { key: 'alerts', href: '/guide/alerts/', label: 'Alerts' },
+  { key: 'styling', href: '/guide/styling/', label: 'Styling' },
+  { key: 'frameworks', href: '/guide/frameworks/', label: 'Frameworks' },
+];
+const index = sections.findIndex((item) => item.key === section);
+const next = sections[index + 1];
+---
+
+<Site title="Guide" current="guide" description={description}>
+  <nav class="docs-subnav" aria-label="Guide">
+    {
+      sections.map((item) => (
+        <a
+          class="sf-pill sf-role-tertiary"
+          href={item.href}
+          aria-current={item.key === section ? 'page' : undefined}
+        >
+          {item.label}
+        </a>
+      ))
+    }
+  </nav>
+  <div class="docs-prose">
+    <slot />
+    {
+      next && (
+        <p class="docs-next">
+          <a class="sf-pill sf-role-primary" href={next.href}>
+            Next: {next.label}
+          </a>
+        </p>
+      )
+    }
+  </div>
+</Site>

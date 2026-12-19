@@ -3,10 +3,20 @@ import { expect, test } from '@playwright/test';
 
 // The docs site at sweepframe.dev: every page screenshotted and checked with axe.
 const docs = 'http://localhost:4175';
-const pages = ['', 'guide/', 'themes/', 'elements/', 'about/'];
+const pages = [
+  '',
+  'guide/',
+  'guide/controls/',
+  'guide/alerts/',
+  'guide/styling/',
+  'guide/frameworks/',
+  'themes/',
+  'elements/',
+  'about/',
+];
 
 for (const path of pages) {
-  const name = path.replace('/', '') || 'home';
+  const name = path.replace(/\/$/, '').replace('/', '-') || 'home';
   test(`docs ${name}`, async ({ page }) => {
     await page.setViewportSize({ width: 1280, height: 900 });
     await page.goto(`${docs}/${path}`);
