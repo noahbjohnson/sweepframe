@@ -7,5 +7,5 @@
   "access": "public",
   "baseBranch": "main",
   "updateInternalDependencies": "patch",
-  "ignore": ["@sweepframe/docs", "@sweepframe/playground"]
+  "ignore": ["@sweepframe/docs", "@sweepframe/playground", "@sweepframe/storybook"]
 }

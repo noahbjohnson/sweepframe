@@ -2,7 +2,7 @@
 
 A web UI library of CSS and web components inspired by the displays of Star Trek. Documentation lives at [sweepframe.dev](https://sweepframe.dev).
 
-> Status: early development (M0, foundation). Nothing is published to npm yet.
+> Status: early development. The first 0.x release is being prepared; nothing is on npm yet.
 
 ## Packages
 
@@ -21,6 +21,8 @@ make install   # install dependencies
 make dev       # playground with hot reload
 make ci        # lint, typecheck, build, test
 make site      # build sweepframe.dev into dist/site
+make storybook # the component workbench
+make visual    # browser tests (run in the Playwright container in CI)
 ```
 
 ## Homage

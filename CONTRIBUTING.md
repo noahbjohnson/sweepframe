@@ -10,9 +10,14 @@
 
 sweepframe.dev is a static-assets Worker (`wrangler.jsonc`) deployed by Cloudflare Workers Builds: production from `main`, preview versions from other branches. Build command `pnpm site`, deploy command `npx wrangler deploy`.
 
-## Secrets
+## Releases
 
-Only one is needed, later: `NPM_TOKEN` for publishing (M3).
+Record changes with `pnpm changeset`. On every push to `main`, the release workflow opens or updates a "Version packages" pull request from the pending changesets. Merging that pull request publishes the new versions to npm with provenance.
+
+The workflow needs two things set up once:
+
+- An `NPM_TOKEN` repository secret: a granular npm access token with publish rights to the `@sweepframe` scope. Without it, the publish step is skipped.
+- In the repository's Actions settings, "Allow GitHub Actions to create and approve pull requests" turned on, so the workflow can open the version pull request.
 
 ## Screenshot tests
 

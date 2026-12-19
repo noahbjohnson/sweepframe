@@ -1,8 +1,24 @@
 {
   "name": "@sweepframe/css",
   "version": "0.0.0",
-  "description": "Pure CSS layer for Sweepframe",
+  "description": "The Sweepframe CSS layer: frames, elbows, bars, pills, panels and readouts in cascade layers, with no JavaScript.",
+  "keywords": [
+    "css",
+    "cascade-layers",
+    "container-queries",
+    "ui"
+  ],
+  "author": "Noah B Johnson",
   "license": "MIT",
+  "homepage": "https://sweepframe.dev",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/noahbjohnson/sweepframe.git",
+    "directory": "packages/css"
+  },
+  "bugs": {
+    "url": "https://github.com/noahbjohnson/sweepframe/issues"
+  },
   "type": "module",
   "files": [
     "dist"
@@ -21,5 +37,9 @@
   "devDependencies": {
     "browserslist": "^4.29.6",
     "lightningcss": "^1.33.0"
+  },
+  "publishConfig": {
+    "access": "public",
+    "provenance": true
   }
 }

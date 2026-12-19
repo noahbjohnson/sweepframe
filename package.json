@@ -21,7 +21,8 @@
     "release": "pnpm build && changeset publish",
     "visual": "pnpm build && pnpm --filter @sweepframe/playground run build && pnpm --filter @sweepframe/storybook run build && playwright test",
     "visual:update": "pnpm build && pnpm --filter @sweepframe/playground run build && pnpm --filter @sweepframe/storybook run build && playwright test --update-snapshots",
-    "storybook": "pnpm build && pnpm --filter @sweepframe/storybook run dev"
+    "storybook": "pnpm build && pnpm --filter @sweepframe/storybook run dev",
+    "release:ci": "if [ -n \"$NODE_AUTH_TOKEN\" ]; then pnpm release; else echo 'NPM_TOKEN is not set; skipping publish.'; fi"
   },
   "devDependencies": {
     "@axe-core/playwright": "4.14.1",

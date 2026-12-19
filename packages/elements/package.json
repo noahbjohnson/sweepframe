@@ -1,9 +1,30 @@
 {
   "name": "@sweepframe/elements",
   "version": "0.0.0",
-  "description": "Sweepframe web components",
+  "description": "Sweepframe web components built with Lit: frame, button, button group, tabs, toggle, panel, readout, elbow and bar.",
+  "keywords": [
+    "web-components",
+    "custom-elements",
+    "lit",
+    "ui",
+    "accessibility"
+  ],
+  "author": "Noah B Johnson",
   "license": "MIT",
+  "homepage": "https://sweepframe.dev",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/noahbjohnson/sweepframe.git",
+    "directory": "packages/elements"
+  },
+  "bugs": {
+    "url": "https://github.com/noahbjohnson/sweepframe/issues"
+  },
   "type": "module",
+  "sideEffects": [
+    "./dist/index.js",
+    "./dist/define.js"
+  ],
   "files": [
     "dist"
   ],
@@ -12,21 +33,41 @@
       "types": "./dist/index.d.ts",
       "default": "./dist/index.js"
     },
-    "./sf-frame.js": {
-      "types": "./dist/sf-frame.d.ts",
-      "default": "./dist/sf-frame.js"
+    "./sf-bar.js": {
+      "types": "./dist/sf-bar.d.ts",
+      "default": "./dist/sf-bar.js"
+    },
+    "./sf-button-group.js": {
+      "types": "./dist/sf-button-group.d.ts",
+      "default": "./dist/sf-button-group.js"
     },
     "./sf-button.js": {
       "types": "./dist/sf-button.d.ts",
       "default": "./dist/sf-button.js"
     },
-    "./sf-bar.js": {
-      "types": "./dist/sf-bar.d.ts",
-      "default": "./dist/sf-bar.js"
-    },
     "./sf-elbow.js": {
       "types": "./dist/sf-elbow.d.ts",
       "default": "./dist/sf-elbow.js"
+    },
+    "./sf-frame.js": {
+      "types": "./dist/sf-frame.d.ts",
+      "default": "./dist/sf-frame.js"
+    },
+    "./sf-panel.js": {
+      "types": "./dist/sf-panel.d.ts",
+      "default": "./dist/sf-panel.js"
+    },
+    "./sf-readout.js": {
+      "types": "./dist/sf-readout.d.ts",
+      "default": "./dist/sf-readout.js"
+    },
+    "./sf-tabs.js": {
+      "types": "./dist/sf-tabs.d.ts",
+      "default": "./dist/sf-tabs.js"
+    },
+    "./sf-toggle.js": {
+      "types": "./dist/sf-toggle.d.ts",
+      "default": "./dist/sf-toggle.js"
     }
   },
   "scripts": {
@@ -37,8 +78,8 @@
     "@sweepframe/css": "workspace:*",
     "lit": "^3.3.3"
   },
-  "sideEffects": [
-    "./dist/index.js",
-    "./dist/define.js"
-  ]
+  "publishConfig": {
+    "access": "public",
+    "provenance": true
+  }
 }
