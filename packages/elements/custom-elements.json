@@ -815,7 +815,7 @@
       "declarations": [
         {
           "kind": "class",
-          "description": "A frame: a side arm of navigation joined by elbows to a header bar and a footer bar,\nbounding the content. Sizes come from the frame tokens; below 36rem the side arm becomes\na rail and the elbows reduce to caps.",
+          "description": "A frame: a side arm of navigation joined by elbows to a header bar and a footer bar,\nbounding the content. Sizes come from the frame tokens; below 36rem the side arm becomes\na rail and the elbows reduce to caps. With `fill`, the frame takes the height of its host\nand the content scrolls inside it.",
           "name": "SfFrame",
           "cssProperties": [
             {
@@ -908,6 +908,18 @@
               "reflects": true
             },
             {
+              "kind": "field",
+              "name": "fill",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Fill the height of the host and scroll the content inside, so the bars and the side arm\nstay in view. Give the host a height, for example `block-size: 100dvh`.",
+              "default": "false",
+              "attribute": "fill",
+              "reflects": true
+            },
+            {
               "kind": "method",
               "name": "onTitleSlotChange",
               "privacy": "private",
@@ -944,6 +956,15 @@
               },
               "default": "false",
               "fieldName": "landmarks"
+            },
+            {
+              "name": "fill",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Fill the height of the host and scroll the content inside, so the bars and the side arm\nstay in view. Give the host a height, for example `block-size: 100dvh`.",
+              "default": "false",
+              "fieldName": "fill"
             }
           ],
           "superclass": {

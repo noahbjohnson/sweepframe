@@ -54,6 +54,7 @@ declare global {
         navLabel?: SfFrame['navLabel'];
         'nav-label'?: SfFrame['navLabel'];
         landmarks?: SfFrame['landmarks'];
+        fill?: SfFrame['fill'];
       };
       'sf-panel': preact.HTMLAttributes<SfPanel> & {
         heading?: SfPanel['heading'];

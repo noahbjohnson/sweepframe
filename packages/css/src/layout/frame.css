@@ -112,6 +112,30 @@
     padding: calc(var(--sf-frame-inner) + var(--sf-segment-gap) * 2) calc(var(--sf-segment-gap) * 4);
   }
 
+  /*
+   * A frame that fills the height of its container, for an app shell: the content scrolls
+   * inside, so the bars and the side arm stay in view. Give the container a height. In the
+   * collapsed layout below, the frame goes back to growing with its content.
+   */
+  .sf-frame--fill {
+    block-size: 100%;
+  }
+
+  .sf-frame--fill > .sf-frame__layout {
+    block-size: 100%;
+    min-block-size: 0;
+  }
+
+  .sf-frame--fill .sf-frame__content {
+    min-block-size: 0;
+    overflow: auto;
+  }
+
+  .sf-frame--fill .sf-frame__sidebar {
+    min-block-size: 0;
+    overflow: hidden;
+  }
+
   /* L11: below a set width the side arm becomes a rail and elbows reduce to caps. */
   @container sf-frame (inline-size < 36rem) {
     .sf-frame__layout {
@@ -147,6 +171,15 @@
 
     .sf-frame__content {
       padding: calc(var(--sf-segment-gap) * 2) 0;
+    }
+
+    .sf-frame--fill > .sf-frame__layout {
+      block-size: auto;
+    }
+
+    .sf-frame--fill .sf-frame__content,
+    .sf-frame--fill .sf-frame__sidebar {
+      overflow: visible;
     }
   }
 }

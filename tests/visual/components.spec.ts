@@ -265,3 +265,35 @@ test.describe('sf-data-cascade', () => {
     expect(await cells(page)).toEqual(paused);
   });
 });
+
+test.describe('sf-frame fill', () => {
+  test('keeps its height and scrolls the content, which the keyboard can reach', async ({
+    page,
+  }) => {
+    await story(page, 'elements-sf-frame--fill');
+    const sizes = await page.evaluate(() => {
+      const frame = document.querySelector('sf-frame') as HTMLElement;
+      const content = frame.shadowRoot?.querySelector('.sf-frame__content') as HTMLElement;
+      return {
+        frame: frame.getBoundingClientRect().height,
+        host: Number.parseFloat(getComputedStyle(frame).blockSize),
+        scrolls: content.scrollHeight > content.clientHeight,
+        tabindex: content.getAttribute('tabindex'),
+      };
+    });
+    expect(sizes.frame).toBe(sizes.host);
+    expect(sizes.scrolls).toBe(true);
+    expect(sizes.tabindex).toBe('0');
+  });
+
+  test('a frame without fill grows with its content and adds no tab stop', async ({ page }) => {
+    await story(page, 'elements-sf-frame--default');
+    const tabindex = await page.evaluate(() =>
+      document
+        .querySelector('sf-frame')
+        ?.shadowRoot?.querySelector('.sf-frame__content')
+        ?.getAttribute('tabindex'),
+    );
+    expect(tabindex).toBeNull();
+  });
+});

@@ -13,6 +13,14 @@ body {
   min-block-size: calc(100dvh - 2 * clamp(0.5rem, 2vw, 1.5rem));
 }
 
+/* On wider screens the frame stays the height of the window and the page scrolls inside it. */
+@media (width >= 40rem) {
+  .docs-site-frame {
+    block-size: calc(100dvh - 2 * clamp(0.5rem, 2vw, 1.5rem));
+    min-block-size: 0;
+  }
+}
+
 .docs-prose {
   max-inline-size: 46rem;
   line-height: 1.5;

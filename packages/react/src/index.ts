@@ -74,12 +74,12 @@ export const SfElbow = wrap({
   attributes: { orientation: 'orientation', tone: 'tone' },
 });
 
-/** A frame: a side arm of navigation joined by elbows to a header bar and a footer bar, bounding the content. Sizes come from the frame tokens; below 36rem the side arm becomes a rail and the elbows reduce to caps. Renders `<sf-frame>`. */
+/** A frame: a side arm of navigation joined by elbows to a header bar and a footer bar, bounding the content. Sizes come from the frame tokens; below 36rem the side arm becomes a rail and the elbows reduce to caps. With `fill`, the frame takes the height of its host and the content scrolls inside it. Renders `<sf-frame>`. */
 export const SfFrame = wrap({
   tagName: 'sf-frame',
   elementClass: SfFrameElement,
   displayName: 'SfFrame',
-  attributes: { frame: 'frame', navLabel: 'nav-label', landmarks: 'landmarks' },
+  attributes: { frame: 'frame', navLabel: 'nav-label', landmarks: 'landmarks', fill: 'fill' },
 });
 
 /** A bracketed group of controls. The heading sits in the top rail. When collapsible, the heading becomes a disclosure button that shows and hides the body. Renders `<sf-panel>`. */

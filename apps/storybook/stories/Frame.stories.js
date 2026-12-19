@@ -36,3 +36,16 @@ export const CustomColor = {
   render: (args) =>
     html`<div style="--sf-frame-color: var(--sf-color-secondary)">${Default.render(args)}</div>`,
 };
+
+/** An app shell: the frame keeps the height of its host and the content scrolls inside. */
+export const Fill = {
+  render: () => html`<sf-frame fill style="block-size:26rem;max-inline-size:900px">
+    <h1 slot="title">Logs</h1>
+    <a slot="nav" class="sf-block sf-role-tertiary" href="#today">Today</a>
+    <a slot="nav" class="sf-block sf-role-secondary" href="#archive">Archive</a>
+    <span slot="nav" class="sf-block sf-frame__spacer sf-role-muted" aria-hidden="true"></span>
+    <div style="display:grid;gap:1rem;color:var(--sf-color-neutral);text-transform:uppercase">
+      ${Array.from({ length: 24 }, (_, i) => html`<p style="margin:0">Log entry ${i + 1}</p>`)}
+    </div>
+  </sf-frame>`,
+};

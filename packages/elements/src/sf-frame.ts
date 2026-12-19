@@ -4,7 +4,8 @@ import { sweepframeStyles } from './styles.js';
 /**
  * A frame: a side arm of navigation joined by elbows to a header bar and a footer bar,
  * bounding the content. Sizes come from the frame tokens; below 36rem the side arm becomes
- * a rail and the elbows reduce to caps.
+ * a rail and the elbows reduce to caps. With `fill`, the frame takes the height of its host
+ * and the content scrolls inside it.
  *
  * @slot - The frame's content.
  * @slot title - A heading shown in the header bar, at its capped end.
@@ -29,6 +30,7 @@ export class SfFrame extends LitElement {
     frame: { type: String, reflect: true },
     navLabel: { type: String, attribute: 'nav-label' },
     landmarks: { type: Boolean, reflect: true },
+    fill: { type: Boolean, reflect: true },
     hasTitle: { state: true },
   };
 
@@ -53,6 +55,11 @@ export class SfFrame extends LitElement {
       .sf-frame__footer > .sf-bar__segment:first-child,
       .sf-bar__cap {
         background: var(--sf-frame-color, var(--sf-color-primary));
+      }
+
+      .sf-frame__content:focus-visible {
+        outline: 2px solid var(--sf-color-focus);
+        outline-offset: -2px;
       }
 
       /* Slotted nav items are light DOM, so the frame's flex rules reach them through ::slotted. */
@@ -86,12 +93,18 @@ export class SfFrame extends LitElement {
   declare frame: 'standard' | 'narrow' | undefined;
   declare navLabel: string;
   declare landmarks: boolean;
+  /**
+   * Fill the height of the host and scroll the content inside, so the bars and the side arm
+   * stay in view. Give the host a height, for example `block-size: 100dvh`.
+   */
+  declare fill: boolean;
   declare hasTitle: boolean;
 
   constructor() {
     super();
     this.navLabel = 'Sections';
     this.landmarks = false;
+    this.fill = false;
     this.hasTitle = false;
   }
 
@@ -110,8 +123,10 @@ export class SfFrame extends LitElement {
 
   override render() {
     const content = html`<slot></slot>`;
+    // A scrolling region has to be reachable from the keyboard.
+    const scroll = this.fill ? '0' : nothing;
     return html`
-      <div class="sf-frame" part="frame">
+      <div class=${this.fill ? 'sf-frame sf-frame--fill' : 'sf-frame'} part="frame">
         <div class="sf-frame__layout">
           <div class="sf-frame__elbow sf-frame__elbow--top" part="elbow-top"></div>
           <div class="sf-frame__header sf-bar" part="header" role=${this.landmarks ? 'banner' : nothing}>
@@ -127,8 +142,8 @@ export class SfFrame extends LitElement {
           </nav>
           ${
             this.landmarks
-              ? html`<main class="sf-frame__content" part="content">${content}</main>`
-              : html`<div class="sf-frame__content" part="content">${content}</div>`
+              ? html`<main class="sf-frame__content" part="content" tabindex=${scroll}>${content}</main>`
+              : html`<div class="sf-frame__content" part="content" tabindex=${scroll}>${content}</div>`
           }
           <div class="sf-frame__elbow sf-frame__elbow--bottom" part="elbow-bottom"></div>
           <div class="sf-frame__footer sf-bar" part="footer">

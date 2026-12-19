@@ -54,6 +54,7 @@ declare module 'svelte/elements' {
       navLabel?: SfFrame['navLabel'];
       'nav-label'?: SfFrame['navLabel'];
       landmarks?: SfFrame['landmarks'];
+      fill?: SfFrame['fill'];
     };
     'sf-panel': HTMLAttributes<SfPanel> & {
       heading?: SfPanel['heading'];

@@ -30,7 +30,7 @@ declare module 'vue' {
       Props<SfDataCascade, 'columns' | 'rows' | 'seed' | 'continuous' | 'paused'>
     >;
     'sf-elbow': DefineComponent<Props<SfElbow, 'orientation' | 'tone'>>;
-    'sf-frame': DefineComponent<Props<SfFrame, 'frame' | 'navLabel' | 'landmarks'>>;
+    'sf-frame': DefineComponent<Props<SfFrame, 'frame' | 'navLabel' | 'landmarks' | 'fill'>>;
     'sf-panel': DefineComponent<
       Props<SfPanel, 'heading' | 'collapsible' | 'collapsed'> & {
         onToggle?: (event: Event) => void;

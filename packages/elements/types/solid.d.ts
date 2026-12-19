@@ -53,6 +53,7 @@ declare module '@solidjs/web' {
         frame?: SfFrame['frame'];
         'nav-label'?: SfFrame['navLabel'];
         landmarks?: SfFrame['landmarks'];
+        fill?: SfFrame['fill'];
       };
       'sf-panel': HTMLAttributes<SfPanel> & {
         heading?: SfPanel['heading'];
