@@ -5,4 +5,6 @@ export default defineConfig({
   site: 'https://sweepframe.dev',
   trailingSlash: 'always',
   build: { format: 'directory' },
+  // Compression drops the space where a line of text ends and the next starts with a tag.
+  compressHTML: false,
 });

@@ -10,15 +10,19 @@ import Site from '../layouts/Site.astro';
 >
   <div class="docs-prose">
     <p>
-      Each theme is a palette sampled from the consoles of one production, mapped onto the same
-      roles, so any component works in any theme. Set <code>data-sf-theme</code> on the root or
-      on any element; it applies to everything inside. Every theme passes the same contrast
-      tests: text at 4.5:1 or more and every fill at 3:1 or more against its background.
+      A theme is a set of colors sampled from the consoles of one production. All seven themes
+      fill the same color roles, such as primary, secondary and accent, so every component
+      works in every theme. To use one, set <code>data-sf-theme</code> on the body or on any
+      element, and it applies to everything inside:
     </p>
-    <pre><code>{'<body class="sf-root" data-sf-theme="tapestry">'}</code></pre>
+    <pre tabindex="0"><code>{'<body class="sf-root" data-sf-theme="tapestry">'}</code></pre>
     <p>
-      The names are episode and film titles. Most people will pick the one they like the look
-      of; the notes below say where each comes from.
+      Every theme passes the same contrast tests. Text reaches at least 4.5:1 against its
+      background, and every colored shape reaches at least 3:1.
+    </p>
+    <p>
+      Most of the names are episode titles. You can simply pick the theme you like the look
+      of, but if you're curious, the note on each card says where its colors come from.
     </p>
   </div>
   <div class="docs-cards">

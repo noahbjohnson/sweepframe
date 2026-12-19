@@ -3,7 +3,7 @@ import { expect, test } from '@playwright/test';
 
 // The docs site at sweepframe.dev: every page screenshotted and checked with axe.
 const docs = 'http://localhost:4175';
-const pages = ['', 'themes/', 'elements/', 'about/'];
+const pages = ['', 'guide/', 'themes/', 'elements/', 'about/'];
 
 for (const path of pages) {
   const name = path.replace('/', '') || 'home';

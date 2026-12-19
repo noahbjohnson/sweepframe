@@ -15,46 +15,52 @@ const notes: Omit<Theme, 'colors'>[] = [
     slug: 'relics',
     name: 'Relics',
     source:
-      'The default. The orange and lilac consoles of the late 1980s and 1990s television series, as most people picture them.',
-    character: 'Warm orange leads, with lilac and peach beside it and periwinkle as the accent.',
+      'This is the default theme. It uses the orange and lilac of the late 1980s and 1990s television consoles, the look most people picture first.',
+    character: 'Warm orange leads, supported by lilac and peach, with periwinkle as the accent.',
   },
   {
     slug: 'haven',
     name: 'Haven',
     source:
-      'The amber of the first feature film made with that crew (1994), joined with the sage, steel blue and salmon of the series pilot.',
-    character: 'Amber with a yellow-green second color, the only theme with one.',
+      'Haven combines the amber of the 1994 feature film with the sage, steel blue and salmon seen in the series pilot.',
+    character: 'It is the only theme with a yellow-green among its main colors.',
   },
   {
     slug: 'all-good-things',
     name: 'All Good Things',
-    source: 'The displays of the series finale (1994), lit and printed for its future timeline.',
-    character: 'Soft gold and periwinkle, gentler than Relics, with a warm stone tertiary.',
+    source:
+      'These colors come from the displays of the 1994 series finale, as they appear in its future timeline.',
+    character: 'Soft gold and periwinkle make it a gentler relative of Relics.',
   },
   {
     slug: 'emissary',
     name: 'Emissary',
     source:
-      'The starship consoles of the next two series in the mid-1990s: bright yellow and sky blue panels.',
-    character: 'The coolest of the warm themes: yellow leads, sky blue follows, pink accents.',
+      'Emissary follows the starship consoles of the two series that came next in the mid-1990s, with their bright yellow and sky blue panels.',
+    character: 'Yellow leads and sky blue follows, which makes it the coolest of the warm themes.',
   },
   {
     slug: 'tapestry',
     name: 'Tapestry',
-    source: 'The redesigned starship of the 1996 feature film, with peach, lavender and gold.',
-    character: 'Peach leads, with lavender and blue sharing the rest; a dusty rose for decoration.',
+    source:
+      'Tapestry is taken from the redesigned starship of the 1996 feature film, with its peach, lavender and gold.',
+    character:
+      'Peach leads, lavender and blue share the rest, and a dusty rose is used for decoration.',
   },
   {
     slug: 'qpid',
     name: 'Qpid',
-    source: 'The animated series of the 2020s, which put the panels on a deep navy background.',
-    character: 'The only theme on navy rather than black, with orange and gold.',
+    source:
+      'Qpid comes from the animated series of the 2020s, which set its panels on a deep navy background.',
+    character: 'It is the only theme on navy instead of black, with orange and gold on top.',
   },
   {
     slug: 'bynar',
     name: 'Bynar',
-    source: 'Not one production: the Relics family pushed to the highest contrast.',
-    character: 'Every text pair reaches 7:1, the WCAG AAA level. Pick it for low vision or glare.',
+    source:
+      'Bynar does not come from one production. It is the Relics family of colors pushed to the highest contrast.',
+    character:
+      'All of its text reaches 7:1, the WCAG AAA level, which makes it a good choice for low vision or a bright room.',
   },
 ];
 

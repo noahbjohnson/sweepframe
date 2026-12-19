@@ -118,3 +118,9 @@ body {
 .docs-element-list code {
   color: var(--sf-color-tertiary);
 }
+
+.docs-example {
+  margin-block: 1rem;
+  padding: 1rem;
+  border: 1px solid color-mix(in srgb, var(--sf-color-on-surface) 25%, var(--sf-color-surface));
+}

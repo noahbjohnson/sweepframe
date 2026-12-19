@@ -7,15 +7,16 @@ import '../styles/site.css';
 interface Props {
   title: string;
   description?: string;
-  current: 'home' | 'themes' | 'elements' | 'about';
+  current: 'home' | 'guide' | 'themes' | 'elements' | 'about';
 }
 
 const { title, description, current } = Astro.props;
 const pageTitle = title === 'Sweepframe' ? title : `${title} | Sweepframe`;
 const nav = [
   { key: 'home', href: '/', label: 'Start', role: 'sf-role-tertiary' },
-  { key: 'themes', href: '/themes/', label: 'Themes', role: 'sf-role-secondary' },
-  { key: 'elements', href: '/elements/', label: 'Elements', role: 'sf-role-accent' },
+  { key: 'guide', href: '/guide/', label: 'Guide', role: 'sf-role-secondary' },
+  { key: 'themes', href: '/themes/', label: 'Themes', role: 'sf-role-accent' },
+  { key: 'elements', href: '/elements/', label: 'Elements', role: 'sf-role-tertiary' },
   { key: 'about', href: '/about/', label: 'Credits', role: 'sf-role-neutral' },
 ];
 ---
