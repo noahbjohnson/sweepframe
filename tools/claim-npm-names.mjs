@@ -10,6 +10,13 @@ import { join } from 'node:path';
 for (const dir of readdirSync('packages')) {
   const pkg = JSON.parse(readFileSync(join('packages', dir, 'package.json'), 'utf8'));
   if (pkg.private) continue;
+  try {
+    execFileSync('npm', ['view', pkg.name, 'name'], { stdio: 'ignore' });
+    console.log(`${pkg.name} already exists on npm`);
+    continue;
+  } catch {
+    // Not on npm yet: claim it below.
+  }
   const stub = mkdtempSync(join(tmpdir(), 'sweepframe-claim-'));
   writeFileSync(
     join(stub, 'package.json'),

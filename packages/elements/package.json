@@ -33,6 +33,7 @@
   ],
   "files": [
     "dist",
+    "types/*.d.ts",
     "custom-elements.json"
   ],
   "exports": {
@@ -83,11 +84,18 @@
     "./sf-toggle.js": {
       "types": "./dist/sf-toggle.d.ts",
       "default": "./dist/sf-toggle.js"
-    }
+    },
+    "./vue": {
+      "types": "./types/vue.d.ts"
+    },
+    "./svelte": {
+      "types": "./types/svelte.d.ts"
+    },
+    "./custom-elements.json": "./custom-elements.json"
   },
   "scripts": {
-    "build": "node scripts/embed-css.mjs && tsc -p tsconfig.json && cem analyze",
-    "typecheck": "node scripts/embed-css.mjs && tsc -p tsconfig.json --noEmit",
+    "build": "node scripts/embed-css.mjs && tsc -p tsconfig.json && cem analyze && node ../../tools/gen-wrappers.mjs",
+    "typecheck": "node scripts/embed-css.mjs && tsc -p tsconfig.json --noEmit && tsc -p types/test/tsconfig.json",
     "manifest": "cem analyze"
   },
   "dependencies": {
@@ -98,7 +106,9 @@
     "access": "public"
   },
   "devDependencies": {
-    "@custom-elements-manifest/analyzer": "^0.11.0"
+    "@custom-elements-manifest/analyzer": "^0.11.0",
+    "svelte": "^5.61.1",
+    "vue": "^3.5.48"
   },
   "customElements": "custom-elements.json"
 }

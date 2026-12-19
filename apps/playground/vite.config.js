@@ -9,6 +9,7 @@ export default defineConfig({
         elbow: resolve(import.meta.dirname, 'elbow-spike.html'),
         frame: resolve(import.meta.dirname, 'frame.html'),
         elements: resolve(import.meta.dirname, 'elements.html'),
+        react: resolve(import.meta.dirname, 'react.html'),
       },
     },
   },

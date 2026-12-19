@@ -1,0 +1,63 @@
+{
+  "name": "@sweepframe/react",
+  "version": "0.3.1",
+  "private": true,
+  "description": "React components for Sweepframe, the LCARS-inspired web UI library. Typed wrappers around the @sweepframe/elements web components.",
+  "keywords": [
+    "sweepframe",
+    "lcars",
+    "okudagram",
+    "star-trek",
+    "sci-fi",
+    "react",
+    "react-components",
+    "web-components",
+    "ui",
+    "accessibility"
+  ],
+  "license": "MIT",
+  "author": "Noah B Johnson",
+  "homepage": "https://sweepframe.dev",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/noahbjohnson/sweepframe.git",
+    "directory": "packages/react"
+  },
+  "bugs": {
+    "url": "https://github.com/noahbjohnson/sweepframe/issues"
+  },
+  "type": "module",
+  "sideEffects": true,
+  "files": [
+    "dist"
+  ],
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    }
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "test": "tsc -p test/tsconfig.json && node --test test/out/test/*.test.js"
+  },
+  "dependencies": {
+    "@lit/react": "^1.0.8",
+    "@sweepframe/elements": "workspace:*"
+  },
+  "peerDependencies": {
+    "react": ">=18"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.12",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "typescript": "^5.9.3"
+  },
+  "publishConfig": {
+    "access": "public"
+  }
+}

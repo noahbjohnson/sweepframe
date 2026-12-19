@@ -10,8 +10,11 @@ import {
   nested,
   panels,
   react,
+  svelte,
   tabs,
   tabsEvent,
+  vue,
+  vueTemplate,
 } from '../data/guide-snippets';
 import Site from '../layouts/Site.astro';
 ---
@@ -198,14 +201,33 @@ import Site from '../layouts/Site.astro';
     <h2 id="frameworks">Use it with a framework</h2>
     <p>
       The elements are standard custom elements, so they work in plain HTML and in any
-      framework that renders HTML, including React 19, Vue, Svelte and Astro. Register them
-      once on the client, then write the tags in your templates:
+      framework. React, Vue and Svelte each get typed props and events, generated from the
+      same description of the elements, so the three always match.
+    </p>
+    <p>
+      <strong>React.</strong> Install <code>@sweepframe/react</code> and import components
+      instead of writing tags. Props are typed, events arrive as handler props such as
+      <code>onChange</code> and <code>onSfChange</code>, and importing a component registers
+      its element for you. The package works with React 18 and 19 and with server rendering.
     </p>
     <pre tabindex="0"><code>{react}</code></pre>
     <p>
-      For server-rendered pages, the tags can be in the HTML from the start. They show their
-      content right away and gain their full look as soon as the script has loaded. This site
-      is built that way.
+      <strong>Vue.</strong> Vue uses the tags directly. Tell the compiler that
+      <code>sf-</code> tags are custom elements, and add the type declarations so templates
+      are checked:
+    </p>
+    <pre tabindex="0"><code>{vue}</code></pre>
+    <pre tabindex="0"><code>{vueTemplate}</code></pre>
+    <p>
+      <strong>Svelte.</strong> Svelte also uses the tags directly and needs no configuration.
+      Add <code>"@sweepframe/elements/svelte"</code> to the <code>types</code> in your
+      tsconfig for typed attributes and events.
+    </p>
+    <pre tabindex="0"><code>{svelte}</code></pre>
+    <p>
+      For server-rendered pages in any framework, the tags can be in the HTML from the start.
+      They show their content right away and gain their full look as soon as the script has
+      loaded. This site is built that way.
     </p>
   </div>
 </Site>

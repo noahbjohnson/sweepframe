@@ -84,14 +84,60 @@ export const nested = `<body class="sf-root" data-sf-theme="relics">
 </body>`;
 
 export const react = `import '@sweepframe/css';
-import { defineSweepframe } from '@sweepframe/elements';
+import { SfButton, SfTab, SfTabPanel, SfTabs, SfToggle } from '@sweepframe/react';
+import { useState } from 'react';
 
-defineSweepframe();
-
-export function Helm({ onEngage }) {
+export function Helm() {
+  const [shields, setShields] = useState(false);
   return (
-    <sf-button tone="primary" onClick={onEngage}>
-      Engage
-    </sf-button>
+    <>
+      <SfToggle checked={shields} onChange={(event) => setShields(event.target.checked)}>
+        Shields
+      </SfToggle>
+      <SfTabs label="Sections" onSfChange={(event) => console.log(event.detail.index)}>
+        <SfTab>Systems</SfTab>
+        <SfTab>Sensors</SfTab>
+        <SfTabPanel>All systems nominal.</SfTabPanel>
+        <SfTabPanel>Twelve sensors active.</SfTabPanel>
+      </SfTabs>
+      <SfButton tone="primary">Engage</SfButton>
+    </>
   );
 }`;
+
+export const vue = `// vite.config.js
+vue({
+  template: {
+    compilerOptions: { isCustomElement: (tag) => tag.startsWith('sf-') },
+  },
+});
+
+// tsconfig.json
+{ "compilerOptions": { "types": ["@sweepframe/elements/vue"] } }`;
+
+export const vueTemplate = `<script setup>
+import '@sweepframe/css';
+import '@sweepframe/elements';
+import { ref } from 'vue';
+
+const shields = ref(false);
+</script>
+
+<template>
+  <sf-toggle :checked="shields" @change="shields = $event.target.checked">Shields</sf-toggle>
+  <sf-button tone="primary">Engage</sf-button>
+</template>`;
+
+export const svelte = `<script>
+  import '@sweepframe/css';
+  import '@sweepframe/elements';
+
+  let shields = $state(false);
+</script>
+
+<sf-toggle checked={shields} onchange={(event) => (shields = event.target.checked)}>
+  Shields
+</sf-toggle>
+<sf-tabs label="Sections" onsf-change={(event) => console.log(event.detail.index)}>
+  ...
+</sf-tabs>`;

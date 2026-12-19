@@ -11,6 +11,9 @@
     "@fontsource/antonio": "^5.3.1",
     "@sweepframe/css": "workspace:*",
     "@sweepframe/elements": "workspace:*",
-    "@sweepframe/tokens": "workspace:*"
+    "@sweepframe/react": "workspace:*",
+    "@sweepframe/tokens": "workspace:*",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
   }
 }
