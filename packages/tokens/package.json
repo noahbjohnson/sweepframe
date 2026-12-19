@@ -3,9 +3,15 @@
   "version": "0.3.0",
   "description": "Design tokens for Sweepframe: color themes, frame geometry ratios, type and motion as CSS custom properties, JSON and ES modules.",
   "keywords": [
+    "sweepframe",
+    "lcars",
+    "okudagram",
+    "star-trek",
+    "sci-fi",
     "design-tokens",
     "css-custom-properties",
-    "style-dictionary"
+    "style-dictionary",
+    "theming"
   ],
   "author": "Noah B Johnson",
   "license": "MIT",

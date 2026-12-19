@@ -3,10 +3,17 @@
   "version": "0.3.0",
   "description": "The Sweepframe CSS layer: frames, elbows, bars, pills, panels and readouts in cascade layers, with no JavaScript.",
   "keywords": [
+    "sweepframe",
+    "lcars",
+    "okudagram",
+    "star-trek",
+    "sci-fi",
     "css",
     "cascade-layers",
     "container-queries",
-    "ui"
+    "ui",
+    "theming",
+    "accessibility"
   ],
   "author": "Noah B Johnson",
   "license": "MIT",
