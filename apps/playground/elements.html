@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Elements</title>
+    <script type="module" src="/elements.js"></script>
+  </head>
+  <body class="sf-root demo-page">
+    <sf-frame id="frame" era="late" class="demo-element-frame">
+      <h1 slot="title">Sweepframe</h1>
+      <span slot="header" class="sf-bar__segment sf-bar__segment--fixed sf-role-secondary"></span>
+      <a slot="nav" class="sf-block sf-role-tertiary" href="#systems">Systems</a>
+      <a slot="nav" class="sf-block sf-role-secondary" href="#sensors">Sensors</a>
+      <span slot="nav" class="sf-block sf-frame__spacer sf-role-mauve" aria-hidden="true"></span>
+      <a slot="nav" class="sf-block sf-role-primary" href="#logs">Logs</a>
+      <span slot="footer" class="sf-bar__segment sf-bar__segment--fixed sf-role-tertiary"></span>
+
+      <form id="form" class="demo-form">
+        <label class="demo-field">Callsign <input name="callsign" required /></label>
+        <div class="demo-buttons">
+          <sf-button type="submit" tone="primary">Engage</sf-button>
+          <sf-button type="reset" tone="secondary">Reset</sf-button>
+          <sf-button tone="accent" cap="start">Hold</sf-button>
+          <sf-button tone="tertiary" cap="end">Route</sf-button>
+          <sf-button disabled>Offline</sf-button>
+        </div>
+        <p id="result" class="demo-result" aria-live="polite"></p>
+      </form>
+    </sf-frame>
+  </body>
+</html>

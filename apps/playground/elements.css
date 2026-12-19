@@ -1,0 +1,50 @@
+.demo-page {
+  margin: 0;
+  padding: var(--sf-space-6);
+}
+
+.demo-element-frame {
+  max-inline-size: 100%;
+  min-block-size: 28rem;
+}
+
+.demo-form {
+  display: grid;
+  gap: var(--sf-space-4);
+  justify-items: start;
+}
+
+.demo-field {
+  display: grid;
+  gap: var(--sf-space-2);
+  color: var(--sf-color-primary);
+  text-transform: uppercase;
+  letter-spacing: var(--sf-font-tracking);
+}
+
+.demo-field input {
+  min-block-size: var(--sf-control-height);
+  padding-inline: var(--sf-space-3);
+  border: 2px solid var(--sf-color-secondary);
+  border-radius: 0;
+  background: var(--sf-color-surface);
+  color: var(--sf-color-on-surface);
+  font: inherit;
+}
+
+.demo-field input:focus-visible {
+  outline: 2px solid var(--sf-color-focus);
+  outline-offset: 3px;
+}
+
+.demo-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--sf-segment-gap);
+}
+
+.demo-result {
+  min-block-size: 1.5em;
+  color: var(--sf-color-neutral);
+  text-transform: uppercase;
+}

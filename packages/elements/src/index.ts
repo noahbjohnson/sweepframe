@@ -1,2 +1,10 @@
-// Components arrive in M2. This entry exists so the build and publish pipeline is real from day one.
+import { defineSweepframe } from './define.js';
+
+export { defineSweepframe } from './define.js';
+export { SfButton } from './sf-button.js';
+export { SfFrame } from './sf-frame.js';
 export const version = '0.0.0';
+
+// Importing the package entry registers the elements. Import the classes from
+// `@sweepframe/elements/sf-frame.js` and friends to register them yourself.
+defineSweepframe();

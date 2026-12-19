@@ -11,13 +11,26 @@
     ".": {
       "types": "./dist/index.d.ts",
       "default": "./dist/index.js"
+    },
+    "./sf-frame.js": {
+      "types": "./dist/sf-frame.d.ts",
+      "default": "./dist/sf-frame.js"
+    },
+    "./sf-button.js": {
+      "types": "./dist/sf-button.d.ts",
+      "default": "./dist/sf-button.js"
     }
   },
   "scripts": {
-    "build": "tsc -p tsconfig.json",
-    "typecheck": "tsc -p tsconfig.json --noEmit"
+    "build": "node scripts/embed-css.mjs && tsc -p tsconfig.json",
+    "typecheck": "node scripts/embed-css.mjs && tsc -p tsconfig.json --noEmit"
   },
   "dependencies": {
-    "@sweepframe/css": "workspace:*"
-  }
+    "@sweepframe/css": "workspace:*",
+    "lit": "^3.3.3"
+  },
+  "sideEffects": [
+    "./dist/index.js",
+    "./dist/define.js"
+  ]
 }

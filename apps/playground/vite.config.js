@@ -8,6 +8,7 @@ export default defineConfig({
         index: resolve(import.meta.dirname, 'index.html'),
         elbow: resolve(import.meta.dirname, 'elbow-spike.html'),
         frame: resolve(import.meta.dirname, 'frame.html'),
+        elements: resolve(import.meta.dirname, 'elements.html'),
       },
     },
   },
