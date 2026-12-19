@@ -15,11 +15,14 @@ permissions:
   contents: read
 
 jobs:
+  # One job per browser engine, side by side, so the run takes as long as the slowest one.
   visual:
+    name: visual (${{ matrix.browser }})
     runs-on: ubuntu-latest
-    permissions:
-      # Write is used only by the update run, to push regenerated baselines to a branch.
-      contents: write
+    strategy:
+      fail-fast: false
+      matrix:
+        browser: [chromium, firefox, webkit]
     # Baselines are made and compared in the same image, so rendering is stable.
     container: mcr.microsoft.com/playwright:v1.66.1-noble
     steps:
@@ -33,28 +36,52 @@ jobs:
       - run: pnpm install --frozen-lockfile
       - name: Compare screenshots
         if: ${{ !inputs.update }}
-        run: pnpm visual
+        run: pnpm visual --project=${{ matrix.browser }}
         env:
           HOME: /root
       - name: Regenerate baselines
         if: ${{ inputs.update }}
-        run: pnpm visual:update
+        run: pnpm visual:update --project=${{ matrix.browser }}
         env:
           HOME: /root
-      - name: Push baselines to a branch for review
+      - name: Keep this browser's baselines for the push job
         if: ${{ inputs.update }}
-        run: |
-          git config --global --add safe.directory "$GITHUB_WORKSPACE"
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git checkout -B update-screenshots
-          git add tests/visual/__screenshots__
-          git commit -m "Regenerate screenshot baselines" || echo "No baseline changes"
-          git push --force origin update-screenshots
+        uses: actions/upload-artifact@v7
+        with:
+          name: baselines-${{ matrix.browser }}
+          path: tests/visual/__screenshots__/${{ matrix.browser }}
+          retention-days: 1
       - uses: actions/upload-artifact@v7
         if: ${{ failure() }}
         with:
-          name: visual-report
+          name: visual-report-${{ matrix.browser }}
           path: |
             playwright-report
             test-results
+
+  # Gathers the three browsers' baselines and pushes them to one branch for review.
+  push-baselines:
+    if: ${{ inputs.update }}
+    needs: visual
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v7
+      - name: Replace the baselines with the regenerated ones
+        run: rm -rf tests/visual/__screenshots__/chromium tests/visual/__screenshots__/firefox tests/visual/__screenshots__/webkit
+      - uses: actions/download-artifact@v7
+        with:
+          pattern: baselines-*
+          path: tests/visual/__screenshots__
+      - name: Push baselines to a branch for review
+        run: |
+          cd tests/visual/__screenshots__
+          for browser in chromium firefox webkit; do mv "baselines-$browser" "$browser"; done
+          cd "$GITHUB_WORKSPACE"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git checkout -B update-screenshots
+          git add -A tests/visual/__screenshots__
+          git commit -m "Regenerate screenshot baselines" || echo "No baseline changes"
+          git push --force origin update-screenshots
