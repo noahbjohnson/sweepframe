@@ -1,10 +1,14 @@
 // Publishes every workspace package whose current version is not yet on npm.
 // pnpm packs each one, which turns workspace: ranges into real versions, and the
 // npm CLI publishes the tarball, so npm trusted publishing (OIDC) does the
-// authentication and adds provenance. Prints "New tag:" lines that the Changesets
-// action reads to push tags and write GitHub releases.
+// authentication and adds provenance.
+//
+// The Changesets action (v2) learns what was released from a file: it passes its path
+// in CHANGESETS_OUTPUT and reads one JSON line per tag from it, then pushes the tags and
+// writes the GitHub releases. A package that is on npm but has no tag on GitHub is
+// reported too, so a release whose tags were missed is repaired by the next run.
 import { execFileSync } from 'node:child_process';
-import { mkdtempSync, readdirSync, readFileSync } from 'node:fs';
+import { appendFileSync, mkdtempSync, readdirSync, readFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 
@@ -13,7 +17,17 @@ const out = (cmd, args) => execFileSync(cmd, args, { encoding: 'utf8' }).trim();
 
 const dryRun = process.argv.includes('--dry-run');
 const packDir = mkdtempSync(join(tmpdir(), 'sweepframe-pack-'));
-const published = [];
+const released = [];
+
+/** True when the tag is already on the remote. The CI checkout does not fetch tags. */
+function tagged(tag) {
+  try {
+    return out('git', ['ls-remote', '--tags', 'origin', `refs/tags/${tag}`]) !== '';
+  } catch {
+    // Without a reachable remote, assume it is tagged, so nothing is reported twice.
+    return true;
+  }
+}
 
 for (const dir of readdirSync('packages')) {
   const pkg = JSON.parse(readFileSync(join('packages', dir, 'package.json'), 'utf8'));
@@ -27,6 +41,10 @@ for (const dir of readdirSync('packages')) {
   }
   if (exists) {
     console.log(`${id} is already on npm`);
+    if (!dryRun && !tagged(id)) {
+      console.log(`${id} has no tag yet; reporting it`);
+      released.push({ name: pkg.name, tag: id });
+    }
     continue;
   }
   run('pnpm', ['pack', '--pack-destination', packDir], { cwd: join('packages', dir) });
@@ -37,18 +55,17 @@ for (const dir of readdirSync('packages')) {
   const args = ['publish', join(packDir, tarball), '--access', 'public'];
   if (dryRun) args.push('--dry-run');
   run('npm', args);
-  published.push(id);
+  released.push({ name: pkg.name, tag: id });
 }
 
-if (published.length > 0 && !dryRun) {
-  for (const id of published) {
-    const at = id.lastIndexOf('@');
-    const tag = id;
-    try {
-      run('git', ['tag', tag]);
-    } catch {
-      // The tag already exists.
+if (!dryRun) {
+  for (const { name, tag } of released) {
+    console.log(`New tag: ${tag}`);
+    if (process.env.CHANGESETS_OUTPUT) {
+      appendFileSync(
+        process.env.CHANGESETS_OUTPUT,
+        `${JSON.stringify({ type: 'git-tag', tag, packageName: name })}\n`,
+      );
     }
-    console.log(`New tag: ${id.slice(0, at)}@${id.slice(at + 1)}`);
   }
 }
