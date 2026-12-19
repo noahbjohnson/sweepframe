@@ -9,7 +9,8 @@
       "!**/generated",
       "!**/test-results",
       "!**/playwright-report",
-      "!**/CHANGELOG.md"
+      "!**/CHANGELOG.md",
+      "!.changeset/*.md"
     ]
   },
   "formatter": {
