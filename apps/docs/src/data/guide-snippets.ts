@@ -249,3 +249,22 @@ export const dpad = `<sf-dpad label="Pan view" center-label="Reset view" repeat>
     console.log(event.detail.direction); // up, down, left, right or center
   });
 </script>`;
+
+export const density = `<body class="sf-root" data-sf-density="comfortable">
+  <sf-frame>
+    ...
+    <!-- A dense table inside a roomy page. -->
+    <section data-sf-density="compact">
+      <table class="sf-table">...</table>
+    </section>
+  </sf-frame>
+</body>`;
+
+export const quad = `<sf-quad label="Sample comparison" tone="accent" lower-tone="primary">
+  <sf-viewport slot="first">...</sf-viewport>
+  <span slot="first-arm" class="sf-block sf-role-tertiary">01-2422</span>
+
+  <sf-viewport slot="second">...</sf-viewport>
+  <sf-viewport slot="third">...</sf-viewport>
+  <sf-viewport slot="fourth">...</sf-viewport>
+</sf-quad>`;

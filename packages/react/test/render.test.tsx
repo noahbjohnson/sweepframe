@@ -20,6 +20,7 @@ test('every element has a wrapper', () => {
     'SfPanel',
     'SfPlot',
     'SfPlotPoint',
+    'SfQuad',
     'SfReadout',
     'SfTab',
     'SfTabPanel',

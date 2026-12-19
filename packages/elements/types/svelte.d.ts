@@ -15,6 +15,7 @@ import type {
   SfPanel,
   SfPlot,
   SfPlotPoint,
+  SfQuad,
   SfReadout,
   SfTab,
   SfTabPanel,
@@ -114,6 +115,12 @@ declare module 'svelte/elements' {
       y?: SfPlotPoint['y'];
       tone?: SfPlotPoint['tone'];
       marker?: SfPlotPoint['marker'];
+    };
+    'sf-quad': HTMLAttributes<SfQuad> & {
+      label?: SfQuad['label'];
+      tone?: SfQuad['tone'];
+      lowerTone?: SfQuad['lowerTone'];
+      'lower-tone'?: SfQuad['lowerTone'];
     };
     'sf-readout': HTMLAttributes<SfReadout> & {
       value?: SfReadout['value'];

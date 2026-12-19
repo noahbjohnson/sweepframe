@@ -64,3 +64,40 @@ for (const theme of themes) {
     });
   }
 }
+
+// The compact and comfortable densities on pages that mix controls and content: a
+// screenshot, an axe check, and the 24px target height for every button and switch.
+const dense = [
+  'compositions-console--console',
+  'compositions-displays--sensor-log',
+  'compositions-displays--diagnostics',
+  'elements-sf-button--tones',
+  'elements-sf-tabs--horizontal',
+];
+for (const density of ['compact', 'comfortable']) {
+  for (const id of dense) {
+    test(`density ${density} ${id}`, async ({ page }) => {
+      await page.setViewportSize({ width: 1100, height: 700 });
+      await page.goto(
+        `${storybook}/iframe.html?id=${id}&viewMode=story&globals=density:${density}`,
+      );
+      await page.locator('#storybook-root').waitFor();
+      await page.evaluate(() => document.fonts.ready);
+      await expect(page).toHaveScreenshot(`density-${density}-${id}.png`);
+      expect(await axe(page)).toEqual([]);
+      const heights = await page.evaluate(() => {
+        const found: number[] = [];
+        const walk = (root: Document | ShadowRoot) => {
+          for (const el of root.querySelectorAll('*')) {
+            if (el.matches('button, [role="switch"], [role="tab"]'))
+              found.push(el.getBoundingClientRect().height);
+            if (el.shadowRoot) walk(el.shadowRoot);
+          }
+        };
+        walk(document);
+        return found.filter((h) => h > 0);
+      });
+      expect(Math.min(...heights, 24)).toBeGreaterThanOrEqual(24);
+    });
+  }
+}

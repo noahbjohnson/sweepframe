@@ -18,6 +18,32 @@ import Guide from '../../layouts/Guide.astro';
       markup of a frame built from classes.
     </p>
 
+    <h2 id="density">Set the density</h2>
+    <p>
+      <code>data-sf-density</code> sets how tightly controls and content are packed. It
+      changes the controls, the gaps, the spacing and the text size, and leaves the frame's
+      bars and side arm as they are.
+    </p>
+    <ul>
+      <li>
+        <code>standard</code> is the default. Controls are 24 pixels tall, the smallest size
+        the accessibility guidelines allow for a target.
+      </li>
+      <li>
+        <code>compact</code> fits more on a panel: closer gaps, narrower pills and text about
+        a tenth smaller. Controls stay 24 pixels tall.
+      </li>
+      <li>
+        <code>comfortable</code> makes controls half as tall again, with looser spacing and
+        larger text. Use it for touch screens and for displays read from a distance.
+      </li>
+    </ul>
+    <pre tabindex="0"><code>{code.density}</code></pre>
+    <p>
+      Like themes, densities nest, so one dense table or panel can sit inside a roomier page.
+      <a href="/storybook/?path=/story/foundations-density--all-densities">Storybook compares the three</a>.
+    </p>
+
     <h2 id="colors">Change the colors</h2>
     <p>
       Start by picking one of the <a href="/themes/">seven themes</a>. Themes and frames can

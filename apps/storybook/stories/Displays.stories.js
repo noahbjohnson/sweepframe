@@ -94,14 +94,12 @@ export const FourUp = {
   render: () => html`<sf-frame style="min-block-size:36rem;max-inline-size:1000px">
     <h1 slot="title">Sample comparison</h1>
     ${nav([['Samples', 'sf-role-tertiary', true], null])}
-    <div class="sf-quad">
-      <div class="sf-quad__grid">
-        <sf-viewport>${contours(3, 'Placeholder: sample one')}<span slot="caption">Sample 1</span></sf-viewport>
-        <sf-viewport>${contours(8, 'Placeholder: sample two')}<span slot="caption">Sample 2</span></sf-viewport>
-        <sf-viewport>${trace(5, 'Placeholder: sample three')}<span slot="caption">Sample 3</span></sf-viewport>
-        <sf-viewport>${plan(11, 'Placeholder: sample four')}<span slot="caption">Sample 4</span></sf-viewport>
-      </div>
-    </div>
+    <sf-quad label="Samples">
+      <sf-viewport slot="first">${contours(3, 'Placeholder: sample one')}<span slot="caption">Sample 1</span></sf-viewport>
+      <sf-viewport slot="second">${contours(8, 'Placeholder: sample two')}<span slot="caption">Sample 2</span></sf-viewport>
+      <sf-viewport slot="third">${trace(5, 'Placeholder: sample three')}<span slot="caption">Sample 3</span></sf-viewport>
+      <sf-viewport slot="fourth">${plan(11, 'Placeholder: sample four')}<span slot="caption">Sample 4</span></sf-viewport>
+    </sf-quad>
   </sf-frame>`,
 };
 

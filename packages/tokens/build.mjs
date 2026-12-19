@@ -78,6 +78,47 @@ for (const [frame, selector] of Object.entries(frames)) {
   await sd.buildAllPlatforms();
 }
 
+// Densities: scale factors for controls and content, plus the space and type scales
+// multiplied out, so a nested density resets them. Standard is the default on :root.
+const densitySource = JSON.parse(
+  await readFile(new URL('./src/density/densities.json', import.meta.url), 'utf8'),
+);
+const baseTokens = JSON.parse(
+  await readFile(new URL('./dist/tokens.json', import.meta.url), 'utf8'),
+);
+const scaled = (value, factor) => `${Number((Number.parseFloat(value) * factor).toFixed(4))}rem`;
+const densities = {};
+for (const [density, d] of Object.entries(densitySource)) {
+  if (density.startsWith('$')) continue;
+  const vars = {
+    'density-control': d.control,
+    'density-gap': d.gap,
+    'density-inline': d.inline,
+    ...Object.fromEntries(
+      Object.entries(baseTokens.space).map(([k, v]) => [`space-${k}`, scaled(v, d.space)]),
+    ),
+    ...Object.fromEntries(
+      Object.entries(baseTokens.font.size).map(([k, v]) => [`font-size-${k}`, scaled(v, d.type)]),
+    ),
+  };
+  const selector =
+    density === 'standard'
+      ? ':root,\n  [data-sf-density="standard"]'
+      : `[data-sf-density="${density}"]`;
+  const body = Object.entries(vars)
+    .map(([k, v]) => `    --sf-${k}: ${v};`)
+    .join('\n');
+  await writeFile(
+    new URL(`./dist/parts/density-${density}.css`, import.meta.url),
+    `  ${selector} {\n${body}\n  }\n`,
+  );
+  densities[density] = { ...d, vars };
+}
+await writeFile(
+  new URL('./dist/densities.json', import.meta.url),
+  `${JSON.stringify(densities, null, 2)}\n`,
+);
+
 // Themes: color roles only. Relics is the default on :root; every theme, Relics
 // included, can also be set on any element with data-sf-theme.
 const themeFiles = (await readdir(new URL('./src/theme/', import.meta.url)))
@@ -145,9 +186,13 @@ await writeFile(
 );
 
 const parts = await Promise.all(
-  ['base', 'frame-standard', 'frame-narrow', ...Object.keys(themes).map((t) => `theme-${t}`)].map(
-    (p) => readFile(new URL(`./dist/parts/${p}.css`, import.meta.url), 'utf8'),
-  ),
+  [
+    'base',
+    'frame-standard',
+    'frame-narrow',
+    ...Object.keys(densities).map((d) => `density-${d}`),
+    ...Object.keys(themes).map((t) => `theme-${t}`),
+  ].map((p) => readFile(new URL(`./dist/parts/${p}.css`, import.meta.url), 'utf8')),
 );
 await writeFile(
   new URL('./dist/tokens.css', import.meta.url),

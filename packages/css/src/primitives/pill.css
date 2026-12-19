@@ -6,8 +6,8 @@
     justify-content: flex-end;
     box-sizing: border-box;
     min-block-size: var(--sf-control-height);
-    min-inline-size: calc(var(--sf-control-height) * 2.5);
-    padding-inline: calc(var(--sf-control-height) * 0.5);
+    min-inline-size: calc(var(--sf-control-height) * 2.5 * var(--sf-density-inline, 1));
+    padding-inline: calc(var(--sf-control-height) * 0.5 * var(--sf-density-inline, 1));
     border: 0;
     border-radius: var(--sf-shape-pill-radius);
     background: var(--sf-color-tertiary);

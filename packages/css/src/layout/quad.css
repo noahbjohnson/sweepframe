@@ -27,3 +27,91 @@
     }
   }
 }
+
+/*
+ * The swept four-up: each window sits in its own small frame, an arm of blocks joined by
+ * an elbow to a thin bar, and the four are mirrored so every elbow's outer corner points
+ * at the center. The black cross between them is the gap.
+ *
+ * Markup: .sf-quad > .sf-quad__grid.sf-quad__grid--swept > four .sf-quadrant, each with
+ * .sf-quadrant__content, .sf-quadrant__arm, .sf-quadrant__elbow.sf-elbow and
+ * .sf-quadrant__cap. The modifier names the corner of the grid the quadrant sits in.
+ */
+@layer sf.layout {
+  .sf-quad__grid--swept {
+    gap: calc(var(--sf-segment-gap) * 2.5);
+    background: none;
+  }
+
+  .sf-quadrant {
+    --sf-quadrant-color: var(--sf-color-secondary);
+    --sf-quadrant-arm: round(calc(var(--sf-sidebar-width) * 0.8), 1px);
+    --sf-quadrant-bar: round(calc(var(--sf-bar-thickness) * 0.55), 1px);
+    --sf-quadrant-cap: var(--sf-quadrant-bar);
+
+    display: grid;
+    grid-template: "content arm" minmax(0, 1fr) "elbow elbow" auto / minmax(0, 1fr) var(--sf-quadrant-arm);
+    gap: var(--sf-segment-gap) var(--sf-space-4);
+  }
+
+  .sf-quadrant--top-end {
+    grid-template: "arm content" minmax(0, 1fr) "elbow elbow" auto / var(--sf-quadrant-arm) minmax(0, 1fr);
+  }
+
+  .sf-quadrant--bottom-start {
+    grid-template: "elbow elbow" auto "content arm" minmax(0, 1fr) / minmax(0, 1fr) var(--sf-quadrant-arm);
+  }
+
+  .sf-quadrant--bottom-end {
+    grid-template: "elbow elbow" auto "arm content" minmax(0, 1fr) / var(--sf-quadrant-arm) minmax(0, 1fr);
+  }
+
+  .sf-quadrant__content {
+    grid-area: content;
+    min-inline-size: 0;
+  }
+
+  /* The arm: a column of blocks that share its height. */
+  .sf-quadrant__arm {
+    grid-area: arm;
+    display: flex;
+    flex-direction: column;
+    gap: var(--sf-segment-gap);
+    min-block-size: calc(var(--sf-control-height) * 2);
+  }
+
+  .sf-quadrant__arm > * {
+    flex: 1 1 auto;
+  }
+
+  /* The elbow runs the quadrant's full width: its thin arm is the bar along the center. */
+  .sf-quadrant__elbow {
+    --sf-elbow-arm: var(--sf-quadrant-arm);
+    --sf-elbow-bar: var(--sf-quadrant-bar);
+
+    grid-area: elbow;
+    margin-inline-start: calc(var(--sf-quadrant-cap) + var(--sf-segment-gap));
+    background: var(--sf-quadrant-color);
+  }
+
+  .sf-quadrant:is(.sf-quadrant--top-end, .sf-quadrant--bottom-end) > .sf-quadrant__elbow {
+    margin-inline: 0 calc(var(--sf-quadrant-cap) + var(--sf-segment-gap));
+  }
+
+  /* The detached end of the bar, at the outer edge. */
+  .sf-quadrant__cap {
+    grid-area: elbow;
+    place-self: end start;
+    inline-size: var(--sf-quadrant-cap);
+    block-size: var(--sf-quadrant-bar);
+    background: var(--sf-quadrant-color);
+  }
+
+  .sf-quadrant:is(.sf-quadrant--top-end, .sf-quadrant--bottom-end) > .sf-quadrant__cap {
+    justify-self: end;
+  }
+
+  .sf-quadrant:is(.sf-quadrant--bottom-start, .sf-quadrant--bottom-end) > .sf-quadrant__cap {
+    align-self: start;
+  }
+}

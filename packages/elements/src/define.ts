@@ -9,6 +9,7 @@ import { SfFrame } from './sf-frame.js';
 import { SfMeter } from './sf-meter.js';
 import { SfPanel } from './sf-panel.js';
 import { SfPlot, SfPlotPoint } from './sf-plot.js';
+import { SfQuad } from './sf-quad.js';
 import { SfReadout } from './sf-readout.js';
 import { SfTab, SfTabPanel, SfTabs } from './sf-tabs.js';
 import { SfToggle } from './sf-toggle.js';
@@ -27,6 +28,7 @@ const elements = {
   'sf-panel': SfPanel,
   'sf-plot': SfPlot,
   'sf-plot-point': SfPlotPoint,
+  'sf-quad': SfQuad,
   'sf-readout': SfReadout,
   'sf-tab': SfTab,
   'sf-tab-panel': SfTabPanel,

@@ -16,6 +16,7 @@ import {
   SfPanel as SfPanelElement,
   SfPlot as SfPlotElement,
   SfPlotPoint as SfPlotPointElement,
+  SfQuad as SfQuadElement,
   SfReadout as SfReadoutElement,
   SfTab as SfTabElement,
   SfTabPanel as SfTabPanelElement,
@@ -158,6 +159,14 @@ export const SfPlotPoint = wrap({
   elementClass: SfPlotPointElement,
   displayName: 'SfPlotPoint',
   attributes: { x: 'x', y: 'y', tone: 'tone', marker: 'marker' },
+});
+
+/** A four-up display: four windows, each in its own small frame of an arm, an elbow and a thin bar, mirrored so the four elbows sweep toward the center. Use it to compare four pictures, charts or readings. Below about 34rem the four stack in one column. Renders `<sf-quad>`. */
+export const SfQuad = wrap({
+  tagName: 'sf-quad',
+  elementClass: SfQuadElement,
+  displayName: 'SfQuad',
+  attributes: { label: 'label', tone: 'tone', lowerTone: 'lower-tone' },
 });
 
 /** A numeric readout in tabular figures with an optional label. With `count-up`, numeric changes count up or down over the base motion duration, unless the user asks for reduced motion. With `live`, the final value is announced politely; the animated digits are hidden from assistive technology so they don't announce every frame. Renders `<sf-readout>`. */

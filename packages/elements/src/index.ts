@@ -13,6 +13,7 @@ export { SfFrame } from './sf-frame.js';
 export { SfMeter } from './sf-meter.js';
 export { SfPanel } from './sf-panel.js';
 export { SfPlot, SfPlotPoint } from './sf-plot.js';
+export { SfQuad } from './sf-quad.js';
 export { SfReadout } from './sf-readout.js';
 export { SfTab, SfTabPanel, SfTabs } from './sf-tabs.js';
 export { SfToggle } from './sf-toggle.js';

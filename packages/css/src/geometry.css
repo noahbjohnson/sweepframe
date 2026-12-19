@@ -1,21 +1,34 @@
 /*
- * Frame geometry derived from the frame ratio tokens. Declared on every element that sets a
- * frame so nested frames recompute instead of inheriting the outer frame's resolved lengths.
+ * Lengths derived from the frame ratio tokens and the density factors. Declared on every
+ * element that sets a frame or a density, so a nested one recomputes instead of inheriting
+ * the outer one's resolved lengths.
+ *
+ * Density scales controls and content: the control height, the gaps, and (through the
+ * tokens) the space and type scales. The frame's bars, side arm and elbows are built on
+ * the frame unit, which density does not touch.
  */
 @layer sf.tokens {
   :root,
-  [data-sf-frame] {
-    --sf-control-height: max(var(--sf-geometry-control-height), var(--sf-shape-target-min));
+  [data-sf-frame],
+  [data-sf-density] {
+    --sf-frame-unit: max(var(--sf-geometry-control-height), var(--sf-shape-target-min));
+    --sf-control-height: max(
+      calc(var(--sf-geometry-control-height) * var(--sf-density-control, 1)),
+      var(--sf-shape-target-min)
+    );
 
     /* Rounded to whole pixels so mask layers and grid tracks meet without hairline seams. */
-    --sf-bar-thickness: round(calc(var(--sf-control-height) / var(--sf-geometry-bar-ratio)), 1px);
+    --sf-bar-thickness: round(calc(var(--sf-frame-unit) / var(--sf-geometry-bar-ratio)), 1px);
     --sf-sidebar-width: round(calc(var(--sf-bar-thickness) * var(--sf-geometry-sidebar-ratio)), 1px);
     --sf-elbow-outer-radius: round(calc(var(--sf-bar-thickness) * var(--sf-geometry-outer-ratio)), 1px);
     --sf-elbow-inner-radius: round(
       calc(var(--sf-elbow-outer-radius) * var(--sf-geometry-inner-ratio)),
       1px
     );
-    --sf-segment-gap: round(calc(var(--sf-control-height) * var(--sf-geometry-gap-ratio)), 1px);
+    --sf-segment-gap: round(
+      calc(var(--sf-control-height) * var(--sf-geometry-gap-ratio) * var(--sf-density-gap, 1)),
+      1px
+    );
     --sf-segment-gap-narrow: calc(var(--sf-segment-gap) * 0.5);
   }
 }

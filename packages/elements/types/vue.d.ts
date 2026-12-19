@@ -15,6 +15,7 @@ import type {
   SfPanel,
   SfPlot,
   SfPlotPoint,
+  SfQuad,
   SfReadout,
   SfTab,
   SfTabPanel,
@@ -62,6 +63,7 @@ declare module 'vue' {
       Props<SfPlot, 'label' | 'columns' | 'rows' | 'xMin' | 'xMax' | 'yMin' | 'yMax'>
     >;
     'sf-plot-point': DefineComponent<Props<SfPlotPoint, 'x' | 'y' | 'tone' | 'marker'>>;
+    'sf-quad': DefineComponent<Props<SfQuad, 'label' | 'tone' | 'lowerTone'>>;
     'sf-readout': DefineComponent<
       Props<SfReadout, 'value' | 'label' | 'digits' | 'countUp' | 'live'>
     >;

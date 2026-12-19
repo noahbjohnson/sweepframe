@@ -424,3 +424,45 @@ test.describe('sf-dpad', () => {
     expect(Math.min(...sizes)).toBeGreaterThanOrEqual(24);
   });
 });
+
+test.describe('sf-quad', () => {
+  test('is a named group, and the four elbows sweep toward the center', async ({ page }) => {
+    await story(page, 'elements-sf-quad--default');
+    await expect(page.getByRole('group', { name: 'Sample comparison' })).toBeVisible();
+    const layout = await page.evaluate(() => {
+      const root = document.querySelector('sf-quad')?.shadowRoot as ShadowRoot;
+      const grid = root.querySelector('.sf-quad__grid')?.getBoundingClientRect() as DOMRect;
+      const center = { x: grid.x + grid.width / 2, y: grid.y + grid.height / 2 };
+      return [...root.querySelectorAll('.sf-quadrant')].map((quadrant) => {
+        const elbow = quadrant
+          .querySelector('.sf-quadrant__elbow')
+          ?.getBoundingClientRect() as DOMRect;
+        const content = quadrant
+          .querySelector('.sf-quadrant__content')
+          ?.getBoundingClientRect() as DOMRect;
+        const arm = quadrant.querySelector('.sf-quadrant__arm')?.getBoundingClientRect() as DOMRect;
+        const mid = (box: DOMRect) => ({ x: box.x + box.width / 2, y: box.y + box.height / 2 });
+        // The arm is nearer the center line than the content, and the elbow nearer the
+        // center row than the content.
+        return (
+          Math.abs(mid(arm).x - center.x) < Math.abs(mid(content).x - center.x) &&
+          Math.abs(mid(elbow).y - center.y) < Math.abs(mid(content).y - center.y)
+        );
+      });
+    });
+    expect(layout).toEqual([true, true, true, true]);
+  });
+
+  test('stacks in one column when narrow', async ({ page }) => {
+    await story(page, 'elements-sf-quad--narrow');
+    const columns = await page.evaluate(() => {
+      const root = document.querySelector('sf-quad')?.shadowRoot as ShadowRoot;
+      return new Set(
+        [...root.querySelectorAll('.sf-quadrant')].map((q) =>
+          Math.round(q.getBoundingClientRect().x),
+        ),
+      ).size;
+    });
+    expect(columns).toBe(1);
+  });
+});

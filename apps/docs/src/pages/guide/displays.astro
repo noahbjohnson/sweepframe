@@ -98,9 +98,19 @@ import Guide from '../../layouts/Guide.astro';
       pairs, and <code>sf-record-title</code> sets the subject's name large at the end.
       <code>sf-status</code> is a single large line for a message; give it
       <code>role="status"</code> or <code>role="alert"</code> when it appears while the page
-      is open. For four windows side by side there is the <code>sf-quad</code> layout.
+      is open.
     </p>
     <pre tabindex="0"><code>{code.record}</code></pre>
+
+    <h2 id="quad">Compare four things</h2>
+    <p>
+      <code>sf-quad</code> shows four windows at once. Each sits in its own small frame, an
+      arm joined by an elbow to a thin bar, and the four are mirrored so the elbows sweep
+      toward the center. Put content in the <code>first</code> to <code>fourth</code> slots.
+      Each arm can take blocks through <code>first-arm</code> and so on; an arm left empty
+      shows one plain block. On a narrow screen the four stack in a column.
+    </p>
+    <pre tabindex="0"><code>{code.quad}</code></pre>
 
     <h2 id="together">See them together</h2>
     <p>

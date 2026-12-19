@@ -113,6 +113,10 @@
     "./sf-dpad.js": {
       "types": "./dist/sf-dpad.d.ts",
       "default": "./dist/sf-dpad.js"
+    },
+    "./sf-quad.js": {
+      "types": "./dist/sf-quad.d.ts",
+      "default": "./dist/sf-quad.js"
     }
   },
   "scripts": {

@@ -37,14 +37,28 @@ export default {
         dynamicTitle: true,
       },
     },
+    density: {
+      description: 'Density of controls and content (data-sf-density)',
+      toolbar: {
+        title: 'Density',
+        icon: 'grow',
+        items: [
+          { value: 'standard', title: 'Standard density' },
+          { value: 'compact', title: 'Compact' },
+          { value: 'comfortable', title: 'Comfortable' },
+        ],
+        dynamicTitle: true,
+      },
+    },
   },
-  initialGlobals: { frame: 'standard', theme: 'relics' },
+  initialGlobals: { frame: 'standard', theme: 'relics', density: 'standard' },
   decorators: [
     (story, context) =>
       html`<div
         class="sf-root sb-stage"
         data-sf-frame=${context.globals.frame}
         data-sf-theme=${context.globals.theme}
+        data-sf-density=${context.globals.density}
       >
         ${story()}
       </div>`,

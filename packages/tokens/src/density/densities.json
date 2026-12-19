@@ -1,0 +1,27 @@
+{
+  "$description": "Density: how tightly controls and content are set, apart from the frame. Each value multiplies a base size. The frame's bars, side arm and elbows do not change with density.",
+  "standard": {
+    "$description": "The default. Controls sit at the 24px minimum target height.",
+    "control": 1,
+    "gap": 1,
+    "inline": 1,
+    "space": 1,
+    "type": 1
+  },
+  "compact": {
+    "$description": "Denser panels, after the busier late-1990s consoles: closer gaps, narrower pills, smaller text. Controls keep the 24px minimum height, and the gap stays inside the grammar's band (g/U at least 0.2).",
+    "control": 1,
+    "gap": 0.67,
+    "inline": 0.7,
+    "space": 0.75,
+    "type": 0.9
+  },
+  "comfortable": {
+    "$description": "Larger controls and looser spacing, for touch screens and for reading at a distance.",
+    "control": 1.5,
+    "gap": 1,
+    "inline": 1,
+    "space": 1.25,
+    "type": 1.125
+  }
+}

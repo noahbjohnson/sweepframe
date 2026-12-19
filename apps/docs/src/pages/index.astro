@@ -45,9 +45,9 @@ defineSweepframe();`}</code></pre>
 
     <h2>Themes and frames</h2>
     <p>
-      Three attributes control the look. You can set them on the body or on any element, and
-      each one applies to everything inside that element. Theme and frame work independently,
-      so any theme can be combined with either frame.
+      Four attributes control the look. You can set them on the body or on any element, and
+      each one applies to everything inside that element. They work independently, so any
+      theme can be combined with either frame and any density.
     </p>
     <ul>
       <li>
@@ -57,6 +57,10 @@ defineSweepframe();`}</code></pre>
       <li>
         <code>data-sf-frame</code> picks the geometry. The default is <code>standard</code>,
         and <code>narrow</code> gives thinner bars and a slimmer side arm.
+      </li>
+      <li>
+        <code>data-sf-density</code> picks how tightly the controls and content are set:
+        <code>compact</code>, <code>standard</code> or <code>comfortable</code>.
       </li>
       <li>
         <code>data-sf-alert-frame</code> recolors a frame for the length of an alert. Set it

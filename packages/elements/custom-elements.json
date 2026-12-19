@@ -1926,6 +1926,127 @@
     },
     {
       "kind": "javascript-module",
+      "path": "src/sf-quad.ts",
+      "declarations": [
+        {
+          "kind": "class",
+          "description": "A four-up display: four windows, each in its own small frame of an arm, an elbow and a\nthin bar, mirrored so the four elbows sweep toward the center. Use it to compare four\npictures, charts or readings. Below about 34rem the four stack in one column.\n\nEach arm takes blocks, such as `<span class=\"sf-block sf-role-tertiary\">04-107</span>`;\nan arm with none shows a single plain block.",
+          "name": "SfQuad",
+          "cssParts": [
+            {
+              "description": "Each of the four frames.",
+              "name": "quadrant"
+            }
+          ],
+          "slots": [
+            {
+              "description": "Content of the top start window.",
+              "name": "first"
+            },
+            {
+              "description": "Content of the top end window.",
+              "name": "second"
+            },
+            {
+              "description": "Content of the bottom start window.",
+              "name": "third"
+            },
+            {
+              "description": "Content of the bottom end window.",
+              "name": "fourth"
+            },
+            {
+              "description": "Blocks for the first window's arm. Also `second-arm`, `third-arm`, `fourth-arm`.",
+              "name": "first-arm"
+            }
+          ],
+          "members": [
+            {
+              "kind": "field",
+              "name": "label",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "description": "An accessible name for the group of four.",
+              "default": "''",
+              "attribute": "label"
+            },
+            {
+              "kind": "field",
+              "name": "tone",
+              "privacy": "public",
+              "type": {
+                "text": "Tone"
+              },
+              "description": "Color of the two upper frames.",
+              "default": "'secondary'",
+              "attribute": "tone",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "lowerTone",
+              "privacy": "public",
+              "type": {
+                "text": "Tone"
+              },
+              "description": "Color of the two lower frames.",
+              "default": "'accent'",
+              "attribute": "lower-tone",
+              "reflects": true
+            }
+          ],
+          "attributes": [
+            {
+              "name": "label",
+              "type": {
+                "text": "string"
+              },
+              "description": "An accessible name for the group of four.",
+              "default": "''",
+              "fieldName": "label"
+            },
+            {
+              "name": "tone",
+              "type": {
+                "text": "Tone"
+              },
+              "description": "Color of the two upper frames.",
+              "default": "'secondary'",
+              "fieldName": "tone"
+            },
+            {
+              "name": "lower-tone",
+              "type": {
+                "text": "Tone"
+              },
+              "description": "Color of the two lower frames.",
+              "default": "'accent'",
+              "fieldName": "lowerTone"
+            }
+          ],
+          "superclass": {
+            "name": "LitElement",
+            "package": "lit"
+          },
+          "tagName": "sf-quad",
+          "customElement": true
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "SfQuad",
+          "declaration": {
+            "name": "SfQuad",
+            "module": "src/sf-quad.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
       "path": "src/sf-readout.ts",
       "declarations": [
         {

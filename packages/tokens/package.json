@@ -36,7 +36,8 @@
     "./tokens.js": "./dist/tokens.js",
     "./themes.json": "./dist/themes.json",
     "./frame-standard.json": "./dist/frame-standard.json",
-    "./frame-narrow.json": "./dist/frame-narrow.json"
+    "./frame-narrow.json": "./dist/frame-narrow.json",
+    "./densities.json": "./dist/densities.json"
   },
   "scripts": {
     "build": "node build.mjs",

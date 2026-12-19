@@ -14,6 +14,7 @@ import type {
   SfPanel,
   SfPlot,
   SfPlotPoint,
+  SfQuad,
   SfReadout,
   SfTab,
   SfTabPanel,
@@ -101,6 +102,11 @@ declare module '@solidjs/web' {
         y?: SfPlotPoint['y'];
         tone?: SfPlotPoint['tone'];
         marker?: SfPlotPoint['marker'];
+      };
+      'sf-quad': HTMLAttributes<SfQuad> & {
+        label?: SfQuad['label'];
+        tone?: SfQuad['tone'];
+        'lower-tone'?: SfQuad['lowerTone'];
       };
       'sf-readout': HTMLAttributes<SfReadout> & {
         value?: SfReadout['value'];
