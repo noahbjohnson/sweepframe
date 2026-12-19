@@ -124,7 +124,7 @@ export class SfTabs extends LitElement {
   static override styles = css`
     :host {
       display: grid;
-      grid-template-columns: var(--sf-sidebar-width) minmax(0, 1fr);
+      grid-template-columns: minmax(var(--sf-sidebar-width), max-content) minmax(0, 1fr);
       gap: calc(var(--sf-segment-gap) * 4);
     }
 
