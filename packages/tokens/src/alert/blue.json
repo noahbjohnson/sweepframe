@@ -1,0 +1,77 @@
+{
+  "color": {
+    "$description": "Blue alert frame scheme: blue and white (C9). Opt in with data-sf-alert-frame=\"blue\".",
+    "surface": {
+      "$type": "color",
+      "$value": "#000000"
+    },
+    "on-surface": {
+      "$type": "color",
+      "$value": "#ffffff"
+    },
+    "primary": {
+      "$type": "color",
+      "$value": "#5c9dff"
+    },
+    "on-primary": {
+      "$type": "color",
+      "$value": "#000000"
+    },
+    "secondary": {
+      "$type": "color",
+      "$value": "#cfe0ff"
+    },
+    "on-secondary": {
+      "$type": "color",
+      "$value": "#000000"
+    },
+    "tertiary": {
+      "$type": "color",
+      "$value": "#eef4ff"
+    },
+    "on-tertiary": {
+      "$type": "color",
+      "$value": "#000000"
+    },
+    "accent": {
+      "$type": "color",
+      "$value": "#8fb8ff"
+    },
+    "on-accent": {
+      "$type": "color",
+      "$value": "#000000"
+    },
+    "neutral": {
+      "$type": "color",
+      "$value": "#ffffff"
+    },
+    "on-neutral": {
+      "$type": "color",
+      "$value": "#000000"
+    },
+    "alert": {
+      "$type": "color",
+      "$value": "#ff6655"
+    },
+    "on-alert": {
+      "$type": "color",
+      "$value": "#000000"
+    },
+    "caution": {
+      "$type": "color",
+      "$value": "#ffe066"
+    },
+    "on-caution": {
+      "$type": "color",
+      "$value": "#000000"
+    },
+    "muted": {
+      "$type": "color",
+      "$value": "#3f6fc0"
+    },
+    "focus": {
+      "$type": "color",
+      "$value": "#ffffff"
+    }
+  }
+}

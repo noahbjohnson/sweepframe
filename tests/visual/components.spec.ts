@@ -169,3 +169,99 @@ test.describe('sf-readout', () => {
     expect(shown).toBe('1298');
   });
 });
+
+test.describe('sf-alert', () => {
+  test('red and blue alerts are assertive, yellow is a polite status', async ({ page }) => {
+    await story(page, 'elements-sf-alert--levels');
+    await expect(page.getByRole('alert')).toHaveCount(3);
+    await expect(page.getByRole('alert').nth(0)).toHaveText('Red alert');
+    await expect(page.getByRole('alert').nth(1)).toHaveText('Blue alert');
+    // A custom label goes in the slot.
+    // A custom label goes in the slot and replaces the default.
+    const slotted = await page.evaluate(() => {
+      const slot = document.querySelectorAll('sf-alert')[3].shadowRoot?.querySelector('slot');
+      return slot
+        ?.assignedNodes()
+        .map((n) => n.textContent)
+        .join('');
+    });
+    expect(slotted).toBe('Intruder alert');
+    await expect(page.getByRole('status')).toHaveText('Yellow alert');
+  });
+
+  test('pulse stops within five seconds and is off under reduced motion', async ({ page }) => {
+    await story(page, 'elements-sf-alert--pulse');
+    const timing = () =>
+      page.evaluate(() => {
+        const cap = document
+          .querySelector('sf-alert')
+          ?.shadowRoot?.querySelector('.sf-alert__cap') as HTMLElement;
+        return cap.getAnimations().map((a) => {
+          const t = a.effect?.getComputedTiming();
+          return Number(t?.duration) * Number(t?.iterations);
+        });
+      });
+    const durations = await timing();
+    expect(durations.length).toBe(1);
+    expect(durations[0]).toBeLessThanOrEqual(5000);
+    await page.emulateMedia({ reducedMotion: 'reduce' });
+    await story(page, 'elements-sf-alert--pulse');
+    expect(await timing()).toEqual([]);
+  });
+
+  test('alert frames recolor the components inside them', async ({ page }) => {
+    await story(page, 'elements-sf-alert--alert-frames');
+    const primary = await page.evaluate(() =>
+      [...document.querySelectorAll('[data-sf-alert-frame]')].map((el) =>
+        getComputedStyle(el).getPropertyValue('--sf-color-primary').trim(),
+      ),
+    );
+    // The CSS build may shorten hex colors; compare the long form.
+    const long = (hex: string) =>
+      hex.length === 4 ? `#${[...hex.slice(1)].map((c) => c + c).join('')}` : hex;
+    expect(primary.map(long)).toEqual(['#ff6655', '#5c9dff']);
+  });
+});
+
+test.describe('sf-data-cascade', () => {
+  const cells = (page: Page) =>
+    page.evaluate(() =>
+      [
+        ...(document.querySelector('sf-data-cascade')?.shadowRoot?.querySelectorAll('span') ?? []),
+      ].map((s) => s.textContent),
+    );
+
+  test('is hidden from assistive technology and draws its grid', async ({ page }) => {
+    await story(page, 'elements-sf-data-cascade--cascade');
+    const cascade = page.locator('sf-data-cascade');
+    await expect(cascade).toHaveAttribute('aria-hidden', 'true');
+    expect((await cells(page)).length).toBe(80);
+  });
+
+  test('changes, then holds still after five seconds', async ({ page }) => {
+    await story(page, 'elements-sf-data-cascade--cascade');
+    const first = await cells(page);
+    await page.waitForTimeout(1000);
+    expect(await cells(page)).not.toEqual(first);
+    await page.waitForTimeout(4500);
+    const settled = await cells(page);
+    await page.waitForTimeout(800);
+    expect(await cells(page)).toEqual(settled);
+  });
+
+  test('never changes under reduced motion', async ({ page }) => {
+    await page.emulateMedia({ reducedMotion: 'reduce' });
+    await story(page, 'elements-sf-data-cascade--cascade');
+    const first = await cells(page);
+    await page.waitForTimeout(1000);
+    expect(await cells(page)).toEqual(first);
+  });
+
+  test('pause stops a continuous cascade', async ({ page }) => {
+    await story(page, 'elements-sf-data-cascade--continuous');
+    await page.getByRole('switch', { name: 'Pause' }).click();
+    const paused = await cells(page);
+    await page.waitForTimeout(800);
+    expect(await cells(page)).toEqual(paused);
+  });
+});

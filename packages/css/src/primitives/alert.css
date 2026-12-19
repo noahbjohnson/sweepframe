@@ -1,0 +1,98 @@
+/*
+ * C8, C9: an alert banner. A bar in the escalation color with caps, a pattern block and a
+ * label, so the state never rests on color alone (WCAG 1.4.1). Red alert uses vertical
+ * bars, caution (yellow) a diagonal hatch, blue alert horizontal rules.
+ */
+@layer sf.primitives {
+  .sf-alert {
+    --sf-alert-color: var(--sf-color-alert);
+    --sf-alert-on-color: var(--sf-color-on-alert);
+
+    display: flex;
+    align-items: stretch;
+    gap: var(--sf-segment-gap);
+    min-block-size: calc(var(--sf-control-height) * 1.5);
+    color: var(--sf-alert-on-color);
+  }
+
+  .sf-alert--caution {
+    --sf-alert-color: var(--sf-color-caution);
+    --sf-alert-on-color: var(--sf-color-on-caution);
+  }
+
+  .sf-alert--blue {
+    --sf-alert-color: var(--sf-color-accent);
+    --sf-alert-on-color: var(--sf-color-on-accent);
+  }
+
+  .sf-alert__cap {
+    flex: 0 0 auto;
+    inline-size: calc(var(--sf-control-height) * 0.75);
+    border-start-start-radius: var(--sf-shape-pill-radius);
+    border-end-start-radius: var(--sf-shape-pill-radius);
+    background: var(--sf-alert-color);
+  }
+
+  .sf-alert__cap--end {
+    border-radius: 0;
+    border-start-end-radius: var(--sf-shape-pill-radius);
+    border-end-end-radius: var(--sf-shape-pill-radius);
+  }
+
+  /* Pattern strokes are in the surface color, which reaches 3:1 against every fill. */
+  .sf-alert__pattern {
+    flex: 0 0 auto;
+    inline-size: calc(var(--sf-control-height) * 2);
+    background-color: var(--sf-alert-color);
+    background-image: repeating-linear-gradient(
+      90deg,
+      transparent 0 0.5rem,
+      var(--sf-alert-on-color) 0.5rem 0.75rem
+    );
+  }
+
+  .sf-alert--caution .sf-alert__pattern {
+    background-image: repeating-linear-gradient(
+      45deg,
+      transparent 0 0.4rem,
+      var(--sf-alert-on-color) 0.4rem 0.6rem
+    );
+  }
+
+  .sf-alert--blue .sf-alert__pattern {
+    background-image: repeating-linear-gradient(
+      180deg,
+      transparent 0 0.35rem,
+      var(--sf-alert-on-color) 0.35rem 0.5rem
+    );
+  }
+
+  .sf-alert__label {
+    display: flex;
+    flex: 1 1 auto;
+    align-items: center;
+    justify-content: flex-end;
+    min-inline-size: 0;
+    padding-inline: var(--sf-space-3);
+    background: var(--sf-alert-color);
+    font-size: calc(var(--sf-control-height) * 0.75);
+    letter-spacing: var(--sf-font-tracking);
+    text-transform: uppercase;
+    white-space: nowrap;
+  }
+
+  /*
+   * An opt-in pulse that stops by itself: four 1.2 s cycles, under five seconds in all
+   * (WCAG 2.2.2) and far below three flashes a second (2.3.1). Off under reduced motion.
+   */
+  @media (prefers-reduced-motion: no-preference) {
+    .sf-alert--pulse .sf-alert__cap,
+    .sf-alert--pulse .sf-alert__pattern {
+      animation: sf-alert-pulse 1.2s ease-in-out 4;
+    }
+  }
+
+  @keyframes sf-alert-pulse {
+    50% { opacity: 0.35; }
+  }
+}

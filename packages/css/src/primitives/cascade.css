@@ -1,0 +1,27 @@
+/*
+ * T6, I5: a data cascade, columns of right-aligned numerals of varying length in role
+ * colors on the surface. Decorative: hide it from assistive technology.
+ */
+@layer sf.primitives {
+  .sf-cascade {
+    display: grid;
+    grid-auto-flow: column;
+    grid-auto-columns: max-content;
+    gap: var(--sf-segment-gap) calc(var(--sf-control-height) * 0.75);
+    font-size: calc(var(--sf-control-height) * 0.55);
+    font-variant-numeric: tabular-nums;
+    line-height: 1.2;
+    letter-spacing: var(--sf-font-tracking);
+    overflow: hidden;
+  }
+
+  .sf-cascade__column {
+    display: grid;
+    align-content: start;
+    justify-items: end;
+    color: var(--sf-color-neutral);
+  }
+
+  .sf-cascade__column:nth-child(3n + 2) { color: var(--sf-color-primary); }
+  .sf-cascade__column:nth-child(3n) { color: var(--sf-color-secondary); }
+}

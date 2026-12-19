@@ -89,9 +89,21 @@ const themeSources = {
   ...Object.fromEntries(
     themeFiles.map((t) => [t, { source: [`src/theme/${t}.json`], refs: false }]),
   ),
+  // Alert frame schemes (C9): opt-in whole-frame recolor, built like themes so the same
+  // contrast checks apply. They come last so they win over a theme on the same element.
+  'alert-red': {
+    source: ['src/alert/red.json'],
+    refs: false,
+    selector: '[data-sf-alert-frame="red"]',
+  },
+  'alert-blue': {
+    source: ['src/alert/blue.json'],
+    refs: false,
+    selector: '[data-sf-alert-frame="blue"]',
+  },
 };
 const themes = {};
-for (const [theme, { source, refs }] of Object.entries(themeSources)) {
+for (const [theme, { source, refs, selector }] of Object.entries(themeSources)) {
   const sd = new StyleDictionary({
     source,
     usesDtcg: true,
@@ -105,7 +117,7 @@ for (const [theme, { source, refs }] of Object.entries(themeSources)) {
             destination: `parts/theme-${theme}.css`,
             format: 'sweepframe/css-block',
             filter: (token) => token.path[0] === 'color',
-            options: { selector: `[data-sf-theme="${theme}"]`, outputReferences: refs },
+            options: { selector: selector ?? `[data-sf-theme="${theme}"]`, outputReferences: refs },
           },
         ],
       },

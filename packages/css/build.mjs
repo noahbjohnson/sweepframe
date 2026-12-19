@@ -22,6 +22,8 @@ const files = [
   'primitives/elbow.css',
   'primitives/panel.css',
   'primitives/readout.css',
+  'primitives/alert.css',
+  'primitives/cascade.css',
   'layout/frame.css',
   'layout/split.css',
   'layout/frame-narrow.css',
