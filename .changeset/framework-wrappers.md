@@ -1,5 +1,6 @@
 ---
 '@sweepframe/elements': minor
+'@sweepframe/react': minor
 ---
 
 Add framework support, generated from the Custom Elements Manifest.
