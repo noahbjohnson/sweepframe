@@ -1,6 +1,6 @@
 import { readFileSync } from 'node:fs';
 import AxeBuilder from '@axe-core/playwright';
-import { expect, test } from '@playwright/test';
+import { expect, type Page, test } from '@playwright/test';
 
 // Every Storybook story, in both eras: a screenshot and an axe check at WCAG 2.2 AA.
 const storybook = 'http://localhost:4174';
@@ -11,6 +11,23 @@ const stories = Object.entries(index.entries)
   .filter(([, entry]) => entry.type === 'story')
   .map(([id]) => id);
 
+// Storybook's accessibility addon runs axe in the same frame after each render, and axe
+// refuses to start while another run is in progress, so retry briefly.
+async function axe(page: Page) {
+  for (let attempt = 0; ; attempt++) {
+    try {
+      const results = await new AxeBuilder({ page })
+        .include('#storybook-root')
+        .withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa'])
+        .analyze();
+      return results.violations;
+    } catch (error) {
+      if (attempt >= 10 || !String(error).includes('Axe is already running')) throw error;
+      await page.waitForTimeout(300);
+    }
+  }
+}
+
 for (const id of stories) {
   for (const era of ['late', 'early']) {
     test(`story ${id} ${era}`, async ({ page }) => {
@@ -19,11 +36,7 @@ for (const id of stories) {
       await page.locator('#storybook-root').waitFor();
       await page.evaluate(() => document.fonts.ready);
       await expect(page).toHaveScreenshot(`story-${id}-${era}.png`);
-      const results = await new AxeBuilder({ page })
-        .include('#storybook-root')
-        .withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa'])
-        .analyze();
-      expect(results.violations).toEqual([]);
+      expect(await axe(page)).toEqual([]);
     });
   }
 }

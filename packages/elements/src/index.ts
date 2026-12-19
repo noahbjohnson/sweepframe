@@ -1,11 +1,16 @@
 import { defineSweepframe } from './define.js';
 
 export { defineSweepframe } from './define.js';
+export { version } from './generated/styles.js';
 export { SfBar } from './sf-bar.js';
 export { SfButton } from './sf-button.js';
+export { SfButtonGroup } from './sf-button-group.js';
 export { SfElbow } from './sf-elbow.js';
 export { SfFrame } from './sf-frame.js';
-export const version = '0.0.0';
+export { SfPanel } from './sf-panel.js';
+export { SfReadout } from './sf-readout.js';
+export { SfTab, SfTabPanel, SfTabs } from './sf-tabs.js';
+export { SfToggle } from './sf-toggle.js';
 
 // Importing the package entry registers the elements. Import the classes from
 // `@sweepframe/elements/sf-frame.js` and friends to register them yourself.
