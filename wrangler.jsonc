@@ -1,10 +1,13 @@
 // sweepframe.dev: a static-assets-only Worker. Cloudflare's Git integration builds with
-// `pnpm site` and deploys dist/site with `wrangler deploy`.
+// `pnpm site` and deploys dist/site with `wrangler deploy` on main. Other branches,
+// such as the Changesets version pull request, deploy a preview with `wrangler preview`,
+// which needs the `previews` block (empty: it inherits everything above).
 {
   "$schema": "./node_modules/wrangler/config-schema.json",
   "name": "sweepframe",
   "compatibility_date": "2026-12-18",
   "assets": {
     "directory": "./dist/site"
-  }
+  },
+  "previews": {}
 }
