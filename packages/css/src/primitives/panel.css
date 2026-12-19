@@ -1,0 +1,95 @@
+/*
+ * A bracket around a group of controls (G12): one thick side joined by elbows to thin top
+ * and bottom rails, open on the far side. The side is about 2.5 U wide and the rails about
+ * 0.6 U thick. The outer radius sits in the blend band for that arm ratio (G6) and the
+ * inner radius follows the era's inner ratio (G7).
+ */
+@layer sf.primitives {
+  .sf-panel {
+    --sf-panel-side: round(calc(var(--sf-control-height) * 2.5), 1px);
+    --sf-panel-rail: round(calc(var(--sf-control-height) * 0.6), 1px);
+    --sf-panel-outer: round(calc(var(--sf-panel-side) * 0.4), 1px);
+    --sf-panel-inner: round(calc(var(--sf-panel-outer) * var(--sf-geometry-inner-ratio)), 1px);
+    --sf-panel-leg: max(calc(var(--sf-panel-outer) - var(--sf-panel-rail)), var(--sf-panel-inner));
+    --sf-panel-color: var(--sf-color-secondary);
+
+    display: grid;
+    grid-template-columns: var(--sf-panel-side) minmax(0, 1fr);
+    grid-template-rows: var(--sf-panel-rail) var(--sf-panel-leg) auto var(--sf-panel-leg) var(--sf-panel-rail);
+  }
+
+  .sf-panel__side {
+    position: relative;
+    grid-column: 1;
+    grid-row: 1 / -1;
+    border-start-start-radius: var(--sf-panel-outer);
+    border-end-start-radius: var(--sf-panel-outer);
+    background: var(--sf-panel-color);
+  }
+
+  .sf-panel__side::before,
+  .sf-panel__side::after {
+    content: "";
+    position: absolute;
+    inset-inline-start: 100%;
+    inline-size: var(--sf-panel-inner);
+    block-size: var(--sf-panel-inner);
+    background: inherit;
+  }
+
+  .sf-panel__side::before {
+    inset-block-start: var(--sf-panel-rail);
+    mask: radial-gradient(
+      circle at 100% 100%,
+      transparent calc(var(--sf-panel-inner) - 0.5px),
+      black var(--sf-panel-inner)
+    );
+  }
+
+  .sf-panel__side::after {
+    inset-block-end: var(--sf-panel-rail);
+    mask: radial-gradient(
+      circle at 100% 0,
+      transparent calc(var(--sf-panel-inner) - 0.5px),
+      black var(--sf-panel-inner)
+    );
+  }
+
+  .sf-panel__rail {
+    --sf-bar-thickness: var(--sf-panel-rail);
+
+    grid-column: 2;
+  }
+
+  .sf-panel__rail > .sf-bar__segment,
+  .sf-panel__rail > .sf-bar__cap {
+    background: var(--sf-panel-color);
+  }
+
+  .sf-panel__rail > .sf-bar__title {
+    color: var(--sf-panel-color);
+  }
+
+  .sf-panel__rail--top {
+    grid-row: 1;
+  }
+
+  .sf-panel__rail--bottom {
+    grid-row: 5;
+  }
+
+  .sf-panel__body {
+    grid-column: 2;
+    grid-row: 2 / 5;
+    min-inline-size: 0;
+    padding: calc(var(--sf-panel-inner) + var(--sf-segment-gap)) calc(var(--sf-segment-gap) * 3);
+  }
+
+  .sf-panel--collapsed > .sf-panel__body {
+    display: none;
+  }
+
+  .sf-panel--collapsed {
+    grid-template-rows: var(--sf-panel-rail) var(--sf-panel-leg) 0 var(--sf-panel-leg) var(--sf-panel-rail);
+  }
+}
