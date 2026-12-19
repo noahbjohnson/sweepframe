@@ -1,4 +1,4 @@
-// Checks each era's ratio tokens against the design grammar's geometry bands (draft 2).
+// Checks each era's ratio tokens against the design grammar's geometry bands (draft 2, reviewed: blend from 3.0 t).
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 import { test } from 'node:test';
@@ -11,8 +11,8 @@ function outerBand(k) {
   let a;
   let b;
   if (k < 1.5) return [1.1, 1.35];
-  if (k <= 3.5) [a, b] = [0.5, 1.0];
-  else if (k < 4.5) [a, b] = [0.5 - 0.3 * (k - 3.5), 1.0 - 0.6 * (k - 3.5)];
+  if (k <= 3.0) [a, b] = [0.5, 1.0];
+  else if (k < 4.5) [a, b] = [0.5 - 0.2 * (k - 3.0), 1.0 - 0.4 * (k - 3.0)];
   else [a, b] = [0.2, 0.4];
   return [Math.max(1, a * k), b * k];
 }
