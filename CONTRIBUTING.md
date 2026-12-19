@@ -12,12 +12,15 @@ sweepframe.dev is a static-assets Worker (`wrangler.jsonc`) deployed by Cloudfla
 
 ## Releases
 
-Record changes with `pnpm changeset`. On every push to `main`, the release workflow opens or updates a "Version packages" pull request from the pending changesets. Merging that pull request publishes the new versions to npm with provenance.
+Record changes with `pnpm changeset`. On every push to `main`, the release workflow opens or updates a "Version packages" pull request from the pending changesets. Merging that pull request publishes the new versions to npm through [trusted publishing](https://docs.npmjs.com/trusted-publishers): the workflow proves its identity with a GitHub OIDC token, npm adds provenance, and no npm token is stored anywhere.
 
-The workflow needs two things set up once:
+Setup, done once:
 
-- An `NPM_TOKEN` repository secret: a granular npm access token with publish rights to the `@sweepframe` scope. Without it, the publish step is skipped.
-- In the repository's Actions settings, "Allow GitHub Actions to create and approve pull requests" turned on, so the workflow can open the version pull request.
+1. In the repository's Actions settings, turn on "Allow GitHub Actions to create and approve pull requests", so the workflow can open the version pull request.
+2. npm accepts a trusted publisher only for a package that already exists. From a clone, logged in with `npm login` as an owner of the `sweepframe` npm organisation, run `make npm-claim`. It publishes an empty 0.0.0 of each package.
+3. On npmjs.com, open each package's Settings, add a trusted publisher for GitHub Actions with organisation or user `noahbjohnson`, repository `sweepframe`, workflow `release.yml` and no environment, and allow `npm publish`. Then set publishing access to require two-factor authentication and disallow tokens, so only the workflow can publish.
+
+The first release from the workflow must happen within two days of adding the trusted publishers, or npm expires them.
 
 ## Screenshot tests
 

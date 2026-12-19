@@ -1,7 +1,7 @@
 # All build, test and release logic lives here and in package.json scripts,
 # so CI on any forge is a thin wrapper around these targets.
 
-.PHONY: install ci lint typecheck build test site dev storybook release clean visual visual-update
+.PHONY: install ci lint typecheck build test site dev storybook release npm-claim clean visual visual-update
 
 install:
 	pnpm install --frozen-lockfile
@@ -36,8 +36,11 @@ visual: install
 visual-update: install
 	pnpm visual:update
 
-release: install
+release: install ## publish unpublished package versions (CI runs this)
 	pnpm release
+
+npm-claim: ## one time: create the npm packages so trusted publishing can be set up
+	node tools/claim-npm-names.mjs
 
 clean:
 	rm -rf dist packages/*/dist apps/*/dist

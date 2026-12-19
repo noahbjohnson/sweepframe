@@ -39,7 +39,6 @@
     "style-dictionary": "^5.8.1"
   },
   "publishConfig": {
-    "access": "public",
-    "provenance": true
+    "access": "public"
   }
 }
