@@ -9,6 +9,7 @@ import {
   SfButton as SfButtonElement,
   SfButtonGroup as SfButtonGroupElement,
   SfDataCascade as SfDataCascadeElement,
+  SfDpad as SfDpadElement,
   SfElbow as SfElbowElement,
   SfFrame as SfFrameElement,
   SfMeter as SfMeterElement,
@@ -67,6 +68,28 @@ export const SfDataCascade = wrap({
     seed: 'seed',
     continuous: 'continuous',
     paused: 'paused',
+  },
+});
+
+/** A direction pad: four direction keys around an optional center key, for panning, stepping or steering. Every key is a real button with its own name. While focus is on the pad, the arrow keys also press the matching direction, so it can be driven without moving focus from key to key. With `repeat`, a held key keeps firing. Renders `<sf-dpad>`. */
+export const SfDpad = wrap({
+  tagName: 'sf-dpad',
+  elementClass: SfDpadElement,
+  displayName: 'SfDpad',
+  attributes: {
+    label: 'label',
+    centerLabel: 'center-label',
+    upLabel: 'up-label',
+    downLabel: 'down-label',
+    leftLabel: 'left-label',
+    rightLabel: 'right-label',
+    tone: 'tone',
+    disabled: 'disabled',
+    repeat: 'repeat',
+  },
+  events: {
+    /** When a key is pressed. `detail.direction` is `up`, `down`, `left`, `right` or `center`. */
+    onSfMove: 'sf-move' as EventName<CustomEvent>,
   },
 });
 

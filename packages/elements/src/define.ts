@@ -3,6 +3,7 @@ import { SfBar } from './sf-bar.js';
 import { SfButton } from './sf-button.js';
 import { SfButtonGroup } from './sf-button-group.js';
 import { SfDataCascade } from './sf-data-cascade.js';
+import { SfDpad } from './sf-dpad.js';
 import { SfElbow } from './sf-elbow.js';
 import { SfFrame } from './sf-frame.js';
 import { SfMeter } from './sf-meter.js';
@@ -19,6 +20,7 @@ const elements = {
   'sf-button': SfButton,
   'sf-button-group': SfButtonGroup,
   'sf-data-cascade': SfDataCascade,
+  'sf-dpad': SfDpad,
   'sf-elbow': SfElbow,
   'sf-frame': SfFrame,
   'sf-meter': SfMeter,

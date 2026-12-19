@@ -30,6 +30,7 @@ const files = [
   'primitives/status.css',
   'primitives/meter.css',
   'primitives/plot.css',
+  'primitives/dpad.css',
   'layout/frame.css',
   'layout/split.css',
   'layout/quad.css',

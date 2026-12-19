@@ -7,6 +7,7 @@ export { SfBar } from './sf-bar.js';
 export { SfButton } from './sf-button.js';
 export { SfButtonGroup } from './sf-button-group.js';
 export { SfDataCascade } from './sf-data-cascade.js';
+export { SfDpad } from './sf-dpad.js';
 export { SfElbow } from './sf-elbow.js';
 export { SfFrame } from './sf-frame.js';
 export { SfMeter } from './sf-meter.js';

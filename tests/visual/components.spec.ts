@@ -377,3 +377,50 @@ test.describe('sf-viewport', () => {
     expect(hidden).toEqual(['true', 'true', 'true']);
   });
 });
+
+test.describe('sf-dpad', () => {
+  test('is a named group of four named buttons, plus a center when labelled', async ({ page }) => {
+    await story(page, 'elements-sf-dpad--with-center');
+    const pad = page.getByRole('group', { name: 'Heading' });
+    for (const name of ['Up', 'Down', 'Left', 'Right', 'Hold position']) {
+      await expect(pad.getByRole('button', { name, exact: true })).toBeVisible();
+    }
+    await expect(page.getByRole('group', { name: 'Zoom' }).getByRole('button')).toHaveCount(4);
+    await expect(
+      page.getByRole('group', { name: 'Locked' }).getByRole('button').first(),
+    ).toBeDisabled();
+  });
+
+  test('clicks and arrow keys move, and the center key resets', async ({ page }) => {
+    await story(page, 'elements-sf-dpad--steering');
+    const position = () =>
+      page.evaluate(() => {
+        const point = document.getElementById('craft') as HTMLElement & { x: number; y: number };
+        return [point.x, point.y];
+      });
+    const pad = page.getByRole('group', { name: 'Steer' });
+    await pad.getByRole('button', { name: 'Right' }).click();
+    expect(await position()).toEqual([55, 50]);
+    // With focus on any key, the arrow keys press the matching direction.
+    await page.keyboard.press('ArrowUp');
+    await page.keyboard.press('ArrowUp');
+    await page.keyboard.press('ArrowLeft');
+    expect(await position()).toEqual([50, 60]);
+    await pad.getByRole('button', { name: 'Return to center' }).click();
+    expect(await position()).toEqual([50, 50]);
+    await expect(page.locator('#position')).toHaveAttribute('value', '50 50');
+  });
+
+  test('keys meet the 24px target size', async ({ page }) => {
+    await story(page, 'elements-sf-dpad--with-center');
+    const sizes = await page.evaluate(() =>
+      [...document.querySelectorAll('sf-dpad')].flatMap((pad) =>
+        [...(pad.shadowRoot?.querySelectorAll('button') ?? [])].map((b) => {
+          const box = b.getBoundingClientRect();
+          return Math.min(box.width, box.height);
+        }),
+      ),
+    );
+    expect(Math.min(...sizes)).toBeGreaterThanOrEqual(24);
+  });
+});

@@ -241,3 +241,11 @@ export const record = `<dl class="sf-fields">
 <h2 class="sf-record-title">Okoro, Lt. Adaeze</h2>
 
 <p class="sf-status sf-status--alert" role="alert">Integrity below limit</p>`;
+
+export const dpad = `<sf-dpad label="Pan view" center-label="Reset view" repeat></sf-dpad>
+
+<script>
+  document.querySelector('sf-dpad').addEventListener('sf-move', (event) => {
+    console.log(event.detail.direction); // up, down, left, right or center
+  });
+</script>`;

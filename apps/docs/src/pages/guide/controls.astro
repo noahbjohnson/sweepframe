@@ -82,6 +82,19 @@ import Guide from '../../layouts/Guide.astro';
         </div>
       </sf-panel>
     </div>
+    <h2 id="dpad">Steer with a direction pad</h2>
+    <p>
+      <code>sf-dpad</code> is a round pad of four arrow keys, for panning, stepping or
+      steering. It fires <code>sf-move</code> with the direction. Set
+      <code>center-label</code> to add a center key, and <code>repeat</code> to keep firing
+      while a key is held. Each key is a button with its own name, and while focus is on the
+      pad the keyboard's arrow keys press the matching direction.
+    </p>
+    <pre tabindex="0"><code>{code.dpad}</code></pre>
+    <div class="docs-example">
+      <sf-dpad label="Pan view" center-label="Reset view"></sf-dpad>
+    </div>
+
     <h2 id="together">See them together</h2>
     <p>
       Storybook has full pages built from these pieces:

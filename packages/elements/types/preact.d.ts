@@ -7,6 +7,7 @@ import type {
   SfButton,
   SfButtonGroup,
   SfDataCascade,
+  SfDpad,
   SfElbow,
   SfFrame,
   SfMeter,
@@ -48,6 +49,23 @@ declare global {
         seed?: SfDataCascade['seed'];
         continuous?: SfDataCascade['continuous'];
         paused?: SfDataCascade['paused'];
+      };
+      'sf-dpad': preact.HTMLAttributes<SfDpad> & {
+        label?: SfDpad['label'];
+        centerLabel?: SfDpad['centerLabel'];
+        'center-label'?: SfDpad['centerLabel'];
+        upLabel?: SfDpad['upLabel'];
+        'up-label'?: SfDpad['upLabel'];
+        downLabel?: SfDpad['downLabel'];
+        'down-label'?: SfDpad['downLabel'];
+        leftLabel?: SfDpad['leftLabel'];
+        'left-label'?: SfDpad['leftLabel'];
+        rightLabel?: SfDpad['rightLabel'];
+        'right-label'?: SfDpad['rightLabel'];
+        tone?: SfDpad['tone'];
+        disabled?: SfDpad['disabled'];
+        repeat?: SfDpad['repeat'];
+        'onsf-move'?: (event: CustomEvent) => void;
       };
       'sf-elbow': preact.HTMLAttributes<SfElbow> & {
         orientation?: SfElbow['orientation'];

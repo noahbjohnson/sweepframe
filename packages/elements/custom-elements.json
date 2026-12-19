@@ -724,6 +724,319 @@
     },
     {
       "kind": "javascript-module",
+      "path": "src/sf-dpad.ts",
+      "declarations": [
+        {
+          "kind": "class",
+          "description": "A direction pad: four direction keys around an optional center key, for panning,\nstepping or steering. Every key is a real button with its own name. While focus is on\nthe pad, the arrow keys also press the matching direction, so it can be driven without\nmoving focus from key to key. With `repeat`, a held key keeps firing.",
+          "name": "SfDpad",
+          "cssProperties": [
+            {
+              "description": "Diameter of the pad.",
+              "name": "--sf-dpad-size"
+            }
+          ],
+          "cssParts": [
+            {
+              "description": "The disc.",
+              "name": "pad"
+            },
+            {
+              "description": "Each key.",
+              "name": "key"
+            }
+          ],
+          "members": [
+            {
+              "kind": "field",
+              "name": "label",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "description": "The accessible name of the pad, such as \"Pan\" or \"Heading\".",
+              "default": "'Direction'",
+              "attribute": "label"
+            },
+            {
+              "kind": "field",
+              "name": "centerLabel",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "description": "Name of the center key. The center key is only shown when this is set.",
+              "default": "''",
+              "attribute": "center-label"
+            },
+            {
+              "kind": "field",
+              "name": "upLabel",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "default": "'Up'",
+              "attribute": "up-label"
+            },
+            {
+              "kind": "field",
+              "name": "downLabel",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "default": "'Down'",
+              "attribute": "down-label"
+            },
+            {
+              "kind": "field",
+              "name": "leftLabel",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "default": "'Left'",
+              "attribute": "left-label"
+            },
+            {
+              "kind": "field",
+              "name": "rightLabel",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "default": "'Right'",
+              "attribute": "right-label"
+            },
+            {
+              "kind": "field",
+              "name": "tone",
+              "privacy": "public",
+              "type": {
+                "text": "(typeof tones)[number]"
+              },
+              "description": "Color of the disc.",
+              "default": "'tertiary'",
+              "attribute": "tone",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "disabled",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "attribute": "disabled",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "repeat",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Keep firing while a key is held down.",
+              "default": "false",
+              "attribute": "repeat",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "timer",
+              "type": {
+                "text": "number | undefined"
+              },
+              "privacy": "private"
+            },
+            {
+              "kind": "method",
+              "name": "move",
+              "privacy": "private",
+              "parameters": [
+                {
+                  "name": "direction",
+                  "type": {
+                    "text": "Direction"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "method",
+              "name": "onKeydown",
+              "privacy": "private",
+              "parameters": [
+                {
+                  "name": "event",
+                  "type": {
+                    "text": "KeyboardEvent"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "method",
+              "name": "onKeyup",
+              "privacy": "private",
+              "parameters": [
+                {
+                  "name": "event",
+                  "type": {
+                    "text": "KeyboardEvent"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "method",
+              "name": "onPointerdown",
+              "privacy": "private",
+              "parameters": [
+                {
+                  "name": "direction",
+                  "type": {
+                    "text": "Direction"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "method",
+              "name": "release",
+              "privacy": "private"
+            },
+            {
+              "kind": "method",
+              "name": "key",
+              "privacy": "private",
+              "parameters": [
+                {
+                  "name": "direction",
+                  "type": {
+                    "text": "Direction"
+                  }
+                },
+                {
+                  "name": "label",
+                  "type": {
+                    "text": "string"
+                  }
+                }
+              ]
+            }
+          ],
+          "events": [
+            {
+              "name": "sf-move",
+              "type": {
+                "text": "CustomEvent"
+              },
+              "description": "When a key is pressed. `detail.direction` is `up`, `down`, `left`, `right` or `center`."
+            }
+          ],
+          "attributes": [
+            {
+              "name": "label",
+              "type": {
+                "text": "string"
+              },
+              "description": "The accessible name of the pad, such as \"Pan\" or \"Heading\".",
+              "default": "'Direction'",
+              "fieldName": "label"
+            },
+            {
+              "name": "center-label",
+              "type": {
+                "text": "string"
+              },
+              "description": "Name of the center key. The center key is only shown when this is set.",
+              "default": "''",
+              "fieldName": "centerLabel"
+            },
+            {
+              "name": "up-label",
+              "type": {
+                "text": "string"
+              },
+              "default": "'Up'",
+              "fieldName": "upLabel"
+            },
+            {
+              "name": "down-label",
+              "type": {
+                "text": "string"
+              },
+              "default": "'Down'",
+              "fieldName": "downLabel"
+            },
+            {
+              "name": "left-label",
+              "type": {
+                "text": "string"
+              },
+              "default": "'Left'",
+              "fieldName": "leftLabel"
+            },
+            {
+              "name": "right-label",
+              "type": {
+                "text": "string"
+              },
+              "default": "'Right'",
+              "fieldName": "rightLabel"
+            },
+            {
+              "name": "tone",
+              "type": {
+                "text": "(typeof tones)[number]"
+              },
+              "description": "Color of the disc.",
+              "default": "'tertiary'",
+              "fieldName": "tone"
+            },
+            {
+              "name": "disabled",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "fieldName": "disabled"
+            },
+            {
+              "name": "repeat",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Keep firing while a key is held down.",
+              "default": "false",
+              "fieldName": "repeat"
+            }
+          ],
+          "superclass": {
+            "name": "LitElement",
+            "package": "lit"
+          },
+          "tagName": "sf-dpad",
+          "customElement": true
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "SfDpad",
+          "declaration": {
+            "name": "SfDpad",
+            "module": "src/sf-dpad.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
       "path": "src/sf-elbow.ts",
       "declarations": [
         {

@@ -13,3 +13,4 @@ Add elements and classes for showing content and data inside a frame.
 - `.sf-fields` and `.sf-record-title`: a record's label and value pairs and its title.
 - `.sf-status`: a single large status line.
 - `.sf-quad`: four windows in a 2 by 2 grid.
+- `sf-dpad`: a round direction pad of four arrow keys around an optional center key, driven by click, hold or the arrow keys.

@@ -109,6 +109,10 @@
     "./sf-viewport.js": {
       "types": "./dist/sf-viewport.d.ts",
       "default": "./dist/sf-viewport.js"
+    },
+    "./sf-dpad.js": {
+      "types": "./dist/sf-dpad.d.ts",
+      "default": "./dist/sf-dpad.js"
     }
   },
   "scripts": {

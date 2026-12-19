@@ -7,6 +7,7 @@ import type {
   SfButton,
   SfButtonGroup,
   SfDataCascade,
+  SfDpad,
   SfElbow,
   SfFrame,
   SfMeter,
@@ -48,6 +49,18 @@ declare module '@solidjs/web' {
         seed?: SfDataCascade['seed'];
         continuous?: SfDataCascade['continuous'];
         paused?: SfDataCascade['paused'];
+      };
+      'sf-dpad': HTMLAttributes<SfDpad> & {
+        label?: SfDpad['label'];
+        'center-label'?: SfDpad['centerLabel'];
+        'up-label'?: SfDpad['upLabel'];
+        'down-label'?: SfDpad['downLabel'];
+        'left-label'?: SfDpad['leftLabel'];
+        'right-label'?: SfDpad['rightLabel'];
+        tone?: SfDpad['tone'];
+        disabled?: SfDpad['disabled'];
+        repeat?: SfDpad['repeat'];
+        'onSf-move'?: (event: CustomEvent) => void;
       };
       'sf-elbow': HTMLAttributes<SfElbow> & {
         orientation?: SfElbow['orientation'];

@@ -1,0 +1,80 @@
+/*
+ * A direction pad: a disc carrying a cross of four direction keys around an optional
+ * center key, like the round pads on the consoles. Each key shows an arrow.
+ */
+@layer sf.primitives {
+  .sf-dpad {
+    --sf-dpad-size: calc(var(--sf-control-height) * 4.5);
+    --sf-dpad-color: var(--sf-color-tertiary);
+    --sf-dpad-key: var(--sf-color-accent);
+
+    display: inline-grid;
+    grid-template: repeat(3, 1fr) / repeat(3, 1fr);
+    gap: var(--sf-segment-gap);
+    box-sizing: border-box;
+    inline-size: var(--sf-dpad-size);
+    block-size: var(--sf-dpad-size);
+    padding: calc(var(--sf-dpad-size) * 0.14);
+    border-radius: 50%;
+    background: var(--sf-dpad-color);
+  }
+
+  .sf-dpad__key {
+    display: grid;
+    place-items: center;
+    min-inline-size: var(--sf-shape-target-min, 24px);
+    min-block-size: var(--sf-shape-target-min, 24px);
+    padding: 0;
+    border: 0;
+    border-radius: 0;
+    background: var(--sf-dpad-key);
+    color: var(--sf-color-surface);
+    font: inherit;
+    cursor: pointer;
+  }
+
+  .sf-dpad__key--up { grid-area: 1 / 2; }
+  .sf-dpad__key--left { grid-area: 2 / 1; }
+  .sf-dpad__key--center { grid-area: 2 / 2; background: var(--sf-color-primary); }
+  .sf-dpad__key--right { grid-area: 2 / 3; }
+  .sf-dpad__key--down { grid-area: 3 / 2; }
+
+  /* The arrow: a triangle in the surface color, pointing the key's way. */
+  .sf-dpad__key::before {
+    content: "";
+    inline-size: 45%;
+    aspect-ratio: 1;
+    background: currentcolor;
+    clip-path: polygon(50% 10%, 95% 85%, 5% 85%);
+  }
+
+  .sf-dpad__key--right::before { rotate: 90deg; }
+  .sf-dpad__key--down::before { rotate: 180deg; }
+  .sf-dpad__key--left::before { rotate: 270deg; }
+
+  .sf-dpad__key--center::before {
+    inline-size: 35%;
+    border-radius: 50%;
+    clip-path: none;
+  }
+
+  .sf-dpad__key:focus-visible {
+    outline: 2px solid var(--sf-color-focus);
+    outline-offset: 2px;
+    z-index: 1;
+  }
+
+  /* Pressed changes luminance, not hue alone, as on the pills. */
+  .sf-dpad__key:is(:active, .sf-dpad__key--pressed) {
+    filter: brightness(1.25);
+  }
+
+  .sf-dpad__key:disabled {
+    background: var(--sf-color-muted);
+    cursor: not-allowed;
+  }
+
+  .sf-dpad__key:disabled::before {
+    opacity: 0.45;
+  }
+}

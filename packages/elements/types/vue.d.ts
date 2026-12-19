@@ -8,6 +8,7 @@ import type {
   SfButton,
   SfButtonGroup,
   SfDataCascade,
+  SfDpad,
   SfElbow,
   SfFrame,
   SfMeter,
@@ -32,6 +33,20 @@ declare module 'vue' {
     'sf-button-group': DefineComponent<Props<SfButtonGroup, 'orientation' | 'label'>>;
     'sf-data-cascade': DefineComponent<
       Props<SfDataCascade, 'columns' | 'rows' | 'seed' | 'continuous' | 'paused'>
+    >;
+    'sf-dpad': DefineComponent<
+      Props<
+        SfDpad,
+        | 'label'
+        | 'centerLabel'
+        | 'upLabel'
+        | 'downLabel'
+        | 'leftLabel'
+        | 'rightLabel'
+        | 'tone'
+        | 'disabled'
+        | 'repeat'
+      > & { onSfMove?: (event: CustomEvent) => void }
     >;
     'sf-elbow': DefineComponent<Props<SfElbow, 'orientation' | 'tone'>>;
     'sf-frame': DefineComponent<Props<SfFrame, 'frame' | 'navLabel' | 'landmarks' | 'fill'>>;
