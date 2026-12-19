@@ -12,6 +12,8 @@ const tones = ['primary', 'secondary', 'tertiary', 'accent', 'neutral'] as const
  * @csspart elbow - The drawn elbow.
  * @cssprop --sf-elbow-arm - Width of the thick arm. Defaults to the sidebar width.
  * @cssprop --sf-elbow-bar - Thickness of the thin arm. Defaults to the bar thickness.
+ *
+ * @tagname sf-elbow
  */
 export class SfElbow extends LitElement {
   static override properties = {

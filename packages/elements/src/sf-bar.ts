@@ -13,6 +13,8 @@ const tones = ['primary', 'secondary', 'tertiary', 'accent', 'neutral'] as const
  * @csspart bar - The bar container.
  * @csspart cap-start - The start cap.
  * @csspart cap-end - The end cap.
+ *
+ * @tagname sf-bar
  */
 export class SfBar extends LitElement {
   static override properties = {

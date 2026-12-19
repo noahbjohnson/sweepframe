@@ -7,6 +7,8 @@ import type { SfButton } from './sf-button.js';
  *
  * @slot - sf-button elements.
  * @csspart group - The toolbar container.
+ *
+ * @tagname sf-button-group
  */
 export class SfButtonGroup extends LitElement {
   static override properties = {

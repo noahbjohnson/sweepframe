@@ -21,6 +21,8 @@ import { sweepframeStyles } from './styles.js';
  * @csspart footer - The footer bar.
  *
  * @cssprop --sf-frame-color - Fill of the elbows and the first bar segments. Defaults to primary.
+ *
+ * @tagname sf-frame
  */
 export class SfFrame extends LitElement {
   static override properties = {

@@ -22,6 +22,8 @@ const defaultLabels: Record<Level, string> = {
  * @slot - The label. Defaults to "Red alert", "Yellow alert" or "Blue alert".
  * @csspart alert - The banner.
  * @csspart label - The label block.
+ *
+ * @tagname sf-alert
  */
 export class SfAlert extends LitElement {
   static override properties = {

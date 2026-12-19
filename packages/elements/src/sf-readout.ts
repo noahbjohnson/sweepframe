@@ -9,6 +9,8 @@ import { sweepframeStyles } from './styles.js';
  *
  * @csspart value - The numerals.
  * @csspart label - The label.
+ *
+ * @tagname sf-readout
  */
 export class SfReadout extends LitElement {
   static override properties = {

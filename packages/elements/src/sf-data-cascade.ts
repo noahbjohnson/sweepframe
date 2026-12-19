@@ -22,6 +22,8 @@ function generator(seed: number) {
  * requested, it never changes.
  *
  * @csspart cascade - The grid of columns.
+ *
+ * @tagname sf-data-cascade
  */
 export class SfDataCascade extends LitElement {
   static override properties = {

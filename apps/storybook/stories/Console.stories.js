@@ -1,6 +1,10 @@
 import { html } from 'lit';
 
-export default { title: 'Compositions/Console', parameters: { layout: 'fullscreen' } };
+export default {
+  title: 'Compositions/Console',
+  component: 'sf-frame',
+  parameters: { layout: 'fullscreen' },
+};
 
 export const Console = {
   render: () => html`<sf-frame style="min-block-size:34rem;max-inline-size:1100px">

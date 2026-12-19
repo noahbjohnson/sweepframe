@@ -10,6 +10,8 @@ const nextId = (prefix: string) => `${prefix}-${++uid}`;
  *
  * @slot - The tab label.
  * @csspart tab - The drawn segment.
+ *
+ * @tagname sf-tab
  */
 export class SfTab extends LitElement {
   static override properties = { selected: { type: Boolean, reflect: true } };
@@ -75,6 +77,8 @@ export class SfTab extends LitElement {
  * The content for one tab. Hidden unless its tab is selected.
  *
  * @slot - The panel content.
+ *
+ * @tagname sf-tab-panel
  */
 export class SfTabPanel extends LitElement {
   static override styles = css`
@@ -113,6 +117,8 @@ export class SfTabPanel extends LitElement {
  * @csspart tablist - The list of tabs.
  * @csspart panels - The panel area.
  * @fires sf-change - When the selected tab changes. `detail.index` is the new index.
+ *
+ * @tagname sf-tabs
  */
 export class SfTabs extends LitElement {
   static override properties = {

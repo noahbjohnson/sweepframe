@@ -18,6 +18,8 @@ type Tone = (typeof tones)[number];
  *
  * @slot - The label.
  * @csspart button - The inner native button.
+ *
+ * @tagname sf-button
  */
 export class SfButton extends LitElement {
   static formAssociated = true;
@@ -29,7 +31,7 @@ export class SfButton extends LitElement {
     cap: { type: String, reflect: true },
     type: { type: String, reflect: true },
     disabled: { type: Boolean, reflect: true },
-    focusIndex: { type: Number, attribute: 'focus-index' },
+    focusIndex: { state: true },
   };
 
   static override styles = [

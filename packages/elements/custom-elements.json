@@ -1,0 +1,1788 @@
+{
+  "schemaVersion": "1.0.0",
+  "readme": "",
+  "modules": [
+    {
+      "kind": "javascript-module",
+      "path": "src/sf-alert.ts",
+      "declarations": [
+        {
+          "kind": "class",
+          "description": "An alert banner (C8, C9). The state shows three ways, never by color alone: the label,\na pattern block that differs per level, and the color. Red and blue alerts announce\nassertively when they appear (role=alert); yellow is a caution and announces politely\n(role=status).\n\nTo recolor a whole frame while an alert is active, set `data-sf-alert-frame=\"red\"` or\n`\"blue\"` on the frame or any ancestor. That is opt-in and separate from this element.",
+          "name": "SfAlert",
+          "cssParts": [
+            {
+              "description": "The banner.",
+              "name": "alert"
+            },
+            {
+              "description": "The label block.",
+              "name": "label"
+            }
+          ],
+          "slots": [
+            {
+              "description": "The label. Defaults to \"Red alert\", \"Yellow alert\" or \"Blue alert\".",
+              "name": ""
+            }
+          ],
+          "members": [
+            {
+              "kind": "field",
+              "name": "level",
+              "privacy": "public",
+              "type": {
+                "text": "Level"
+              },
+              "description": "`red` (default), `yellow` (caution) or `blue`.",
+              "default": "'red'",
+              "attribute": "level",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "pulse",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Pulse the caps and pattern briefly when the alert appears. Stops within five seconds.",
+              "default": "false",
+              "attribute": "pulse",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "safeLevel",
+              "type": {
+                "text": "Level"
+              },
+              "privacy": "private",
+              "readonly": true
+            }
+          ],
+          "attributes": [
+            {
+              "name": "level",
+              "type": {
+                "text": "Level"
+              },
+              "description": "`red` (default), `yellow` (caution) or `blue`.",
+              "default": "'red'",
+              "fieldName": "level"
+            },
+            {
+              "name": "pulse",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Pulse the caps and pattern briefly when the alert appears. Stops within five seconds.",
+              "default": "false",
+              "fieldName": "pulse"
+            }
+          ],
+          "superclass": {
+            "name": "LitElement",
+            "package": "lit"
+          },
+          "tagName": "sf-alert",
+          "customElement": true
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "SfAlert",
+          "declaration": {
+            "name": "SfAlert",
+            "module": "src/sf-alert.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "src/sf-bar.ts",
+      "declarations": [
+        {
+          "kind": "class",
+          "description": "A bar: segments separated by gaps, an optional title at the capped end, and caps.\nWith no slotted segments it draws one segment that fills the bar.",
+          "name": "SfBar",
+          "cssParts": [
+            {
+              "description": "The bar container.",
+              "name": "bar"
+            },
+            {
+              "description": "The start cap.",
+              "name": "cap-start"
+            },
+            {
+              "description": "The end cap.",
+              "name": "cap-end"
+            }
+          ],
+          "slots": [
+            {
+              "description": "Segments, usually `span.sf-bar__segment` elements with role classes.",
+              "name": ""
+            },
+            {
+              "description": "A heading set at the capped end of the bar.",
+              "name": "title"
+            }
+          ],
+          "members": [
+            {
+              "kind": "field",
+              "name": "cap",
+              "privacy": "public",
+              "type": {
+                "text": "'end' | 'start' | 'both' | 'none'"
+              },
+              "description": "Which ends carry a cap: `end` (default), `start`, `both` or `none`.",
+              "default": "'end'",
+              "attribute": "cap",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "tone",
+              "privacy": "public",
+              "type": {
+                "text": "(typeof tones)[number]"
+              },
+              "description": "Color of the caps and the default segment.",
+              "default": "'primary'",
+              "attribute": "tone",
+              "reflects": true
+            },
+            {
+              "kind": "method",
+              "name": "onSlotChange",
+              "privacy": "private",
+              "parameters": [
+                {
+                  "name": "event",
+                  "type": {
+                    "text": "Event"
+                  }
+                }
+              ]
+            }
+          ],
+          "attributes": [
+            {
+              "name": "cap",
+              "type": {
+                "text": "'end' | 'start' | 'both' | 'none'"
+              },
+              "description": "Which ends carry a cap: `end` (default), `start`, `both` or `none`.",
+              "default": "'end'",
+              "fieldName": "cap"
+            },
+            {
+              "name": "tone",
+              "type": {
+                "text": "(typeof tones)[number]"
+              },
+              "description": "Color of the caps and the default segment.",
+              "default": "'primary'",
+              "fieldName": "tone"
+            }
+          ],
+          "superclass": {
+            "name": "LitElement",
+            "package": "lit"
+          },
+          "tagName": "sf-bar",
+          "customElement": true
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "SfBar",
+          "declaration": {
+            "name": "SfBar",
+            "module": "src/sf-bar.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "src/sf-button-group.ts",
+      "declarations": [
+        {
+          "kind": "class",
+          "description": "A column (or row) of sf-button elements with one tab stop. Arrow keys move between\nbuttons, Home and End jump to the ends, and disabled buttons are skipped (L6).",
+          "name": "SfButtonGroup",
+          "cssParts": [
+            {
+              "description": "The toolbar container.",
+              "name": "group"
+            }
+          ],
+          "slots": [
+            {
+              "description": "sf-button elements.",
+              "name": ""
+            }
+          ],
+          "members": [
+            {
+              "kind": "field",
+              "name": "orientation",
+              "privacy": "public",
+              "type": {
+                "text": "'vertical' | 'horizontal'"
+              },
+              "description": "`vertical` (default, a column of controls) or `horizontal`.",
+              "default": "'vertical'",
+              "attribute": "orientation",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "label",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "description": "Accessible name for the group.",
+              "default": "''",
+              "attribute": "label"
+            },
+            {
+              "kind": "field",
+              "name": "active",
+              "type": {
+                "text": "number"
+              },
+              "privacy": "private",
+              "default": "0"
+            },
+            {
+              "kind": "field",
+              "name": "observer",
+              "privacy": "private",
+              "readonly": true,
+              "default": "new MutationObserver(() => this.syncTabStops())"
+            },
+            {
+              "kind": "field",
+              "name": "buttons",
+              "type": {
+                "text": "SfButton[]"
+              },
+              "privacy": "private",
+              "readonly": true
+            },
+            {
+              "kind": "method",
+              "name": "syncTabStops",
+              "privacy": "private"
+            },
+            {
+              "kind": "method",
+              "name": "onFocusIn",
+              "privacy": "private",
+              "parameters": [
+                {
+                  "name": "event",
+                  "type": {
+                    "text": "FocusEvent"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "method",
+              "name": "onKeyDown",
+              "privacy": "private",
+              "parameters": [
+                {
+                  "name": "event",
+                  "type": {
+                    "text": "KeyboardEvent"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "method",
+              "name": "onSlotChange",
+              "privacy": "private"
+            }
+          ],
+          "attributes": [
+            {
+              "name": "orientation",
+              "type": {
+                "text": "'vertical' | 'horizontal'"
+              },
+              "description": "`vertical` (default, a column of controls) or `horizontal`.",
+              "default": "'vertical'",
+              "fieldName": "orientation"
+            },
+            {
+              "name": "label",
+              "type": {
+                "text": "string"
+              },
+              "description": "Accessible name for the group.",
+              "default": "''",
+              "fieldName": "label"
+            }
+          ],
+          "superclass": {
+            "name": "LitElement",
+            "package": "lit"
+          },
+          "tagName": "sf-button-group",
+          "customElement": true
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "SfButtonGroup",
+          "declaration": {
+            "name": "SfButtonGroup",
+            "module": "src/sf-button-group.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "src/sf-button.ts",
+      "declarations": [
+        {
+          "kind": "class",
+          "description": "A pill button that takes part in forms. It never drops below the 24px target size,\nkeeps the visible focus ring, and submits or resets its form like a native button.",
+          "name": "SfButton",
+          "cssParts": [
+            {
+              "description": "The inner native button.",
+              "name": "button"
+            }
+          ],
+          "slots": [
+            {
+              "description": "The label.",
+              "name": ""
+            }
+          ],
+          "members": [
+            {
+              "kind": "field",
+              "name": "formAssociated",
+              "type": {
+                "text": "boolean"
+              },
+              "static": true,
+              "default": "true"
+            },
+            {
+              "kind": "field",
+              "name": "shadowRootOptions",
+              "type": {
+                "text": "object"
+              },
+              "static": true,
+              "default": "{ ...LitElement.shadowRootOptions, delegatesFocus: true }"
+            },
+            {
+              "kind": "field",
+              "name": "tone",
+              "privacy": "public",
+              "type": {
+                "text": "Tone"
+              },
+              "default": "'tertiary'",
+              "attribute": "tone",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "cap",
+              "privacy": "public",
+              "type": {
+                "text": "'both' | 'start' | 'end' | 'none'"
+              },
+              "description": "Which ends are round: `both` (default), `start`, `end` or `none` for a block.",
+              "default": "'both'",
+              "attribute": "cap",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "type",
+              "privacy": "public",
+              "type": {
+                "text": "'button' | 'submit' | 'reset'"
+              },
+              "default": "'button'",
+              "attribute": "type",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "disabled",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "attribute": "disabled",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "internals",
+              "type": {
+                "text": "ElementInternals"
+              },
+              "privacy": "private",
+              "readonly": true
+            },
+            {
+              "kind": "field",
+              "name": "form",
+              "type": {
+                "text": "HTMLFormElement | null"
+              },
+              "description": "The form this button belongs to, if any.",
+              "readonly": true
+            },
+            {
+              "kind": "method",
+              "name": "formDisabledCallback",
+              "parameters": [
+                {
+                  "name": "disabled",
+                  "type": {
+                    "text": "boolean"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "method",
+              "name": "onClick",
+              "privacy": "private"
+            }
+          ],
+          "attributes": [
+            {
+              "name": "tone",
+              "type": {
+                "text": "Tone"
+              },
+              "default": "'tertiary'",
+              "fieldName": "tone"
+            },
+            {
+              "name": "cap",
+              "type": {
+                "text": "'both' | 'start' | 'end' | 'none'"
+              },
+              "description": "Which ends are round: `both` (default), `start`, `end` or `none` for a block.",
+              "default": "'both'",
+              "fieldName": "cap"
+            },
+            {
+              "name": "type",
+              "type": {
+                "text": "'button' | 'submit' | 'reset'"
+              },
+              "default": "'button'",
+              "fieldName": "type"
+            },
+            {
+              "name": "disabled",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "fieldName": "disabled"
+            }
+          ],
+          "superclass": {
+            "name": "LitElement",
+            "package": "lit"
+          },
+          "tagName": "sf-button",
+          "customElement": true
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "SfButton",
+          "declaration": {
+            "name": "SfButton",
+            "module": "src/sf-button.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "src/sf-data-cascade.ts",
+      "declarations": [
+        {
+          "kind": "class",
+          "description": "A decorative data cascade: columns of numerals that change, as on the consoles. It is\nhidden from assistive technology and carries no information.\n\nMotion is limited so it never distracts for long (WCAG 2.2.2): it changes for five\nseconds after it appears and then holds still. Set `continuous` to keep it changing, and\ngive users a way to pause it, for example by toggling `paused`. With reduced motion\nrequested, it never changes.",
+          "name": "SfDataCascade",
+          "cssParts": [
+            {
+              "description": "The grid of columns.",
+              "name": "cascade"
+            }
+          ],
+          "members": [
+            {
+              "kind": "field",
+              "name": "columns",
+              "privacy": "public",
+              "type": {
+                "text": "number"
+              },
+              "description": "Number of columns.",
+              "default": "6",
+              "attribute": "columns",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "rows",
+              "privacy": "public",
+              "type": {
+                "text": "number"
+              },
+              "description": "Numerals per column.",
+              "default": "8",
+              "attribute": "rows",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "seed",
+              "privacy": "public",
+              "type": {
+                "text": "number"
+              },
+              "description": "Seed for the numbers, so a page draws the same cascade every time.",
+              "default": "47",
+              "attribute": "seed",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "continuous",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Keep changing after the first five seconds. Pair it with a pause control.",
+              "default": "false",
+              "attribute": "continuous",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "paused",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Stop changing.",
+              "default": "false",
+              "attribute": "paused",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "random",
+              "privacy": "private"
+            },
+            {
+              "kind": "field",
+              "name": "timer",
+              "type": {
+                "text": "number | undefined"
+              },
+              "privacy": "private"
+            },
+            {
+              "kind": "field",
+              "name": "stopAt",
+              "type": {
+                "text": "number"
+              },
+              "privacy": "private",
+              "default": "0"
+            },
+            {
+              "kind": "method",
+              "name": "number",
+              "privacy": "private",
+              "parameters": [
+                {
+                  "name": "column",
+                  "type": {
+                    "text": "number"
+                  }
+                }
+              ],
+              "description": "Columns get a characteristic width; numbers within a column vary a little."
+            },
+            {
+              "kind": "method",
+              "name": "start",
+              "privacy": "private"
+            },
+            {
+              "kind": "method",
+              "name": "stop",
+              "privacy": "private"
+            },
+            {
+              "kind": "method",
+              "name": "tick",
+              "privacy": "private"
+            }
+          ],
+          "attributes": [
+            {
+              "name": "columns",
+              "type": {
+                "text": "number"
+              },
+              "description": "Number of columns.",
+              "default": "6",
+              "fieldName": "columns"
+            },
+            {
+              "name": "rows",
+              "type": {
+                "text": "number"
+              },
+              "description": "Numerals per column.",
+              "default": "8",
+              "fieldName": "rows"
+            },
+            {
+              "name": "seed",
+              "type": {
+                "text": "number"
+              },
+              "description": "Seed for the numbers, so a page draws the same cascade every time.",
+              "default": "47",
+              "fieldName": "seed"
+            },
+            {
+              "name": "continuous",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Keep changing after the first five seconds. Pair it with a pause control.",
+              "default": "false",
+              "fieldName": "continuous"
+            },
+            {
+              "name": "paused",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Stop changing.",
+              "default": "false",
+              "fieldName": "paused"
+            }
+          ],
+          "superclass": {
+            "name": "LitElement",
+            "package": "lit"
+          },
+          "tagName": "sf-data-cascade",
+          "customElement": true
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "SfDataCascade",
+          "declaration": {
+            "name": "SfDataCascade",
+            "module": "src/sf-data-cascade.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "src/sf-elbow.ts",
+      "declarations": [
+        {
+          "kind": "class",
+          "description": "A standalone elbow: a wide arm and a thin arm meeting at a swept corner. It fills its\nbox, so set the host's size to set the arm lengths. Decorative: hidden from\nassistive technology.",
+          "name": "SfElbow",
+          "cssProperties": [
+            {
+              "description": "Width of the thick arm. Defaults to the sidebar width.",
+              "name": "--sf-elbow-arm"
+            },
+            {
+              "description": "Thickness of the thin arm. Defaults to the bar thickness.",
+              "name": "--sf-elbow-bar"
+            }
+          ],
+          "cssParts": [
+            {
+              "description": "The drawn elbow.",
+              "name": "elbow"
+            }
+          ],
+          "members": [
+            {
+              "kind": "field",
+              "name": "orientation",
+              "privacy": "public",
+              "type": {
+                "text": "(typeof orientations)[number]"
+              },
+              "description": "Which corner the sweep sits in, in logical terms.",
+              "default": "'top-start'",
+              "attribute": "orientation",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "tone",
+              "privacy": "public",
+              "type": {
+                "text": "(typeof tones)[number]"
+              },
+              "default": "'primary'",
+              "attribute": "tone",
+              "reflects": true
+            }
+          ],
+          "attributes": [
+            {
+              "name": "orientation",
+              "type": {
+                "text": "(typeof orientations)[number]"
+              },
+              "description": "Which corner the sweep sits in, in logical terms.",
+              "default": "'top-start'",
+              "fieldName": "orientation"
+            },
+            {
+              "name": "tone",
+              "type": {
+                "text": "(typeof tones)[number]"
+              },
+              "default": "'primary'",
+              "fieldName": "tone"
+            }
+          ],
+          "superclass": {
+            "name": "LitElement",
+            "package": "lit"
+          },
+          "tagName": "sf-elbow",
+          "customElement": true
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "SfElbow",
+          "declaration": {
+            "name": "SfElbow",
+            "module": "src/sf-elbow.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "src/sf-frame.ts",
+      "declarations": [
+        {
+          "kind": "class",
+          "description": "A frame: a side arm of navigation joined by elbows to a header bar and a footer bar,\nbounding the content. Sizes come from the frame tokens; below 36rem the side arm becomes\na rail and the elbows reduce to caps.",
+          "name": "SfFrame",
+          "cssProperties": [
+            {
+              "description": "Fill of the elbows and the first bar segments. Defaults to primary.",
+              "name": "--sf-frame-color"
+            }
+          ],
+          "cssParts": [
+            {
+              "description": "The size container.",
+              "name": "frame"
+            },
+            {
+              "description": "The top elbow.",
+              "name": "elbow-top"
+            },
+            {
+              "description": "The bottom elbow.",
+              "name": "elbow-bottom"
+            },
+            {
+              "description": "The header bar.",
+              "name": "header"
+            },
+            {
+              "description": "The side arm.",
+              "name": "sidebar"
+            },
+            {
+              "description": "The content region.",
+              "name": "content"
+            },
+            {
+              "description": "The footer bar.",
+              "name": "footer"
+            }
+          ],
+          "slots": [
+            {
+              "description": "The frame's content.",
+              "name": ""
+            },
+            {
+              "description": "A heading shown in the header bar, at its capped end.",
+              "name": "title"
+            },
+            {
+              "description": "Navigation items for the side arm, usually `a.sf-block` elements.",
+              "name": "nav"
+            },
+            {
+              "description": "Extra header bar segments, between the first segment and the title.",
+              "name": "header"
+            },
+            {
+              "description": "Extra footer bar segments, before the end cap.",
+              "name": "footer"
+            }
+          ],
+          "members": [
+            {
+              "kind": "field",
+              "name": "frame",
+              "privacy": "public",
+              "type": {
+                "text": "'standard' | 'narrow' | undefined"
+              },
+              "attribute": "frame",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "navLabel",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "default": "'Sections'",
+              "attribute": "nav-label"
+            },
+            {
+              "kind": "field",
+              "name": "landmarks",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "attribute": "landmarks",
+              "reflects": true
+            },
+            {
+              "kind": "method",
+              "name": "onTitleSlotChange",
+              "privacy": "private",
+              "parameters": [
+                {
+                  "name": "event",
+                  "type": {
+                    "text": "Event"
+                  }
+                }
+              ]
+            }
+          ],
+          "attributes": [
+            {
+              "name": "frame",
+              "type": {
+                "text": "'standard' | 'narrow' | undefined"
+              },
+              "fieldName": "frame"
+            },
+            {
+              "name": "nav-label",
+              "type": {
+                "text": "string"
+              },
+              "default": "'Sections'",
+              "fieldName": "navLabel"
+            },
+            {
+              "name": "landmarks",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "fieldName": "landmarks"
+            }
+          ],
+          "superclass": {
+            "name": "LitElement",
+            "package": "lit"
+          },
+          "tagName": "sf-frame",
+          "customElement": true
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "SfFrame",
+          "declaration": {
+            "name": "SfFrame",
+            "module": "src/sf-frame.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "src/sf-panel.ts",
+      "declarations": [
+        {
+          "kind": "class",
+          "description": "A bracketed group of controls (G12, L9). The heading sits in the top rail. When\ncollapsible, the heading becomes a disclosure button that shows and hides the body.",
+          "name": "SfPanel",
+          "cssProperties": [
+            {
+              "description": "Fill of the bracket. Defaults to secondary.",
+              "name": "--sf-panel-color"
+            }
+          ],
+          "cssParts": [
+            {
+              "description": "The bracket.",
+              "name": "panel"
+            },
+            {
+              "description": "The heading in the top rail (a button when collapsible).",
+              "name": "heading"
+            },
+            {
+              "description": "The content region.",
+              "name": "body"
+            }
+          ],
+          "slots": [
+            {
+              "description": "The panel content.",
+              "name": ""
+            }
+          ],
+          "members": [
+            {
+              "kind": "field",
+              "name": "heading",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "default": "''",
+              "attribute": "heading"
+            },
+            {
+              "kind": "field",
+              "name": "collapsible",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "attribute": "collapsible",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "collapsed",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "attribute": "collapsed",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "ids",
+              "type": {
+                "text": "object"
+              },
+              "privacy": "private",
+              "readonly": true,
+              "default": "{ heading: `sf-panel-heading-${++uid}`, body: `sf-panel-body-${uid}` }"
+            },
+            {
+              "kind": "method",
+              "name": "toggle",
+              "privacy": "private"
+            },
+            {
+              "kind": "method",
+              "name": "renderHeading",
+              "privacy": "private"
+            }
+          ],
+          "events": [
+            {
+              "name": "toggle",
+              "type": {
+                "text": "Event"
+              }
+            }
+          ],
+          "attributes": [
+            {
+              "name": "heading",
+              "type": {
+                "text": "string"
+              },
+              "default": "''",
+              "fieldName": "heading"
+            },
+            {
+              "name": "collapsible",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "fieldName": "collapsible"
+            },
+            {
+              "name": "collapsed",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "fieldName": "collapsed"
+            }
+          ],
+          "superclass": {
+            "name": "LitElement",
+            "package": "lit"
+          },
+          "tagName": "sf-panel",
+          "customElement": true
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "SfPanel",
+          "declaration": {
+            "name": "SfPanel",
+            "module": "src/sf-panel.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "src/sf-readout.ts",
+      "declarations": [
+        {
+          "kind": "class",
+          "description": "A numeric readout in tabular figures with an optional label (T3, T6). With `count-up`,\nnumeric changes count up or down over the base motion duration, unless the user asks\nfor reduced motion. With `live`, the final value is announced politely; the animated\ndigits are hidden from assistive technology so they don't announce every frame.",
+          "name": "SfReadout",
+          "cssParts": [
+            {
+              "description": "The numerals.",
+              "name": "value"
+            },
+            {
+              "description": "The label.",
+              "name": "label"
+            }
+          ],
+          "members": [
+            {
+              "kind": "field",
+              "name": "value",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "default": "''",
+              "attribute": "value"
+            },
+            {
+              "kind": "field",
+              "name": "label",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "default": "''",
+              "attribute": "label"
+            },
+            {
+              "kind": "field",
+              "name": "digits",
+              "privacy": "public",
+              "type": {
+                "text": "number"
+              },
+              "description": "Minimum number of digits; shorter integers are zero padded.",
+              "default": "0",
+              "attribute": "digits"
+            },
+            {
+              "kind": "field",
+              "name": "countUp",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Count numeric changes up or down instead of jumping.",
+              "default": "false",
+              "attribute": "count-up"
+            },
+            {
+              "kind": "field",
+              "name": "live",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "attribute": "live"
+            },
+            {
+              "kind": "field",
+              "name": "frame",
+              "type": {
+                "text": "number"
+              },
+              "privacy": "private",
+              "default": "0"
+            },
+            {
+              "kind": "method",
+              "name": "format",
+              "privacy": "private",
+              "parameters": [
+                {
+                  "name": "value",
+                  "type": {
+                    "text": "string"
+                  }
+                }
+              ]
+            }
+          ],
+          "attributes": [
+            {
+              "name": "value",
+              "type": {
+                "text": "string"
+              },
+              "default": "''",
+              "fieldName": "value"
+            },
+            {
+              "name": "label",
+              "type": {
+                "text": "string"
+              },
+              "default": "''",
+              "fieldName": "label"
+            },
+            {
+              "name": "digits",
+              "type": {
+                "text": "number"
+              },
+              "description": "Minimum number of digits; shorter integers are zero padded.",
+              "default": "0",
+              "fieldName": "digits"
+            },
+            {
+              "name": "count-up",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Count numeric changes up or down instead of jumping.",
+              "default": "false",
+              "fieldName": "countUp"
+            },
+            {
+              "name": "live",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "fieldName": "live"
+            }
+          ],
+          "superclass": {
+            "name": "LitElement",
+            "package": "lit"
+          },
+          "tagName": "sf-readout",
+          "customElement": true
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "SfReadout",
+          "declaration": {
+            "name": "SfReadout",
+            "module": "src/sf-readout.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "src/sf-tabs.ts",
+      "declarations": [
+        {
+          "kind": "class",
+          "description": "One tab. Its host carries role=\"tab\", so ARIA relationships with its panel stay in the\nlight DOM. Selection adds a notch at the inline start, so it shows without color.",
+          "name": "SfTab",
+          "cssParts": [
+            {
+              "description": "The drawn segment.",
+              "name": "tab"
+            }
+          ],
+          "slots": [
+            {
+              "description": "The tab label.",
+              "name": ""
+            }
+          ],
+          "members": [
+            {
+              "kind": "field",
+              "name": "selected",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "attribute": "selected",
+              "reflects": true
+            }
+          ],
+          "attributes": [
+            {
+              "name": "selected",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "fieldName": "selected"
+            }
+          ],
+          "superclass": {
+            "name": "LitElement",
+            "package": "lit"
+          },
+          "tagName": "sf-tab",
+          "customElement": true
+        },
+        {
+          "kind": "class",
+          "description": "The content for one tab. Hidden unless its tab is selected.",
+          "name": "SfTabPanel",
+          "slots": [
+            {
+              "description": "The panel content.",
+              "name": ""
+            }
+          ],
+          "members": [],
+          "superclass": {
+            "name": "LitElement",
+            "package": "lit"
+          },
+          "tagName": "sf-tab-panel",
+          "customElement": true
+        },
+        {
+          "kind": "class",
+          "description": "Tabs in the WAI-ARIA pattern: arrow keys move and select, Home and End jump, one tab\nstop for the list. Vertical by default, laid out as a side arm of segments (L5).",
+          "name": "SfTabs",
+          "cssParts": [
+            {
+              "description": "The list of tabs.",
+              "name": "tablist"
+            },
+            {
+              "description": "The panel area.",
+              "name": "panels"
+            }
+          ],
+          "slots": [
+            {
+              "description": "sf-tab elements. They place themselves here.",
+              "name": "tab"
+            },
+            {
+              "description": "sf-tab-panel elements, in the same order as the tabs.",
+              "name": ""
+            }
+          ],
+          "members": [
+            {
+              "kind": "field",
+              "name": "selected",
+              "privacy": "public",
+              "type": {
+                "text": "number"
+              },
+              "default": "0",
+              "attribute": "selected",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "orientation",
+              "privacy": "public",
+              "type": {
+                "text": "'vertical' | 'horizontal'"
+              },
+              "default": "'vertical'",
+              "attribute": "orientation",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "label",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "default": "''",
+              "attribute": "label"
+            },
+            {
+              "kind": "field",
+              "name": "tabs",
+              "privacy": "private",
+              "readonly": true
+            },
+            {
+              "kind": "field",
+              "name": "panels",
+              "privacy": "private",
+              "readonly": true
+            },
+            {
+              "kind": "method",
+              "name": "sync",
+              "privacy": "private"
+            },
+            {
+              "kind": "method",
+              "name": "select",
+              "privacy": "private",
+              "parameters": [
+                {
+                  "name": "index",
+                  "type": {
+                    "text": "number"
+                  }
+                },
+                {
+                  "name": "focus",
+                  "type": {
+                    "text": "boolean"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "method",
+              "name": "onClick",
+              "privacy": "private",
+              "parameters": [
+                {
+                  "name": "event",
+                  "type": {
+                    "text": "Event"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "method",
+              "name": "onKeyDown",
+              "privacy": "private",
+              "parameters": [
+                {
+                  "name": "event",
+                  "type": {
+                    "text": "KeyboardEvent"
+                  }
+                }
+              ]
+            }
+          ],
+          "events": [
+            {
+              "name": "sf-change",
+              "type": {
+                "text": "CustomEvent"
+              },
+              "description": "When the selected tab changes. `detail.index` is the new index."
+            }
+          ],
+          "attributes": [
+            {
+              "name": "selected",
+              "type": {
+                "text": "number"
+              },
+              "default": "0",
+              "fieldName": "selected"
+            },
+            {
+              "name": "orientation",
+              "type": {
+                "text": "'vertical' | 'horizontal'"
+              },
+              "default": "'vertical'",
+              "fieldName": "orientation"
+            },
+            {
+              "name": "label",
+              "type": {
+                "text": "string"
+              },
+              "default": "''",
+              "fieldName": "label"
+            }
+          ],
+          "superclass": {
+            "name": "LitElement",
+            "package": "lit"
+          },
+          "tagName": "sf-tabs",
+          "customElement": true
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "SfTab",
+          "declaration": {
+            "name": "SfTab",
+            "module": "src/sf-tabs.ts"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "SfTabPanel",
+          "declaration": {
+            "name": "SfTabPanel",
+            "module": "src/sf-tabs.ts"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "SfTabs",
+          "declaration": {
+            "name": "SfTabs",
+            "module": "src/sf-tabs.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "src/sf-toggle.ts",
+      "declarations": [
+        {
+          "kind": "class",
+          "description": "An on and off switch (I9) that takes part in forms. On is a filled pill, off is an\noutlined one, and the state word stays visible, so state never rests on color alone.",
+          "name": "SfToggle",
+          "cssParts": [
+            {
+              "description": "The inner switch button.",
+              "name": "toggle"
+            },
+            {
+              "description": "The visible state word.",
+              "name": "state"
+            }
+          ],
+          "slots": [
+            {
+              "description": "The label.",
+              "name": ""
+            }
+          ],
+          "members": [
+            {
+              "kind": "field",
+              "name": "formAssociated",
+              "type": {
+                "text": "boolean"
+              },
+              "static": true,
+              "default": "true"
+            },
+            {
+              "kind": "field",
+              "name": "shadowRootOptions",
+              "type": {
+                "text": "object"
+              },
+              "static": true,
+              "default": "{ ...LitElement.shadowRootOptions, delegatesFocus: true }"
+            },
+            {
+              "kind": "field",
+              "name": "checked",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "attribute": "checked",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "disabled",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "attribute": "disabled",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "name",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "default": "''",
+              "attribute": "name",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "value",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "default": "'on'",
+              "attribute": "value"
+            },
+            {
+              "kind": "field",
+              "name": "tone",
+              "privacy": "public",
+              "type": {
+                "text": "(typeof tones)[number]"
+              },
+              "default": "'primary'",
+              "attribute": "tone",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "onLabel",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "default": "'On'",
+              "attribute": "on-label"
+            },
+            {
+              "kind": "field",
+              "name": "offLabel",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "default": "'Off'",
+              "attribute": "off-label"
+            },
+            {
+              "kind": "field",
+              "name": "internals",
+              "type": {
+                "text": "ElementInternals"
+              },
+              "privacy": "private",
+              "readonly": true
+            },
+            {
+              "kind": "field",
+              "name": "defaultChecked",
+              "type": {
+                "text": "boolean"
+              },
+              "privacy": "private",
+              "default": "false"
+            },
+            {
+              "kind": "field",
+              "name": "form",
+              "type": {
+                "text": "HTMLFormElement | null"
+              },
+              "readonly": true
+            },
+            {
+              "kind": "method",
+              "name": "formResetCallback"
+            },
+            {
+              "kind": "method",
+              "name": "formStateRestoreCallback",
+              "parameters": [
+                {
+                  "name": "state",
+                  "type": {
+                    "text": "string | null"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "method",
+              "name": "formDisabledCallback",
+              "parameters": [
+                {
+                  "name": "disabled",
+                  "type": {
+                    "text": "boolean"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "method",
+              "name": "onClick",
+              "privacy": "private"
+            }
+          ],
+          "events": [
+            {
+              "name": "change",
+              "type": {
+                "text": "Event"
+              },
+              "description": "When the user flips the switch."
+            }
+          ],
+          "attributes": [
+            {
+              "name": "checked",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "fieldName": "checked"
+            },
+            {
+              "name": "disabled",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "fieldName": "disabled"
+            },
+            {
+              "name": "name",
+              "type": {
+                "text": "string"
+              },
+              "default": "''",
+              "fieldName": "name"
+            },
+            {
+              "name": "value",
+              "type": {
+                "text": "string"
+              },
+              "default": "'on'",
+              "fieldName": "value"
+            },
+            {
+              "name": "tone",
+              "type": {
+                "text": "(typeof tones)[number]"
+              },
+              "default": "'primary'",
+              "fieldName": "tone"
+            },
+            {
+              "name": "on-label",
+              "type": {
+                "text": "string"
+              },
+              "default": "'On'",
+              "fieldName": "onLabel"
+            },
+            {
+              "name": "off-label",
+              "type": {
+                "text": "string"
+              },
+              "default": "'Off'",
+              "fieldName": "offLabel"
+            }
+          ],
+          "superclass": {
+            "name": "LitElement",
+            "package": "lit"
+          },
+          "tagName": "sf-toggle",
+          "customElement": true
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "SfToggle",
+          "declaration": {
+            "name": "SfToggle",
+            "module": "src/sf-toggle.ts"
+          }
+        }
+      ]
+    }
+  ]
+}

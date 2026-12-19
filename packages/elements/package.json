@@ -32,7 +32,8 @@
     "./dist/define.js"
   ],
   "files": [
-    "dist"
+    "dist",
+    "custom-elements.json"
   ],
   "exports": {
     ".": {
@@ -85,8 +86,9 @@
     }
   },
   "scripts": {
-    "build": "node scripts/embed-css.mjs && tsc -p tsconfig.json",
-    "typecheck": "node scripts/embed-css.mjs && tsc -p tsconfig.json --noEmit"
+    "build": "node scripts/embed-css.mjs && tsc -p tsconfig.json && cem analyze",
+    "typecheck": "node scripts/embed-css.mjs && tsc -p tsconfig.json --noEmit",
+    "manifest": "cem analyze"
   },
   "dependencies": {
     "@sweepframe/css": "workspace:*",
@@ -94,5 +96,9 @@
   },
   "publishConfig": {
     "access": "public"
-  }
+  },
+  "devDependencies": {
+    "@custom-elements-manifest/analyzer": "^0.11.0"
+  },
+  "customElements": "custom-elements.json"
 }

@@ -19,6 +19,8 @@ const tones = [
  * @csspart toggle - The inner switch button.
  * @csspart state - The visible state word.
  * @fires change - When the user flips the switch.
+ *
+ * @tagname sf-toggle
  */
 export class SfToggle extends LitElement {
   static formAssociated = true;

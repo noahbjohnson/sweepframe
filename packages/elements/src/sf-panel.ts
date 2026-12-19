@@ -12,6 +12,8 @@ let uid = 0;
  * @csspart heading - The heading in the top rail (a button when collapsible).
  * @csspart body - The content region.
  * @cssprop --sf-panel-color - Fill of the bracket. Defaults to secondary.
+ *
+ * @tagname sf-panel
  */
 export class SfPanel extends LitElement {
   static override properties = {
