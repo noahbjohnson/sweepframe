@@ -6,11 +6,16 @@
   :root,
   [data-sf-era] {
     --sf-control-height: max(var(--sf-geometry-control-height), var(--sf-shape-target-min));
-    --sf-bar-thickness: calc(var(--sf-control-height) / var(--sf-geometry-bar-ratio));
-    --sf-sidebar-width: calc(var(--sf-bar-thickness) * var(--sf-geometry-sidebar-ratio));
-    --sf-elbow-outer-radius: calc(var(--sf-bar-thickness) * var(--sf-geometry-outer-ratio));
-    --sf-elbow-inner-radius: calc(var(--sf-elbow-outer-radius) * var(--sf-geometry-inner-ratio));
-    --sf-segment-gap: calc(var(--sf-control-height) * var(--sf-geometry-gap-ratio));
+
+    /* Rounded to whole pixels so mask layers and grid tracks meet without hairline seams. */
+    --sf-bar-thickness: round(calc(var(--sf-control-height) / var(--sf-geometry-bar-ratio)), 1px);
+    --sf-sidebar-width: round(calc(var(--sf-bar-thickness) * var(--sf-geometry-sidebar-ratio)), 1px);
+    --sf-elbow-outer-radius: round(calc(var(--sf-bar-thickness) * var(--sf-geometry-outer-ratio)), 1px);
+    --sf-elbow-inner-radius: round(
+      calc(var(--sf-elbow-outer-radius) * var(--sf-geometry-inner-ratio)),
+      1px
+    );
+    --sf-segment-gap: round(calc(var(--sf-control-height) * var(--sf-geometry-gap-ratio)), 1px);
     --sf-segment-gap-narrow: calc(var(--sf-segment-gap) * 0.5);
   }
 }
