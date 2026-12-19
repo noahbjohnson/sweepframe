@@ -141,3 +141,61 @@ export const svelte = `<script>
 <sf-tabs label="Sections" onsf-change={(event) => console.log(event.detail.index)}>
   ...
 </sf-tabs>`;
+
+export const angular = `import { Component, CUSTOM_ELEMENTS_SCHEMA, signal } from '@angular/core';
+import '@sweepframe/elements';
+
+@Component({
+  selector: 'app-helm',
+  schemas: [CUSTOM_ELEMENTS_SCHEMA],
+  template: \`
+    <sf-toggle [checked]="shields()" (change)="shields.set($event.target.checked)">
+      Shields
+    </sf-toggle>
+    <sf-tabs label="Sections" (sf-change)="tab.set($event.detail.index)">
+      ...
+    </sf-tabs>
+    <sf-button tone="primary" (click)="engage()">Engage</sf-button>
+  \`,
+})
+export class HelmComponent {
+  shields = signal(false);
+  tab = signal(0);
+  engage() {}
+}`;
+
+export const solid = `import '@sweepframe/css';
+import '@sweepframe/elements';
+import { createSignal } from 'solid-js';
+
+export function Helm() {
+  const [shields, setShields] = createSignal(false);
+  return (
+    <>
+      <sf-toggle checked={shields()} onChange={(event) => setShields(event.target.checked)}>
+        Shields
+      </sf-toggle>
+      <sf-tabs label="Sections" onSf-change={(event) => console.log(event.detail.index)}>
+        ...
+      </sf-tabs>
+    </>
+  );
+}`;
+
+export const preact = `import '@sweepframe/css';
+import '@sweepframe/elements';
+import { useState } from 'preact/hooks';
+
+export function Helm() {
+  const [shields, setShields] = useState(false);
+  return (
+    <>
+      <sf-toggle checked={shields} onChange={(event) => setShields(event.target.checked)}>
+        Shields
+      </sf-toggle>
+      <sf-tabs label="Sections" onsf-change={(event) => console.log(event.detail.index)}>
+        ...
+      </sf-tabs>
+    </>
+  );
+}`;

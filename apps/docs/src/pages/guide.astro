@@ -2,6 +2,7 @@
 import {
   alertFrame,
   alerts,
+  angular,
   buttons,
   cssOnly,
   custom,
@@ -9,7 +10,9 @@ import {
   frame,
   nested,
   panels,
+  preact,
   react,
+  solid,
   svelte,
   tabs,
   tabsEvent,
@@ -201,8 +204,8 @@ import Site from '../layouts/Site.astro';
     <h2 id="frameworks">Use it with a framework</h2>
     <p>
       The elements are standard custom elements, so they work in plain HTML and in any
-      framework. React, Vue and Svelte each get typed props and events, generated from the
-      same description of the elements, so the three always match.
+      framework. React, Vue, Svelte, Solid and Preact each get typed props and events,
+      generated from the same description of the elements, so they always match.
     </p>
     <p>
       <strong>React.</strong> Install <code>@sweepframe/react</code> and import components
@@ -224,6 +227,28 @@ import Site from '../layouts/Site.astro';
       tsconfig for typed attributes and events.
     </p>
     <pre tabindex="0"><code>{svelte}</code></pre>
+    <p>
+      <strong>Angular.</strong> Angular uses the tags directly once a component lists
+      <code>CUSTOM_ELEMENTS_SCHEMA</code>. Bind properties with square brackets and events
+      with parentheses, as for any element. The schema turns off Angular's checking for
+      these tags, so there are no template types, and <code>ngModel</code> does not bind to
+      <code>sf-toggle</code>; use the <code>checked</code> property and the
+      <code>change</code> event as shown.
+    </p>
+    <pre tabindex="0"><code>{angular}</code></pre>
+    <p>
+      <strong>Solid.</strong> Solid uses the tags directly. For typed JSX in Solid 2, add
+      <code>"@sweepframe/elements/solid"</code> to the <code>types</code> in your tsconfig.
+      Custom events are written as <code>on</code> plus the event name with a capital first
+      letter, so <code>sf-change</code> becomes <code>onSf-change</code>.
+    </p>
+    <pre tabindex="0"><code>{solid}</code></pre>
+    <p>
+      <strong>Preact.</strong> Preact also uses the tags directly. Add
+      <code>"@sweepframe/elements/preact"</code> to the <code>types</code> for typed JSX. The
+      tabs event is written <code>onsf-change</code>.
+    </p>
+    <pre tabindex="0"><code>{preact}</code></pre>
     <p>
       For server-rendered pages in any framework, the tags can be in the HTML from the start.
       They show their content right away and gain their full look as soon as the script has

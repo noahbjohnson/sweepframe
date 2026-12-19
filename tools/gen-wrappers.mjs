@@ -2,7 +2,8 @@
 //   packages/react/src/index.ts       React components, wrapped with @lit/react
 //   packages/elements/types/vue.d.ts  type declarations for Vue templates
 //   packages/elements/types/svelte.d.ts  type declarations for Svelte markup
-// Vue and Svelte use custom elements natively, so they only need types.
+//   packages/elements/types/solid.d.ts and preact.d.ts  type declarations for their JSX
+// Vue, Svelte, Solid and Preact use custom elements natively, so they only need types.
 // Run by the elements build, after `cem analyze`.
 import { execFileSync } from 'node:child_process';
 import { readFileSync, writeFileSync } from 'node:fs';
@@ -135,10 +136,67 @@ ${elements
 }
 `;
 
+// Solid and Preact ----------------------------------------------------------------------
+/** A typed entry per element: its properties and its events, under the names given. */
+const intrinsic = (attributes, propNames, eventProp) =>
+  elements
+    .map((e) => {
+      const props = [
+        ...e.attributes.flatMap((a) =>
+          propNames(a).map((name) => `${key(name)}?: ${e.name}['${a.field}'];`),
+        ),
+        ...e.events.map((event) => `'${eventProp(event.name)}'?: (event: ${event.type}) => void;`),
+      ];
+      const own = props.length ? ` & {\n        ${props.join('\n        ')}\n      }` : '';
+      return `      '${e.tag}': ${attributes}<${e.name}>${own};`;
+    })
+    .join('\n');
+const both = (a) => (a.attribute === a.field ? [a.field] : [a.field, a.attribute]);
+
+// Solid 2 sets plain props as attributes, so the attribute names are the ones to type. An
+// event prop is "on" plus a capital letter, and Solid lowercases the rest for the event name.
+const solid = `${header('Types for the Sweepframe elements in Solid JSX (Solid 2, @solidjs/web).')}
+import type {
+  ${classes},
+} from '../dist/index.js';
+
+declare module '@solidjs/web' {
+  namespace JSX {
+    interface IntrinsicElements {
+${intrinsic(
+  'HTMLAttributes',
+  (a) => [a.attribute],
+  (event) => `on${event[0].toUpperCase()}${event.slice(1)}`,
+)}
+    }
+  }
+}
+`;
+
+// Preact sets a prop as a property when the element has one, so both names work. An event
+// prop is "on" plus the event name: onChange for change, onsf-change for sf-change.
+const preact = `${header('Types for the Sweepframe elements in Preact JSX.')}
+import type {
+  ${classes},
+} from '../dist/index.js';
+
+declare global {
+  namespace preact.JSX {
+    interface IntrinsicElements {
+${intrinsic('preact.HTMLAttributes', both, (event) =>
+  event.includes('-') ? `on${event}` : handler(event),
+)}
+    }
+  }
+}
+`;
+
 const outputs = {
   'packages/react/src/index.ts': react,
   'packages/elements/types/vue.d.ts': vue,
   'packages/elements/types/svelte.d.ts': svelte,
+  'packages/elements/types/solid.d.ts': solid,
+  'packages/elements/types/preact.d.ts': preact,
 };
 for (const [path, content] of Object.entries(outputs)) writeFileSync(new URL(path, root), content);
 execFileSync('pnpm', ['exec', 'biome', 'format', '--write', ...Object.keys(outputs)], {
@@ -146,5 +204,5 @@ execFileSync('pnpm', ['exec', 'biome', 'format', '--write', ...Object.keys(outpu
   stdio: 'ignore',
 });
 console.log(
-  `wrappers: generated React components and Vue and Svelte types for ${elements.length} elements`,
+  `wrappers: generated React components and Vue, Svelte, Solid and Preact types for ${elements.length} elements`,
 );
