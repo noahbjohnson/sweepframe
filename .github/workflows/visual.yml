@@ -7,7 +7,7 @@ on:
   workflow_dispatch:
     inputs:
       update:
-        description: Regenerate screenshot baselines and upload them as an artifact
+        description: Regenerate screenshot baselines and push them to the update-screenshots branch
         type: boolean
         default: false
 
@@ -17,6 +17,9 @@ permissions:
 jobs:
   visual:
     runs-on: ubuntu-latest
+    permissions:
+      # Write is used only by the update run, to push regenerated baselines to a branch.
+      contents: write
     # Baselines are made and compared in the same image, so rendering is stable.
     container: mcr.microsoft.com/playwright:v1.66.1-noble
     steps:
@@ -38,11 +41,16 @@ jobs:
         run: pnpm visual:update
         env:
           HOME: /root
-      - uses: actions/upload-artifact@v4
+      - name: Push baselines to a branch for review
         if: ${{ inputs.update }}
-        with:
-          name: screenshot-baselines
-          path: tests/visual/__screenshots__
+        run: |
+          git config --global --add safe.directory "$GITHUB_WORKSPACE"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git checkout -B update-screenshots
+          git add tests/visual/__screenshots__
+          git commit -m "Regenerate screenshot baselines" || echo "No baseline changes"
+          git push --force origin update-screenshots
       - uses: actions/upload-artifact@v4
         if: ${{ failure() }}
         with:
