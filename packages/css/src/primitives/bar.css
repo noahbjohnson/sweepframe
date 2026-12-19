@@ -1,0 +1,45 @@
+/* G4, T4, L4: a bar of segments separated by gaps, with an optional title and end cap. */
+@layer sf.primitives {
+  .sf-bar {
+    display: flex;
+    align-items: stretch;
+    gap: var(--sf-segment-gap);
+    block-size: var(--sf-bar-thickness);
+    min-inline-size: 0;
+  }
+
+  .sf-bar__segment {
+    flex: 1 1 0;
+    min-inline-size: 0;
+    background: var(--sf-color-primary);
+  }
+
+  .sf-bar__segment--fixed { flex: 0 0 auto; inline-size: calc(var(--sf-bar-thickness) * 3); }
+
+  .sf-bar__title {
+    flex: 0 0 auto;
+    margin: 0;
+    color: var(--sf-color-primary);
+    font-size: calc(var(--sf-bar-thickness) * 1.25);
+    font-weight: 400;
+    line-height: var(--sf-bar-thickness);
+    letter-spacing: var(--sf-font-tracking);
+    text-transform: uppercase;
+    white-space: nowrap;
+  }
+
+  /* A half disc whose diameter is the bar, extended to about 0.7 B. */
+  .sf-bar__cap {
+    flex: 0 0 auto;
+    inline-size: calc(var(--sf-bar-thickness) * 0.7);
+    border-start-end-radius: var(--sf-shape-pill-radius);
+    border-end-end-radius: var(--sf-shape-pill-radius);
+    background: var(--sf-color-primary);
+  }
+
+  .sf-bar__cap--start {
+    border-radius: 0;
+    border-start-start-radius: var(--sf-shape-pill-radius);
+    border-end-start-radius: var(--sf-shape-pill-radius);
+  }
+}

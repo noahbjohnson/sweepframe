@@ -1,0 +1,19 @@
+@layer sf.utilities {
+  .sf-role-primary { background: var(--sf-color-primary); color: var(--sf-color-on-primary); }
+  .sf-role-secondary { background: var(--sf-color-secondary); color: var(--sf-color-on-secondary); }
+  .sf-role-tertiary { background: var(--sf-color-tertiary); color: var(--sf-color-on-tertiary); }
+  .sf-role-accent { background: var(--sf-color-accent); color: var(--sf-color-on-accent); }
+  .sf-role-neutral { background: var(--sf-color-neutral); color: var(--sf-color-on-neutral); }
+  .sf-role-alert { background: var(--sf-color-alert); color: var(--sf-color-on-alert); }
+  .sf-role-caution { background: var(--sf-color-caution); color: var(--sf-color-on-caution); }
+  .sf-role-mauve { background: var(--sf-ref-mauve); color: transparent; }
+
+  .sf-visually-hidden {
+    position: absolute;
+    inline-size: 1px;
+    block-size: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+}

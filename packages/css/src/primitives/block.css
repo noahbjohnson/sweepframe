@@ -1,0 +1,23 @@
+/* G9, T5: square-cornered segment with a small label at its bottom end. */
+@layer sf.primitives {
+  .sf-block {
+    display: flex;
+    align-items: flex-end;
+    justify-content: flex-end;
+    box-sizing: border-box;
+    min-block-size: var(--sf-control-height);
+    padding: calc(var(--sf-bar-thickness) * 0.2) calc(var(--sf-bar-thickness) * 0.3);
+    background: var(--sf-color-tertiary);
+    color: var(--sf-color-on-tertiary);
+    font-size: max(0.75rem, calc(var(--sf-bar-thickness) * 0.45));
+    letter-spacing: var(--sf-font-tracking);
+    line-height: 1;
+    text-transform: uppercase;
+    text-decoration: none;
+  }
+
+  a.sf-block:focus-visible {
+    outline: 2px solid var(--sf-color-focus);
+    outline-offset: 2px;
+  }
+}

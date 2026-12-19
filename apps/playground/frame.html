@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Frame</title>
+    <script type="module" src="/frame.js"></script>
+  </head>
+  <body class="sf-root demo-page">
+    <form class="demo-toolbar" id="toolbar">
+      <fieldset class="demo-toolbar__group">
+        <legend>Era</legend>
+        <label><input type="radio" name="era" value="late" checked /> Later</label>
+        <label><input type="radio" name="era" value="early" /> Earlier</label>
+      </fieldset>
+      <label class="demo-toolbar__group">
+        Width <input type="range" name="width" min="320" max="1200" value="1000" step="10" />
+        <output>1000px</output>
+      </label>
+    </form>
+
+    <div class="sf-frame demo-frame" id="frame" data-sf-era="late">
+      <div class="sf-frame__layout">
+        <div class="sf-frame__elbow sf-frame__elbow--top" aria-hidden="true"></div>
+        <header class="sf-frame__header sf-bar">
+          <span class="sf-bar__segment" aria-hidden="true"></span>
+          <span class="sf-bar__segment sf-bar__segment--fixed sf-role-secondary" aria-hidden="true"></span>
+          <h1 class="sf-bar__title">Sweepframe</h1>
+          <span class="sf-bar__cap" aria-hidden="true"></span>
+        </header>
+
+        <nav class="sf-frame__sidebar" aria-label="Sections">
+          <a class="sf-block sf-role-tertiary" href="#systems">Systems</a>
+          <a class="sf-block sf-role-secondary" href="#sensors">Sensors</a>
+          <a class="sf-block sf-role-primary" href="#logs">Logs</a>
+          <span class="sf-block sf-frame__spacer sf-role-mauve" aria-hidden="true"></span>
+          <a class="sf-block sf-role-tertiary" href="#settings">Settings</a>
+        </nav>
+
+        <main class="sf-frame__content">
+          <h2 class="demo-heading">Status</h2>
+          <div class="demo-rows">
+            <span class="demo-readout">1048</span><button class="sf-pill" type="button">Scan</button>
+            <span class="demo-readout demo-readout--alt">2210</span><button class="sf-pill sf-role-secondary" type="button">Route</button>
+            <span class="demo-readout">337</span><button class="sf-pill sf-role-primary" type="button">Engage</button>
+            <span class="demo-readout demo-readout--alt">5196</span><button class="sf-pill sf-role-accent" type="button">Hold</button>
+            <span class="demo-readout">7702</span><button class="sf-pill sf-role-tertiary" type="button">Reset</button>
+          </div>
+        </main>
+
+        <div class="sf-frame__elbow sf-frame__elbow--bottom" aria-hidden="true"></div>
+        <footer class="sf-frame__footer sf-bar" aria-hidden="true">
+          <span class="sf-bar__segment"></span>
+          <span class="sf-bar__segment sf-bar__segment--fixed sf-role-tertiary"></span>
+          <span class="sf-bar__segment sf-bar__segment--fixed sf-role-secondary"></span>
+          <span class="sf-bar__cap"></span>
+        </footer>
+      </div>
+    </div>
+  </body>
+</html>

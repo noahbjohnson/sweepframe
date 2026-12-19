@@ -1,0 +1,35 @@
+/* G3: rectangle with semicircular ends; label anchored to the end (T6). */
+@layer sf.primitives {
+  .sf-pill {
+    display: inline-flex;
+    align-items: center;
+    justify-content: flex-end;
+    box-sizing: border-box;
+    min-block-size: var(--sf-control-height);
+    min-inline-size: calc(var(--sf-control-height) * 2.5);
+    padding-inline: calc(var(--sf-control-height) * 0.5);
+    border: 0;
+    border-radius: var(--sf-shape-pill-radius);
+    background: var(--sf-color-tertiary);
+    color: var(--sf-color-on-tertiary);
+    font: inherit;
+    font-size: calc(var(--sf-control-height) * 0.55);
+    letter-spacing: var(--sf-font-tracking);
+    line-height: 1;
+    text-transform: uppercase;
+    text-decoration: none;
+    cursor: pointer;
+  }
+
+  .sf-pill--cap-start { border-start-end-radius: 0; border-end-end-radius: 0; }
+  .sf-pill--cap-end { border-start-start-radius: 0; border-end-start-radius: 0; }
+  .sf-pill--block { border-radius: 0; }
+
+  .sf-pill:focus-visible {
+    outline: 2px solid var(--sf-color-focus);
+    outline-offset: 3px;
+  }
+
+  /* I16: pressed state changes luminance, not hue alone. */
+  .sf-pill:active { filter: brightness(1.2); }
+}

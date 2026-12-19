@@ -38,6 +38,9 @@ importers:
 
   apps/playground:
     dependencies:
+      '@fontsource/antonio':
+        specifier: ^5.3.1
+        version: 5.3.1
       '@sweepframe/css':
         specifier: workspace:*
         version: link:../../packages/css
@@ -479,6 +482,9 @@ packages:
     engines: {node: '>=18'}
     cpu: [x64]
     os: [win32]
+
+  '@fontsource/antonio@5.3.1':
+    resolution: {integrity: sha512-2a/0NtgUma7y20MUd6/3MiqMfTSL0bRncI8/fEB3OlRQ2WDdWQ6xDeco11LCWFjH8iQ/7JzB15C0WSpmxUYkAw==}
 
   '@img/colour@1.1.0':
     resolution: {integrity: sha512-Td76q7j57o/tLVdgS746cYARfSyxk8iEfRxewL9h4OMzYhbW4TAcppl0mT4eyqXddh6L/jwoM75mo7ixa/pCeQ==}
@@ -2043,6 +2049,8 @@ snapshots:
 
   '@esbuild/win32-x64@0.28.2':
     optional: true
+
+  '@fontsource/antonio@5.3.1': {}
 
   '@img/colour@1.1.0': {}
 

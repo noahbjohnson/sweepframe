@@ -1,9 +1,1 @@
 @layer sf.reset, sf.tokens, sf.base, sf.primitives, sf.layout, sf.utilities;
-
-@layer sf.base {
-  .sf-root {
-    background: var(--sf-color-surface);
-    color: var(--sf-color-on-surface);
-    font-family: var(--sf-font-family);
-  }
-}

@@ -11,10 +11,22 @@ const targets = browserslistToTargets(
   ),
 );
 
+// Order matters only for readability; cascade layers set precedence.
+const files = [
+  'index.css',
+  'geometry.css',
+  'base.css',
+  'primitives/pill.css',
+  'primitives/bar.css',
+  'primitives/block.css',
+  'layout/frame.css',
+  'utilities.css',
+];
 const tokens = await readFile(require.resolve('@sweepframe/tokens/tokens.css'), 'utf8');
-const layers = await readFile(new URL('./src/index.css', import.meta.url), 'utf8');
-const geometry = await readFile(new URL('./src/geometry.css', import.meta.url), 'utf8');
-const source = Buffer.from(`${layers}\n${tokens}\n${geometry}`);
+const parts = await Promise.all(
+  files.map((f) => readFile(new URL(`./src/${f}`, import.meta.url), 'utf8')),
+);
+const source = Buffer.from([parts[0], tokens, ...parts.slice(1)].join('\n'));
 
 await mkdir(new URL('./dist/', import.meta.url), { recursive: true });
 for (const [file, minify] of [
