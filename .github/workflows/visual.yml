@@ -26,14 +26,16 @@ jobs:
         with:
           node-version-file: .node-version
           cache: pnpm
+      # The Playwright image has no make, so call the same pnpm scripts make wraps.
+      - run: pnpm install --frozen-lockfile
       - name: Compare screenshots
         if: ${{ !inputs.update }}
-        run: make visual
+        run: pnpm visual
         env:
           HOME: /root
       - name: Regenerate baselines
         if: ${{ inputs.update }}
-        run: make visual-update
+        run: pnpm visual:update
         env:
           HOME: /root
       - uses: actions/upload-artifact@v4
