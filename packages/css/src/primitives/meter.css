@@ -1,0 +1,72 @@
+/*
+ * A meter: a label, a horizontal bar on a ruled track, and the value in numerals. Stack
+ * several in an .sf-meter-group for a bar chart with aligned labels and one shared scale.
+ */
+@layer sf.primitives {
+  .sf-meter {
+    --sf-meter-color: var(--sf-color-primary);
+    --sf-meter-ticks: 10;
+
+    display: grid;
+    grid-template-columns: var(--sf-meter-label-size, minmax(4rem, max-content)) minmax(4rem, 1fr) max-content;
+    align-items: center;
+    gap: var(--sf-space-3);
+    color: var(--sf-color-neutral);
+    font-size: var(--sf-font-size-md);
+    font-variant-numeric: tabular-nums;
+    letter-spacing: var(--sf-font-tracking);
+    line-height: 1;
+    text-transform: uppercase;
+  }
+
+  .sf-meter--secondary { --sf-meter-color: var(--sf-color-secondary); }
+  .sf-meter--tertiary { --sf-meter-color: var(--sf-color-tertiary); }
+  .sf-meter--accent { --sf-meter-color: var(--sf-color-accent); }
+  .sf-meter--alert { --sf-meter-color: var(--sf-color-alert); }
+  .sf-meter--caution { --sf-meter-color: var(--sf-color-caution); }
+
+  .sf-meter__label {
+    text-align: end;
+  }
+
+  /* The track: thin vertical rules at even steps, and a baseline. */
+  .sf-meter__track {
+    position: relative;
+    block-size: calc(var(--sf-control-height) * 0.7);
+    border-block-end: 1px solid var(--sf-color-neutral);
+    background-image: linear-gradient(
+      to right,
+      color-mix(in srgb, var(--sf-color-neutral) 45%, transparent) 1px,
+      transparent 1px
+    );
+    background-size: calc(100% / var(--sf-meter-ticks)) 100%;
+  }
+
+  .sf-meter__fill {
+    position: absolute;
+    inset-block: 15%;
+    inset-inline-start: 0;
+    inline-size: calc(var(--sf-meter-fraction, 0) * 100%);
+    background: var(--sf-meter-color);
+    transition: inline-size var(--sf-motion-duration-base) var(--sf-motion-ease);
+  }
+
+  .sf-meter__value {
+    min-inline-size: 3ch;
+    color: var(--sf-meter-color);
+    text-align: end;
+  }
+
+  .sf-meter-group {
+    --sf-meter-label-size: var(--sf-meter-group-label-size, 8rem);
+
+    display: grid;
+    gap: var(--sf-segment-gap);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .sf-meter__fill {
+      transition: none;
+    }
+  }
+}

@@ -7,6 +7,7 @@ const pages = [
   '',
   'guide/',
   'guide/controls/',
+  'guide/displays/',
   'guide/alerts/',
   'guide/styling/',
   'guide/frameworks/',

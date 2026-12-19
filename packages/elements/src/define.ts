@@ -5,10 +5,13 @@ import { SfButtonGroup } from './sf-button-group.js';
 import { SfDataCascade } from './sf-data-cascade.js';
 import { SfElbow } from './sf-elbow.js';
 import { SfFrame } from './sf-frame.js';
+import { SfMeter } from './sf-meter.js';
 import { SfPanel } from './sf-panel.js';
+import { SfPlot, SfPlotPoint } from './sf-plot.js';
 import { SfReadout } from './sf-readout.js';
 import { SfTab, SfTabPanel, SfTabs } from './sf-tabs.js';
 import { SfToggle } from './sf-toggle.js';
+import { SfViewport } from './sf-viewport.js';
 
 const elements = {
   'sf-alert': SfAlert,
@@ -18,12 +21,16 @@ const elements = {
   'sf-data-cascade': SfDataCascade,
   'sf-elbow': SfElbow,
   'sf-frame': SfFrame,
+  'sf-meter': SfMeter,
   'sf-panel': SfPanel,
+  'sf-plot': SfPlot,
+  'sf-plot-point': SfPlotPoint,
   'sf-readout': SfReadout,
   'sf-tab': SfTab,
   'sf-tab-panel': SfTabPanel,
   'sf-tabs': SfTabs,
   'sf-toggle': SfToggle,
+  'sf-viewport': SfViewport,
 } as const;
 
 /** Registers every Sweepframe element. Safe to call more than once. */

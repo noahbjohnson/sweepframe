@@ -11,12 +11,16 @@ import {
   SfDataCascade as SfDataCascadeElement,
   SfElbow as SfElbowElement,
   SfFrame as SfFrameElement,
+  SfMeter as SfMeterElement,
   SfPanel as SfPanelElement,
+  SfPlot as SfPlotElement,
+  SfPlotPoint as SfPlotPointElement,
   SfReadout as SfReadoutElement,
   SfTab as SfTabElement,
   SfTabPanel as SfTabPanelElement,
   SfTabs as SfTabsElement,
   SfToggle as SfToggleElement,
+  SfViewport as SfViewportElement,
 } from '@sweepframe/elements';
 import { wrap } from './wrap.js';
 
@@ -82,6 +86,22 @@ export const SfFrame = wrap({
   attributes: { frame: 'frame', navLabel: 'nav-label', landmarks: 'landmarks', fill: 'fill' },
 });
 
+/** A meter: a label, a horizontal bar on a ruled track, and the value in numerals. The value is always shown as text, so the reading never rests on the bar's length or color. Stack several inside an element with the `sf-meter-group` class for a bar chart whose labels and scales line up. Renders `<sf-meter>`. */
+export const SfMeter = wrap({
+  tagName: 'sf-meter',
+  elementClass: SfMeterElement,
+  displayName: 'SfMeter',
+  attributes: {
+    label: 'label',
+    value: 'value',
+    min: 'min',
+    max: 'max',
+    valueText: 'value-text',
+    ticks: 'ticks',
+    tone: 'tone',
+  },
+});
+
 /** A bracketed group of controls. The heading sits in the top rail. When collapsible, the heading becomes a disclosure button that shows and hides the body. Renders `<sf-panel>`. */
 export const SfPanel = wrap({
   tagName: 'sf-panel',
@@ -91,6 +111,30 @@ export const SfPanel = wrap({
   events: {
     onToggle: 'toggle' as EventName<Event>,
   },
+});
+
+/** A chart on a grid: a ruled field with labeled markers placed by coordinates, like a star chart or a floor plan. Put `sf-plot-point` elements inside. Assistive technology reads the plot as a list of its points, each with its label and coordinates. Renders `<sf-plot>`. */
+export const SfPlot = wrap({
+  tagName: 'sf-plot',
+  elementClass: SfPlotElement,
+  displayName: 'SfPlot',
+  attributes: {
+    label: 'label',
+    columns: 'columns',
+    rows: 'rows',
+    xMin: 'x-min',
+    xMax: 'x-max',
+    yMin: 'y-min',
+    yMax: 'y-max',
+  },
+});
+
+/** One labeled marker on an `sf-plot`. Its shape and its label identify it, so it never depends on color. Renders `<sf-plot-point>`. */
+export const SfPlotPoint = wrap({
+  tagName: 'sf-plot-point',
+  elementClass: SfPlotPointElement,
+  displayName: 'SfPlotPoint',
+  attributes: { x: 'x', y: 'y', tone: 'tone', marker: 'marker' },
 });
 
 /** A numeric readout in tabular figures with an optional label. With `count-up`, numeric changes count up or down over the base motion duration, unless the user asks for reduced motion. With `live`, the final value is announced politely; the animated digits are hidden from assistive technology so they don't announce every frame. Renders `<sf-readout>`. */
@@ -152,5 +196,20 @@ export const SfToggle = wrap({
   events: {
     /** When the user flips the switch. */
     onChange: 'change' as EventName<Event>,
+  },
+});
+
+/** A media window: a picture, video, drawing or any other content in a plain rectangle, with a caption in caps beneath. `brackets` swaps the border for a bracket down each side. `grid` lays a thin reference grid over the content, with letters down one edge and numbers along the other; the grid is decorative and hidden from assistive technology. Renders `<sf-viewport>`. */
+export const SfViewport = wrap({
+  tagName: 'sf-viewport',
+  elementClass: SfViewportElement,
+  displayName: 'SfViewport',
+  attributes: {
+    label: 'label',
+    brackets: 'brackets',
+    grid: 'grid',
+    columns: 'columns',
+    rows: 'rows',
+    tone: 'tone',
   },
 });

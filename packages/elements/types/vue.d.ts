@@ -10,12 +10,16 @@ import type {
   SfDataCascade,
   SfElbow,
   SfFrame,
+  SfMeter,
   SfPanel,
+  SfPlot,
+  SfPlotPoint,
   SfReadout,
   SfTab,
   SfTabPanel,
   SfTabs,
   SfToggle,
+  SfViewport,
 } from '../dist/index.js';
 
 type Props<Element, Keys extends keyof Element> = Partial<Pick<Element, Keys>>;
@@ -31,11 +35,18 @@ declare module 'vue' {
     >;
     'sf-elbow': DefineComponent<Props<SfElbow, 'orientation' | 'tone'>>;
     'sf-frame': DefineComponent<Props<SfFrame, 'frame' | 'navLabel' | 'landmarks' | 'fill'>>;
+    'sf-meter': DefineComponent<
+      Props<SfMeter, 'label' | 'value' | 'min' | 'max' | 'valueText' | 'ticks' | 'tone'>
+    >;
     'sf-panel': DefineComponent<
       Props<SfPanel, 'heading' | 'collapsible' | 'collapsed'> & {
         onToggle?: (event: Event) => void;
       }
     >;
+    'sf-plot': DefineComponent<
+      Props<SfPlot, 'label' | 'columns' | 'rows' | 'xMin' | 'xMax' | 'yMin' | 'yMax'>
+    >;
+    'sf-plot-point': DefineComponent<Props<SfPlotPoint, 'x' | 'y' | 'tone' | 'marker'>>;
     'sf-readout': DefineComponent<
       Props<SfReadout, 'value' | 'label' | 'digits' | 'countUp' | 'live'>
     >;
@@ -51,6 +62,9 @@ declare module 'vue' {
         SfToggle,
         'checked' | 'disabled' | 'name' | 'value' | 'tone' | 'onLabel' | 'offLabel'
       > & { onChange?: (event: Event) => void }
+    >;
+    'sf-viewport': DefineComponent<
+      Props<SfViewport, 'label' | 'brackets' | 'grid' | 'columns' | 'rows' | 'tone'>
     >;
   }
 }

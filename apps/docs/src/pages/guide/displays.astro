@@ -1,0 +1,115 @@
+---
+import * as code from '../../data/guide-snippets';
+import Guide from '../../layouts/Guide.astro';
+---
+
+<Guide
+  section="displays"
+  description="Showing pictures, records, tables and charts inside a Sweepframe frame."
+>
+    <h2 id="viewport">Show a picture or a video</h2>
+    <p>
+      <code>sf-viewport</code> is a window for any media: an image, a video, a drawing or a
+      canvas. The content fills the window, and the <code>caption</code> slot sits beneath it
+      in caps. Add <code>brackets</code> for a bracket down each side, or <code>grid</code>
+      for a reference grid with letters and numbers along the edges.
+    </p>
+    <pre tabindex="0"><code>{code.viewport}</code></pre>
+    <div class="docs-example">
+      <sf-viewport grid columns="4" rows="3" style="max-inline-size:24rem;--sf-viewport-ratio:2 / 1">
+        <svg viewBox="0 0 320 160" role="img" aria-label="Placeholder: a wave drawing">
+          <path
+            d="M0 80 C40 20 80 140 120 80 S200 20 240 80 S300 130 320 80"
+            fill="none"
+            stroke="var(--sf-color-primary)"
+            stroke-width="2"></path>
+          <path
+            d="M0 100 C50 60 90 150 140 100 S220 50 260 100 S310 130 320 100"
+            fill="none"
+            stroke="var(--sf-color-secondary)"
+            stroke-width="1.5"></path>
+        </svg>
+        <span slot="caption">Signal study · Entry 13</span>
+      </sf-viewport>
+    </div>
+    <p>
+      The grid and the brackets are decoration. Give the picture itself a text alternative,
+      as you would anywhere else.
+    </p>
+
+    <h2 id="meters">Chart values with meters</h2>
+    <p>
+      <code>sf-meter</code> draws one value as a bar on a ruled track, with its label and the
+      number beside it. Put several in an element with the <code>sf-meter-group</code> class
+      and they line up into a bar chart. Use <code>min</code> and <code>max</code> to set the
+      scale, and <code>value-text</code> to show a unit.
+    </p>
+    <pre tabindex="0"><code>{code.meters}</code></pre>
+    <div class="docs-example">
+      <div class="sf-meter-group">
+        <sf-meter label="Deck 4" value="92" tone="alert"></sf-meter>
+        <sf-meter label="Deck 5" value="48" tone="caution"></sf-meter>
+        <sf-meter label="Deck 6" value="23"></sf-meter>
+        <sf-meter label="Core" value="2400" max="4000" value-text="2400 K" tone="secondary"></sf-meter>
+      </div>
+    </div>
+
+    <h2 id="plot">Place points on a grid</h2>
+    <p>
+      <code>sf-plot</code> is a ruled field for things that have a position: a map, a chart,
+      a floor plan. Each <code>sf-plot-point</code> takes <code>x</code> and <code>y</code>,
+      a label, and a <code>marker</code> shape, so points differ by shape and name as well as
+      color. Screen readers get the plot as a list of points with their coordinates.
+    </p>
+    <pre tabindex="0"><code>{code.plot}</code></pre>
+    <div class="docs-example">
+      <sf-plot label="Local chart" columns="10" rows="5" style="--sf-plot-ratio:5 / 2">
+        <sf-plot-point x="18" y="74" tone="caution" marker="triangle">Home</sf-plot-point>
+        <sf-plot-point x="44" y="48">Relay 4</sf-plot-point>
+        <sf-plot-point x="58" y="82" tone="alert" marker="square">Hazard</sf-plot-point>
+      </sf-plot>
+    </div>
+
+    <h2 id="tables">List data in a table</h2>
+    <p>
+      The <code>sf-table</code> class styles an ordinary table as columns of caps text. Mark
+      the current row with <code>aria-current</code> or <code>aria-selected</code> and it
+      gets a block in the margin as well as a second color. The
+      <code>sf-table__row--alert</code> class reverses a row out in the alert color.
+    </p>
+    <pre tabindex="0"><code>{code.table}</code></pre>
+    <div class="docs-example">
+      <table class="sf-table">
+        <caption>Entries</caption>
+        <thead>
+          <tr><th>Entry</th><th class="sf-table__num">Time</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Survey 12</td><td class="sf-table__num">21:02:10</td></tr>
+          <tr aria-current="true"><td>Survey 13</td><td class="sf-table__num">22:15:58</td></tr>
+          <tr class="sf-table__row--alert"><td>Survey 15</td><td class="sf-table__num">No data</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h2 id="records">Records and status lines</h2>
+    <p>
+      For a record, <code>sf-fields</code> styles a description list as label and value
+      pairs, and <code>sf-record-title</code> sets the subject's name large at the end.
+      <code>sf-status</code> is a single large line for a message; give it
+      <code>role="status"</code> or <code>role="alert"</code> when it appears while the page
+      is open. For four windows side by side there is the <code>sf-quad</code> layout.
+    </p>
+    <pre tabindex="0"><code>{code.record}</code></pre>
+
+    <h2 id="together">See them together</h2>
+    <p>
+      Storybook has full pages built from these:
+      a <a href="/storybook/?path=/story/compositions-displays--record-card">record card</a>,
+      a <a href="/storybook/?path=/story/compositions-displays--sensor-log">sensor log</a>,
+      an <a href="/storybook/?path=/story/compositions-displays--analysis">analysis page</a>,
+      a <a href="/storybook/?path=/story/compositions-displays--four-up">four-up comparison</a>,
+      a <a href="/storybook/?path=/story/compositions-displays--tactical-chart">chart</a> and
+      a <a href="/storybook/?path=/story/compositions-displays--diagnostics">diagnostics page</a>.
+    </p>
+</Guide>

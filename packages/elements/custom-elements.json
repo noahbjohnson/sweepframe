@@ -988,6 +988,190 @@
     },
     {
       "kind": "javascript-module",
+      "path": "src/sf-meter.ts",
+      "declarations": [
+        {
+          "kind": "class",
+          "description": "A meter: a label, a horizontal bar on a ruled track, and the value in numerals. The\nvalue is always shown as text, so the reading never rests on the bar's length or color.\nStack several inside an element with the `sf-meter-group` class for a bar chart whose\nlabels and scales line up.",
+          "name": "SfMeter",
+          "cssProperties": [
+            {
+              "description": "Width of the label column. Set by `.sf-meter-group`.",
+              "name": "--sf-meter-label-size"
+            }
+          ],
+          "cssParts": [
+            {
+              "description": "The meter.",
+              "name": "meter"
+            },
+            {
+              "description": "The ruled track.",
+              "name": "track"
+            },
+            {
+              "description": "The bar.",
+              "name": "fill"
+            }
+          ],
+          "members": [
+            {
+              "kind": "field",
+              "name": "label",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "description": "What is measured. Shown beside the bar and used as the accessible name.",
+              "default": "''",
+              "attribute": "label"
+            },
+            {
+              "kind": "field",
+              "name": "value",
+              "privacy": "public",
+              "type": {
+                "text": "number"
+              },
+              "default": "0",
+              "attribute": "value"
+            },
+            {
+              "kind": "field",
+              "name": "min",
+              "privacy": "public",
+              "type": {
+                "text": "number"
+              },
+              "default": "0",
+              "attribute": "min"
+            },
+            {
+              "kind": "field",
+              "name": "max",
+              "privacy": "public",
+              "type": {
+                "text": "number"
+              },
+              "default": "100",
+              "attribute": "max"
+            },
+            {
+              "kind": "field",
+              "name": "valueText",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "description": "The value as it should be shown and read, such as \"72%\". Defaults to the number.",
+              "default": "''",
+              "attribute": "value-text"
+            },
+            {
+              "kind": "field",
+              "name": "ticks",
+              "privacy": "public",
+              "type": {
+                "text": "number"
+              },
+              "description": "Number of divisions ruled on the track.",
+              "default": "10",
+              "attribute": "ticks"
+            },
+            {
+              "kind": "field",
+              "name": "tone",
+              "privacy": "public",
+              "type": {
+                "text": "(typeof tones)[number]"
+              },
+              "default": "'primary'",
+              "attribute": "tone",
+              "reflects": true
+            }
+          ],
+          "attributes": [
+            {
+              "name": "label",
+              "type": {
+                "text": "string"
+              },
+              "description": "What is measured. Shown beside the bar and used as the accessible name.",
+              "default": "''",
+              "fieldName": "label"
+            },
+            {
+              "name": "value",
+              "type": {
+                "text": "number"
+              },
+              "default": "0",
+              "fieldName": "value"
+            },
+            {
+              "name": "min",
+              "type": {
+                "text": "number"
+              },
+              "default": "0",
+              "fieldName": "min"
+            },
+            {
+              "name": "max",
+              "type": {
+                "text": "number"
+              },
+              "default": "100",
+              "fieldName": "max"
+            },
+            {
+              "name": "value-text",
+              "type": {
+                "text": "string"
+              },
+              "description": "The value as it should be shown and read, such as \"72%\". Defaults to the number.",
+              "default": "''",
+              "fieldName": "valueText"
+            },
+            {
+              "name": "ticks",
+              "type": {
+                "text": "number"
+              },
+              "description": "Number of divisions ruled on the track.",
+              "default": "10",
+              "fieldName": "ticks"
+            },
+            {
+              "name": "tone",
+              "type": {
+                "text": "(typeof tones)[number]"
+              },
+              "default": "'primary'",
+              "fieldName": "tone"
+            }
+          ],
+          "superclass": {
+            "name": "LitElement",
+            "package": "lit"
+          },
+          "tagName": "sf-meter",
+          "customElement": true
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "SfMeter",
+          "declaration": {
+            "name": "SfMeter",
+            "module": "src/sf-meter.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
       "path": "src/sf-panel.ts",
       "declarations": [
         {
@@ -1123,6 +1307,306 @@
           "declaration": {
             "name": "SfPanel",
             "module": "src/sf-panel.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "src/sf-plot.ts",
+      "declarations": [
+        {
+          "kind": "class",
+          "description": "A chart on a grid: a ruled field with labeled markers placed by coordinates, like a\nstar chart or a floor plan. Put `sf-plot-point` elements inside. Assistive technology\nreads the plot as a list of its points, each with its label and coordinates.",
+          "name": "SfPlot",
+          "cssProperties": [
+            {
+              "description": "Aspect ratio of the field. Defaults to 4 / 3.",
+              "name": "--sf-plot-ratio"
+            }
+          ],
+          "cssParts": [
+            {
+              "description": "The ruled field.",
+              "name": "plot"
+            }
+          ],
+          "slots": [
+            {
+              "description": "`sf-plot-point` elements.",
+              "name": ""
+            }
+          ],
+          "members": [
+            {
+              "kind": "field",
+              "name": "label",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "description": "The accessible name of the chart.",
+              "default": "''",
+              "attribute": "label"
+            },
+            {
+              "kind": "field",
+              "name": "columns",
+              "privacy": "public",
+              "type": {
+                "text": "number"
+              },
+              "description": "Grid columns ruled on the field.",
+              "default": "8",
+              "attribute": "columns"
+            },
+            {
+              "kind": "field",
+              "name": "rows",
+              "privacy": "public",
+              "type": {
+                "text": "number"
+              },
+              "description": "Grid rows ruled on the field.",
+              "default": "6",
+              "attribute": "rows"
+            },
+            {
+              "kind": "field",
+              "name": "xMin",
+              "privacy": "public",
+              "type": {
+                "text": "number"
+              },
+              "description": "The x value at the start edge.",
+              "default": "0",
+              "attribute": "x-min"
+            },
+            {
+              "kind": "field",
+              "name": "xMax",
+              "privacy": "public",
+              "type": {
+                "text": "number"
+              },
+              "description": "The x value at the end edge.",
+              "default": "100",
+              "attribute": "x-max"
+            },
+            {
+              "kind": "field",
+              "name": "yMin",
+              "privacy": "public",
+              "type": {
+                "text": "number"
+              },
+              "description": "The y value at the bottom edge.",
+              "default": "0",
+              "attribute": "y-min"
+            },
+            {
+              "kind": "field",
+              "name": "yMax",
+              "privacy": "public",
+              "type": {
+                "text": "number"
+              },
+              "description": "The y value at the top edge.",
+              "default": "100",
+              "attribute": "y-max"
+            }
+          ],
+          "attributes": [
+            {
+              "name": "label",
+              "type": {
+                "text": "string"
+              },
+              "description": "The accessible name of the chart.",
+              "default": "''",
+              "fieldName": "label"
+            },
+            {
+              "name": "columns",
+              "type": {
+                "text": "number"
+              },
+              "description": "Grid columns ruled on the field.",
+              "default": "8",
+              "fieldName": "columns"
+            },
+            {
+              "name": "rows",
+              "type": {
+                "text": "number"
+              },
+              "description": "Grid rows ruled on the field.",
+              "default": "6",
+              "fieldName": "rows"
+            },
+            {
+              "name": "x-min",
+              "type": {
+                "text": "number"
+              },
+              "description": "The x value at the start edge.",
+              "default": "0",
+              "fieldName": "xMin"
+            },
+            {
+              "name": "x-max",
+              "type": {
+                "text": "number"
+              },
+              "description": "The x value at the end edge.",
+              "default": "100",
+              "fieldName": "xMax"
+            },
+            {
+              "name": "y-min",
+              "type": {
+                "text": "number"
+              },
+              "description": "The y value at the bottom edge.",
+              "default": "0",
+              "fieldName": "yMin"
+            },
+            {
+              "name": "y-max",
+              "type": {
+                "text": "number"
+              },
+              "description": "The y value at the top edge.",
+              "default": "100",
+              "fieldName": "yMax"
+            }
+          ],
+          "superclass": {
+            "name": "LitElement",
+            "package": "lit"
+          },
+          "tagName": "sf-plot",
+          "customElement": true
+        },
+        {
+          "kind": "class",
+          "description": "One labeled marker on an `sf-plot`. Its shape and its label identify it, so it never\ndepends on color.",
+          "name": "SfPlotPoint",
+          "cssParts": [
+            {
+              "description": "The marker.",
+              "name": "marker"
+            }
+          ],
+          "slots": [
+            {
+              "description": "The label.",
+              "name": ""
+            }
+          ],
+          "members": [
+            {
+              "kind": "field",
+              "name": "x",
+              "privacy": "public",
+              "type": {
+                "text": "number"
+              },
+              "default": "0",
+              "attribute": "x"
+            },
+            {
+              "kind": "field",
+              "name": "y",
+              "privacy": "public",
+              "type": {
+                "text": "number"
+              },
+              "default": "0",
+              "attribute": "y"
+            },
+            {
+              "kind": "field",
+              "name": "tone",
+              "privacy": "public",
+              "type": {
+                "text": "(typeof tones)[number]"
+              },
+              "default": "'primary'",
+              "attribute": "tone",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "marker",
+              "privacy": "public",
+              "type": {
+                "text": "(typeof markers)[number]"
+              },
+              "description": "`circle` (default), `square`, `diamond`, `triangle` or `ring`.",
+              "default": "'circle'",
+              "attribute": "marker",
+              "reflects": true
+            }
+          ],
+          "attributes": [
+            {
+              "name": "x",
+              "type": {
+                "text": "number"
+              },
+              "default": "0",
+              "fieldName": "x"
+            },
+            {
+              "name": "y",
+              "type": {
+                "text": "number"
+              },
+              "default": "0",
+              "fieldName": "y"
+            },
+            {
+              "name": "tone",
+              "type": {
+                "text": "(typeof tones)[number]"
+              },
+              "default": "'primary'",
+              "fieldName": "tone"
+            },
+            {
+              "name": "marker",
+              "type": {
+                "text": "(typeof markers)[number]"
+              },
+              "description": "`circle` (default), `square`, `diamond`, `triangle` or `ring`.",
+              "default": "'circle'",
+              "fieldName": "marker"
+            }
+          ],
+          "superclass": {
+            "name": "LitElement",
+            "package": "lit"
+          },
+          "tagName": "sf-plot-point",
+          "customElement": true
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "SfPlot",
+          "declaration": {
+            "name": "SfPlot",
+            "module": "src/sf-plot.ts"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "SfPlotPoint",
+          "declaration": {
+            "name": "SfPlotPoint",
+            "module": "src/sf-plot.ts"
           }
         }
       ]
@@ -1801,6 +2285,190 @@
           "declaration": {
             "name": "SfToggle",
             "module": "src/sf-toggle.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "src/sf-viewport.ts",
+      "declarations": [
+        {
+          "kind": "class",
+          "description": "A media window: a picture, video, drawing or any other content in a plain rectangle,\nwith a caption in caps beneath. `brackets` swaps the border for a bracket down each\nside. `grid` lays a thin reference grid over the content, with letters down one edge and\nnumbers along the other; the grid is decorative and hidden from assistive technology.\n\nGive pictures their own text alternative (`alt` on an image, a label on a drawing).",
+          "name": "SfViewport",
+          "cssProperties": [
+            {
+              "description": "Aspect ratio of the window. Defaults to 16 / 9.",
+              "name": "--sf-viewport-ratio"
+            }
+          ],
+          "cssParts": [
+            {
+              "description": "The figure.",
+              "name": "viewport"
+            },
+            {
+              "description": "The window that holds the content.",
+              "name": "window"
+            },
+            {
+              "description": "The caption.",
+              "name": "caption"
+            }
+          ],
+          "slots": [
+            {
+              "description": "The content: an `img`, `video`, `svg`, `canvas` or anything else. It fills the window.",
+              "name": ""
+            },
+            {
+              "description": "The caption beneath the window.",
+              "name": "caption"
+            }
+          ],
+          "members": [
+            {
+              "kind": "field",
+              "name": "label",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "description": "An accessible name for the figure, when the caption does not name it.",
+              "default": "''",
+              "attribute": "label"
+            },
+            {
+              "kind": "field",
+              "name": "brackets",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "A bracket down each side in place of the plain border.",
+              "default": "false",
+              "attribute": "brackets",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "grid",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "A reference grid over the content, with letters and numbers along the edges.",
+              "default": "false",
+              "attribute": "grid",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "columns",
+              "privacy": "public",
+              "type": {
+                "text": "number"
+              },
+              "description": "Grid columns.",
+              "default": "4",
+              "attribute": "columns"
+            },
+            {
+              "kind": "field",
+              "name": "rows",
+              "privacy": "public",
+              "type": {
+                "text": "number"
+              },
+              "description": "Grid rows, up to 26.",
+              "default": "4",
+              "attribute": "rows"
+            },
+            {
+              "kind": "field",
+              "name": "tone",
+              "privacy": "public",
+              "type": {
+                "text": "(typeof tones)[number]"
+              },
+              "description": "Color of the brackets.",
+              "default": "'secondary'",
+              "attribute": "tone",
+              "reflects": true
+            }
+          ],
+          "attributes": [
+            {
+              "name": "label",
+              "type": {
+                "text": "string"
+              },
+              "description": "An accessible name for the figure, when the caption does not name it.",
+              "default": "''",
+              "fieldName": "label"
+            },
+            {
+              "name": "brackets",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "A bracket down each side in place of the plain border.",
+              "default": "false",
+              "fieldName": "brackets"
+            },
+            {
+              "name": "grid",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "A reference grid over the content, with letters and numbers along the edges.",
+              "default": "false",
+              "fieldName": "grid"
+            },
+            {
+              "name": "columns",
+              "type": {
+                "text": "number"
+              },
+              "description": "Grid columns.",
+              "default": "4",
+              "fieldName": "columns"
+            },
+            {
+              "name": "rows",
+              "type": {
+                "text": "number"
+              },
+              "description": "Grid rows, up to 26.",
+              "default": "4",
+              "fieldName": "rows"
+            },
+            {
+              "name": "tone",
+              "type": {
+                "text": "(typeof tones)[number]"
+              },
+              "description": "Color of the brackets.",
+              "default": "'secondary'",
+              "fieldName": "tone"
+            }
+          ],
+          "superclass": {
+            "name": "LitElement",
+            "package": "lit"
+          },
+          "tagName": "sf-viewport",
+          "customElement": true
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "SfViewport",
+          "declaration": {
+            "name": "SfViewport",
+            "module": "src/sf-viewport.ts"
           }
         }
       ]

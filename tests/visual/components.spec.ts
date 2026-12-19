@@ -297,3 +297,83 @@ test.describe('sf-frame fill', () => {
     expect(tabindex).toBeNull();
   });
 });
+
+test.describe('sf-meter', () => {
+  test('is a meter with its label, range and value text', async ({ page }) => {
+    await story(page, 'elements-sf-meter--ranges');
+    const core = page.getByRole('meter', { name: 'Core' });
+    await expect(core).toHaveAttribute('aria-valuenow', '2400');
+    await expect(core).toHaveAttribute('aria-valuemax', '4000');
+    await expect(core).toHaveAttribute('aria-valuetext', '2400 K');
+    // The bar's length follows the value: 2400 of 4000 is 60% of the track.
+    const fraction = await page.evaluate(() => {
+      const root = document.querySelector('sf-meter')?.shadowRoot;
+      const track = root?.querySelector('.sf-meter__track')?.getBoundingClientRect().width ?? 1;
+      return (root?.querySelector('.sf-meter__fill')?.getBoundingClientRect().width ?? 0) / track;
+    });
+    expect(fraction).toBeCloseTo(0.6, 1);
+  });
+
+  test('clamps a value outside its range and shows the number as text', async ({ page }) => {
+    await story(page, 'elements-sf-meter--single');
+    const meter = page.locator('sf-meter');
+    await meter.evaluate((el: HTMLElement & { value: number }) => {
+      el.value = 250;
+    });
+    await expect(page.getByRole('meter')).toHaveAttribute('aria-valuenow', '100');
+    expect(
+      await meter.evaluate((el) => el.shadowRoot?.querySelector('.sf-meter__value')?.textContent),
+    ).toBe('64%');
+  });
+});
+
+test.describe('sf-plot', () => {
+  test('is a list of its points, each with label and coordinates', async ({ page }) => {
+    await story(page, 'elements-sf-plot--chart');
+    await expect(page.getByRole('list', { name: 'Local chart' })).toBeVisible();
+    await expect(page.getByRole('listitem')).toHaveCount(5);
+    const text = await page.evaluate(() => {
+      const point = document.querySelector('sf-plot-point') as HTMLElement;
+      return `${point.textContent?.trim()}${point.shadowRoot?.querySelector('.sf-visually-hidden')?.textContent}`;
+    });
+    expect(text).toBe('Home, at 22, 78');
+  });
+
+  test('places points by their coordinates within the ranges', async ({ page }) => {
+    await story(page, 'elements-sf-plot--ranges');
+    const position = await page.evaluate(() => {
+      const plot = document
+        .querySelector('sf-plot')
+        ?.shadowRoot?.querySelector('.sf-plot') as HTMLElement;
+      const box = plot.getBoundingClientRect();
+      const marker = document
+        .querySelectorAll('sf-plot-point')[1]
+        .shadowRoot?.querySelector('.sf-plot__marker')
+        ?.getBoundingClientRect() as DOMRect;
+      return {
+        x: (marker.x + marker.width / 2 - box.x) / box.width,
+        y: (box.bottom - (marker.y + marker.height / 2)) / box.height,
+      };
+    });
+    // The second point is at x 0 of -10 to 10 and y 0.5 of 0 to 1: the center.
+    expect(position.x).toBeCloseTo(0.5, 1);
+    expect(position.y).toBeCloseTo(0.5, 1);
+  });
+});
+
+test.describe('sf-viewport', () => {
+  test('is a figure named by its caption, and the grid is hidden from assistive technology', async ({
+    page,
+  }) => {
+    await story(page, 'elements-sf-viewport--grid');
+    await expect(page.getByRole('figure', { name: 'Survey log · Grid reference' })).toBeVisible();
+    const hidden = await page.evaluate(() =>
+      [
+        ...(document
+          .querySelector('sf-viewport')
+          ?.shadowRoot?.querySelectorAll('.sf-viewport__grid, .sf-viewport__axis') ?? []),
+      ].map((el) => el.getAttribute('aria-hidden')),
+    );
+    expect(hidden).toEqual(['true', 'true', 'true']);
+  });
+});

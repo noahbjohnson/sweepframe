@@ -9,10 +9,13 @@ export { SfButtonGroup } from './sf-button-group.js';
 export { SfDataCascade } from './sf-data-cascade.js';
 export { SfElbow } from './sf-elbow.js';
 export { SfFrame } from './sf-frame.js';
+export { SfMeter } from './sf-meter.js';
 export { SfPanel } from './sf-panel.js';
+export { SfPlot, SfPlotPoint } from './sf-plot.js';
 export { SfReadout } from './sf-readout.js';
 export { SfTab, SfTabPanel, SfTabs } from './sf-tabs.js';
 export { SfToggle } from './sf-toggle.js';
+export { SfViewport } from './sf-viewport.js';
 
 // Importing the package entry registers the elements. Import the classes from
 // `@sweepframe/elements/sf-frame.js` and friends to register them yourself.

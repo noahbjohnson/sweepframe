@@ -1,0 +1,41 @@
+/*
+ * A field list for a record: label and value pairs in caps, one pair to a line. Use on a
+ * description list. The label takes the secondary color, the value the neutral.
+ */
+@layer sf.primitives {
+  .sf-fields {
+    display: grid;
+    grid-template-columns: max-content minmax(0, 1fr);
+    gap: 0.1em var(--sf-space-3);
+    margin: 0;
+    font-size: var(--sf-font-size-md);
+    letter-spacing: var(--sf-font-tracking);
+    line-height: 1.25;
+    text-transform: uppercase;
+  }
+
+  .sf-fields dt {
+    color: var(--sf-color-secondary);
+  }
+
+  .sf-fields dt::after {
+    content: ":";
+  }
+
+  .sf-fields dd {
+    margin: 0;
+    color: var(--sf-color-neutral);
+  }
+
+  /* The subject's name: large, end aligned, under or beside the fields. */
+  .sf-record-title {
+    margin: 0;
+    color: var(--sf-color-caution);
+    font-size: var(--sf-font-size-xl);
+    font-weight: inherit;
+    letter-spacing: var(--sf-font-tracking);
+    line-height: 1.1;
+    text-align: end;
+    text-transform: uppercase;
+  }
+}

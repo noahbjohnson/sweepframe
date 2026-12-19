@@ -15,12 +15,16 @@ test('every element has a wrapper', () => {
     'SfDataCascade',
     'SfElbow',
     'SfFrame',
+    'SfMeter',
     'SfPanel',
+    'SfPlot',
+    'SfPlotPoint',
     'SfReadout',
     'SfTab',
     'SfTabPanel',
     'SfTabs',
     'SfToggle',
+    'SfViewport',
   ]);
 });
 

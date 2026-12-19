@@ -1,0 +1,65 @@
+/*
+ * A text table: columns of short caps text with no rules between rows. The current rows
+ * are marked with a block before the first cell as well as a second color; an alert row is
+ * reversed out. Use on a native table.
+ */
+@layer sf.primitives {
+  .sf-table {
+    border-collapse: collapse;
+    color: var(--sf-color-neutral);
+    font-size: var(--sf-font-size-md);
+    font-variant-numeric: tabular-nums;
+    letter-spacing: var(--sf-font-tracking);
+    line-height: 1.25;
+    text-transform: uppercase;
+  }
+
+  .sf-table caption {
+    padding-block-end: var(--sf-space-2);
+    color: var(--sf-color-primary);
+    font-size: var(--sf-font-size-lg);
+    text-align: start;
+  }
+
+  .sf-table :is(th, td) {
+    padding: 0.1em var(--sf-space-4) 0.1em 0;
+    font-weight: inherit;
+    text-align: start;
+    vertical-align: baseline;
+    white-space: nowrap;
+  }
+
+  .sf-table :is(th, td):first-child {
+    padding-inline-start: 1.1em;
+  }
+
+  .sf-table thead th {
+    padding-block-end: var(--sf-space-1);
+    color: var(--sf-color-secondary);
+  }
+
+  .sf-table__num {
+    text-align: end;
+  }
+
+  /* Current: a block in the margin and the primary color. */
+  .sf-table tr:is([aria-current]:not([aria-current="false"]), [aria-selected="true"], .sf-table__row--current) {
+    color: var(--sf-color-primary);
+  }
+
+  .sf-table
+    tr:is([aria-current]:not([aria-current="false"]), [aria-selected="true"], .sf-table__row--current)
+    > :first-child {
+    background: linear-gradient(var(--sf-color-primary) 0 0) 0 50% / 0.6em 0.6em no-repeat;
+  }
+
+  /* Alert: the whole row reversed out. */
+  .sf-table__row--alert {
+    background: var(--sf-color-alert);
+    color: var(--sf-color-on-alert);
+  }
+
+  .sf-table__row--alert > :first-child {
+    background: linear-gradient(var(--sf-color-on-alert) 0 0) 0.3em 50% / 0.2em 0.7em no-repeat;
+  }
+}

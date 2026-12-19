@@ -97,6 +97,18 @@
     },
     "./preact": {
       "types": "./types/preact.d.ts"
+    },
+    "./sf-meter.js": {
+      "types": "./dist/sf-meter.d.ts",
+      "default": "./dist/sf-meter.js"
+    },
+    "./sf-plot.js": {
+      "types": "./dist/sf-plot.d.ts",
+      "default": "./dist/sf-plot.js"
+    },
+    "./sf-viewport.js": {
+      "types": "./dist/sf-viewport.d.ts",
+      "default": "./dist/sf-viewport.js"
     }
   },
   "scripts": {

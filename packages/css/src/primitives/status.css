@@ -1,0 +1,20 @@
+/*
+ * A status message: one large line in caps. The words carry the meaning; the color only
+ * supports them. At this size the role colors meet the 3:1 large text level on the surface.
+ */
+@layer sf.primitives {
+  .sf-status {
+    margin: 0;
+    color: var(--sf-color-neutral);
+    font-size: var(--sf-font-size-xl);
+    font-weight: inherit;
+    letter-spacing: var(--sf-font-tracking);
+    line-height: 1.1;
+    text-transform: uppercase;
+  }
+
+  .sf-status--alert { color: var(--sf-color-alert); }
+  .sf-status--caution { color: var(--sf-color-caution); }
+  .sf-status--primary { color: var(--sf-color-primary); }
+  .sf-status--end { text-align: end; }
+}

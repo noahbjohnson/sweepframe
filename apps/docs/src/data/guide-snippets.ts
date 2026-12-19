@@ -199,3 +199,45 @@ export function Helm() {
     </>
   );
 }`;
+
+export const viewport = `<sf-viewport grid columns="4" rows="4">
+  <img src="/scan.jpg" alt="Surface scan of the northern ridge" />
+  <span slot="caption">Survey log · Entry 13 · 22:15:58</span>
+</sf-viewport>
+
+<sf-viewport brackets tone="primary">
+  <video src="/feed.mp4" controls></video>
+</sf-viewport>`;
+
+export const meters = `<div class="sf-meter-group">
+  <sf-meter label="Deck 4" value="92" tone="alert"></sf-meter>
+  <sf-meter label="Deck 5" value="48" tone="caution"></sf-meter>
+  <sf-meter label="Deck 6" value="23"></sf-meter>
+  <sf-meter label="Core" value="2400" max="4000" value-text="2400 K"></sf-meter>
+</div>`;
+
+export const plot = `<sf-plot label="Local chart" columns="10" rows="5">
+  <sf-plot-point x="18" y="74" tone="caution" marker="triangle">Home</sf-plot-point>
+  <sf-plot-point x="44" y="48">Relay 4</sf-plot-point>
+  <sf-plot-point x="58" y="82" tone="alert" marker="square">Hazard</sf-plot-point>
+</sf-plot>`;
+
+export const table = `<table class="sf-table">
+  <caption>Entries</caption>
+  <thead>
+    <tr><th>Entry</th><th class="sf-table__num">Time</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>Survey 12</td><td class="sf-table__num">21:02:10</td></tr>
+    <tr aria-current="true"><td>Survey 13</td><td class="sf-table__num">22:15:58</td></tr>
+    <tr class="sf-table__row--alert"><td>Survey 15</td><td class="sf-table__num">No data</td></tr>
+  </tbody>
+</table>`;
+
+export const record = `<dl class="sf-fields">
+  <dt>Rank</dt><dd>Lieutenant</dd>
+  <dt>Assignment</dt><dd>Survey team</dd>
+</dl>
+<h2 class="sf-record-title">Okoro, Lt. Adaeze</h2>
+
+<p class="sf-status sf-status--alert" role="alert">Integrity below limit</p>`;

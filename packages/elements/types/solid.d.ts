@@ -9,12 +9,16 @@ import type {
   SfDataCascade,
   SfElbow,
   SfFrame,
+  SfMeter,
   SfPanel,
+  SfPlot,
+  SfPlotPoint,
   SfReadout,
   SfTab,
   SfTabPanel,
   SfTabs,
   SfToggle,
+  SfViewport,
 } from '../dist/index.js';
 
 declare module '@solidjs/web' {
@@ -55,11 +59,35 @@ declare module '@solidjs/web' {
         landmarks?: SfFrame['landmarks'];
         fill?: SfFrame['fill'];
       };
+      'sf-meter': HTMLAttributes<SfMeter> & {
+        label?: SfMeter['label'];
+        value?: SfMeter['value'];
+        min?: SfMeter['min'];
+        max?: SfMeter['max'];
+        'value-text'?: SfMeter['valueText'];
+        ticks?: SfMeter['ticks'];
+        tone?: SfMeter['tone'];
+      };
       'sf-panel': HTMLAttributes<SfPanel> & {
         heading?: SfPanel['heading'];
         collapsible?: SfPanel['collapsible'];
         collapsed?: SfPanel['collapsed'];
         onToggle?: (event: Event) => void;
+      };
+      'sf-plot': HTMLAttributes<SfPlot> & {
+        label?: SfPlot['label'];
+        columns?: SfPlot['columns'];
+        rows?: SfPlot['rows'];
+        'x-min'?: SfPlot['xMin'];
+        'x-max'?: SfPlot['xMax'];
+        'y-min'?: SfPlot['yMin'];
+        'y-max'?: SfPlot['yMax'];
+      };
+      'sf-plot-point': HTMLAttributes<SfPlotPoint> & {
+        x?: SfPlotPoint['x'];
+        y?: SfPlotPoint['y'];
+        tone?: SfPlotPoint['tone'];
+        marker?: SfPlotPoint['marker'];
       };
       'sf-readout': HTMLAttributes<SfReadout> & {
         value?: SfReadout['value'];
@@ -87,6 +115,14 @@ declare module '@solidjs/web' {
         'on-label'?: SfToggle['onLabel'];
         'off-label'?: SfToggle['offLabel'];
         onChange?: (event: Event) => void;
+      };
+      'sf-viewport': HTMLAttributes<SfViewport> & {
+        label?: SfViewport['label'];
+        brackets?: SfViewport['brackets'];
+        grid?: SfViewport['grid'];
+        columns?: SfViewport['columns'];
+        rows?: SfViewport['rows'];
+        tone?: SfViewport['tone'];
       };
     }
   }

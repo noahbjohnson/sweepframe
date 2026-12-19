@@ -1,0 +1,29 @@
+/*
+ * Four-up: four windows in a 2 by 2 grid divided by a cross in a role color. Below a set
+ * width the windows stack in one column.
+ */
+@layer sf.layout {
+  .sf-quad {
+    container: sf-quad / inline-size;
+  }
+
+  .sf-quad__grid {
+    --sf-quad-color: var(--sf-color-secondary);
+    --sf-quad-rule: calc(var(--sf-bar-thickness) * 0.5);
+
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: calc(var(--sf-quad-rule) + var(--sf-space-4) * 2);
+    background:
+      linear-gradient(var(--sf-quad-color) 0 0) 50% 0 / var(--sf-quad-rule) 100% no-repeat,
+      linear-gradient(var(--sf-quad-color) 0 0) 0 50% / 100% var(--sf-quad-rule) no-repeat;
+  }
+
+  @container sf-quad (inline-size < 30rem) {
+    .sf-quad__grid {
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--sf-space-4);
+      background: none;
+    }
+  }
+}

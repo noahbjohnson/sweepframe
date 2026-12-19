@@ -1,0 +1,70 @@
+/*
+ * A chart on a grid: a square-ruled field with labeled markers placed by coordinates. Each
+ * marker has a shape as well as a color, and its label sits beside it.
+ */
+@layer sf.primitives {
+  .sf-plot {
+    --sf-plot-columns: 8;
+    --sf-plot-rows: 6;
+    --sf-plot-rule: color-mix(in srgb, var(--sf-color-neutral) 35%, transparent);
+
+    position: relative;
+    aspect-ratio: var(--sf-plot-ratio, 4 / 3);
+    border: 1px solid var(--sf-color-neutral);
+    background-color: var(--sf-color-surface);
+    background-image:
+      linear-gradient(to right, var(--sf-plot-rule) 1px, transparent 1px),
+      linear-gradient(to bottom, var(--sf-plot-rule) 1px, transparent 1px);
+    background-size:
+      calc(100% / var(--sf-plot-columns)) 100%,
+      100% calc(100% / var(--sf-plot-rows));
+    color: var(--sf-color-neutral);
+    font-size: var(--sf-font-size-sm);
+    letter-spacing: var(--sf-font-tracking);
+    line-height: 1;
+    text-transform: uppercase;
+  }
+
+  .sf-plot__point {
+    --sf-plot-point-color: var(--sf-color-primary);
+
+    position: absolute;
+    inset-inline-start: calc(var(--sf-plot-x, 0.5) * 100%);
+    inset-block-end: calc(var(--sf-plot-y, 0.5) * 100%);
+    display: flex;
+    align-items: center;
+    gap: 0.4em;
+    color: var(--sf-plot-point-color);
+    white-space: nowrap;
+
+    /* Put the marker's center, not its corner, on the coordinates. */
+    transform: translate(-0.45em, 50%);
+  }
+
+  .sf-plot__point--secondary { --sf-plot-point-color: var(--sf-color-secondary); }
+  .sf-plot__point--tertiary { --sf-plot-point-color: var(--sf-color-tertiary); }
+  .sf-plot__point--accent { --sf-plot-point-color: var(--sf-color-accent); }
+  .sf-plot__point--alert { --sf-plot-point-color: var(--sf-color-alert); }
+  .sf-plot__point--caution { --sf-plot-point-color: var(--sf-color-caution); }
+
+  .sf-plot__marker {
+    flex: none;
+    inline-size: 0.9em;
+    block-size: 0.9em;
+    border-radius: 50%;
+    background: currentcolor;
+  }
+
+  .sf-plot__marker--square { border-radius: 0; }
+  .sf-plot__marker--diamond { border-radius: 0; rotate: 45deg; scale: 0.8; }
+
+  .sf-plot__marker--triangle {
+    border-radius: 0;
+    clip-path: polygon(50% 0, 100% 100%, 0 100%);
+  }
+
+  .sf-plot__marker--ring {
+    border: 0.18em solid currentcolor;
+    background: none;
+  }
+}

@@ -2,7 +2,7 @@
 import Site from './Site.astro';
 
 interface Props {
-  section: 'frame' | 'controls' | 'alerts' | 'styling' | 'frameworks';
+  section: 'frame' | 'controls' | 'displays' | 'alerts' | 'styling' | 'frameworks';
   description: string;
 }
 
@@ -10,6 +10,7 @@ const { section, description } = Astro.props;
 const sections = [
   { key: 'frame', href: '/guide/', label: 'Frame' },
   { key: 'controls', href: '/guide/controls/', label: 'Controls' },
+  { key: 'displays', href: '/guide/displays/', label: 'Displays' },
   { key: 'alerts', href: '/guide/alerts/', label: 'Alerts' },
   { key: 'styling', href: '/guide/styling/', label: 'Styling' },
   { key: 'frameworks', href: '/guide/frameworks/', label: 'Frameworks' },

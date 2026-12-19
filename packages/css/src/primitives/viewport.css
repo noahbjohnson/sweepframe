@@ -1,0 +1,96 @@
+/*
+ * A media window: a picture, video or drawing in a plain rectangle, with a caption in caps
+ * beneath. Options: brackets down both sides, and a thin reference grid over the picture
+ * with letters down one edge and numbers along the other.
+ */
+@layer sf.primitives {
+  .sf-viewport {
+    --sf-viewport-columns: 4;
+    --sf-viewport-rows: 4;
+    --sf-viewport-color: var(--sf-color-secondary);
+
+    display: grid;
+    gap: var(--sf-space-2);
+    margin: 0;
+    color: var(--sf-color-neutral);
+  }
+
+  .sf-viewport__window {
+    position: relative;
+    display: grid;
+    aspect-ratio: var(--sf-viewport-ratio, 16 / 9);
+    overflow: hidden;
+    border: 2px solid var(--sf-color-neutral);
+    background: var(--sf-color-surface);
+  }
+
+  /* Whatever is put in the window fills it. */
+  .sf-viewport__window > :is(img, video, svg, canvas, picture),
+  .sf-viewport__window > picture > img {
+    inline-size: 100%;
+    block-size: 100%;
+    object-fit: cover;
+  }
+
+  /* Brackets: a thick bar down each side with short returns, in place of the plain border. */
+  .sf-viewport--brackets .sf-viewport__window {
+    border: 0;
+    margin-inline: calc(var(--sf-bar-thickness) * 0.75);
+    overflow: visible;
+  }
+
+  .sf-viewport--brackets .sf-viewport__window::before,
+  .sf-viewport--brackets .sf-viewport__window::after {
+    content: "";
+    position: absolute;
+    inset-block: 0;
+    inline-size: calc(var(--sf-bar-thickness) * 1.25);
+    border: calc(var(--sf-bar-thickness) * 0.5) solid var(--sf-viewport-color);
+    pointer-events: none;
+  }
+
+  .sf-viewport--brackets .sf-viewport__window::before {
+    inset-inline-end: calc(100% - var(--sf-bar-thickness) * 0.5);
+    border-inline-end: 0;
+    border-start-start-radius: var(--sf-bar-thickness);
+    border-end-start-radius: var(--sf-bar-thickness);
+  }
+
+  .sf-viewport--brackets .sf-viewport__window::after {
+    inset-inline-start: calc(100% - var(--sf-bar-thickness) * 0.5);
+    border-inline-start: 0;
+    border-start-end-radius: var(--sf-bar-thickness);
+    border-end-end-radius: var(--sf-bar-thickness);
+  }
+
+  /* The reference grid: decorative lines over the picture. */
+  .sf-viewport__grid {
+    position: absolute;
+    inset: 0;
+    background-image:
+      linear-gradient(to right, var(--sf-color-neutral) 1px, transparent 1px),
+      linear-gradient(to bottom, var(--sf-color-neutral) 1px, transparent 1px);
+    background-size:
+      calc(100% / var(--sf-viewport-columns)) 100%,
+      100% calc(100% / var(--sf-viewport-rows));
+    opacity: 0.55;
+    pointer-events: none;
+  }
+
+  .sf-viewport__axis {
+    display: flex;
+    justify-content: space-around;
+    font-size: var(--sf-font-size-sm);
+    font-variant-numeric: tabular-nums;
+    line-height: 1;
+    letter-spacing: var(--sf-font-tracking);
+  }
+
+  .sf-viewport__caption {
+    font-size: var(--sf-font-size-md);
+    letter-spacing: var(--sf-font-tracking);
+    line-height: 1.3;
+    text-align: center;
+    text-transform: uppercase;
+  }
+}
