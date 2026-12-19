@@ -4,12 +4,18 @@ import '@sweepframe/css';
 import './frame.css';
 
 const form = document.getElementById('toolbar');
-const frame = document.getElementById('frame');
+const single = document.getElementById('frame');
+const split = document.getElementById('split');
 
 function update() {
   const data = new FormData(form);
-  frame.dataset.sfEra = data.get('era');
-  frame.style.inlineSize = `${data.get('width')}px`;
+  const showSplit = data.get('layout') === 'split';
+  single.hidden = showSplit;
+  split.hidden = !showSplit;
+  for (const frame of [single, split]) {
+    frame.dataset.sfEra = data.get('era');
+    frame.style.inlineSize = `${data.get('width')}px`;
+  }
   form.querySelector('output').value = `${data.get('width')}px`;
 }
 

@@ -20,6 +20,8 @@ const files = [
   'primitives/bar.css',
   'primitives/block.css',
   'layout/frame.css',
+  'layout/split.css',
+  'layout/era.css',
   'utilities.css',
 ];
 const tokens = await readFile(require.resolve('@sweepframe/tokens/tokens.css'), 'utf8');

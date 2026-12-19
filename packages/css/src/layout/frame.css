@@ -11,16 +11,22 @@
   }
 
   .sf-frame__layout {
-    --sf-frame-leg: max(
-      calc(var(--sf-elbow-outer-radius) - var(--sf-bar-thickness)),
-      var(--sf-elbow-inner-radius)
+    /* Per-edge bars let a split frame (L3) thin one edge while the elbows keep the side arm. */
+    --sf-frame-top-bar: var(--sf-bar-thickness);
+    --sf-frame-bottom-bar: var(--sf-bar-thickness);
+    --sf-frame-outer: var(--sf-elbow-outer-radius);
+    --sf-frame-inner: var(--sf-elbow-inner-radius);
+    --sf-frame-top-leg: max(calc(var(--sf-frame-outer) - var(--sf-frame-top-bar)), var(--sf-frame-inner));
+    --sf-frame-bottom-leg: max(
+      calc(var(--sf-frame-outer) - var(--sf-frame-bottom-bar)),
+      var(--sf-frame-inner)
     );
 
     display: grid;
     grid-template-columns: var(--sf-sidebar-width) minmax(0, 1fr);
     grid-template-rows:
-      var(--sf-bar-thickness) var(--sf-frame-leg) 1fr
-      var(--sf-frame-leg) var(--sf-bar-thickness);
+      var(--sf-frame-top-bar) var(--sf-frame-top-leg) 1fr
+      var(--sf-frame-bottom-leg) var(--sf-frame-bottom-bar);
     grid-template-areas:
       "elbow-top header"
       "elbow-top content"
@@ -37,46 +43,50 @@
 
   .sf-frame__elbow--top {
     grid-area: elbow-top;
-    border-start-start-radius: var(--sf-elbow-outer-radius);
+    border-start-start-radius: var(--sf-frame-outer);
   }
 
   .sf-frame__elbow--bottom {
     grid-area: elbow-bottom;
-    border-end-start-radius: var(--sf-elbow-outer-radius);
+    border-end-start-radius: var(--sf-frame-outer);
   }
 
   .sf-frame__elbow::after {
     content: "";
     position: absolute;
     inset-inline-start: 100%;
-    inline-size: var(--sf-elbow-inner-radius);
-    block-size: var(--sf-elbow-inner-radius);
+    inline-size: var(--sf-frame-inner);
+    block-size: var(--sf-frame-inner);
     background: inherit;
   }
 
   .sf-frame__elbow--top::after {
-    inset-block-start: var(--sf-bar-thickness);
+    inset-block-start: var(--sf-frame-top-bar);
     mask: radial-gradient(
       circle at 100% 100%,
-      transparent calc(var(--sf-elbow-inner-radius) - 0.5px),
-      black var(--sf-elbow-inner-radius)
+      transparent calc(var(--sf-frame-inner) - 0.5px),
+      black var(--sf-frame-inner)
     );
   }
 
   .sf-frame__elbow--bottom::after {
-    inset-block-end: var(--sf-bar-thickness);
+    inset-block-end: var(--sf-frame-bottom-bar);
     mask: radial-gradient(
       circle at 100% 0,
-      transparent calc(var(--sf-elbow-inner-radius) - 0.5px),
-      black var(--sf-elbow-inner-radius)
+      transparent calc(var(--sf-frame-inner) - 0.5px),
+      black var(--sf-frame-inner)
     );
   }
 
   .sf-frame__header {
+    --sf-bar-thickness: var(--sf-frame-top-bar);
+
     grid-area: header;
   }
 
   .sf-frame__footer {
+    --sf-bar-thickness: var(--sf-frame-bottom-bar);
+
     grid-area: footer;
   }
 
@@ -99,15 +109,14 @@
   .sf-frame__content {
     grid-area: content;
     min-inline-size: 0;
-    padding: calc(var(--sf-elbow-inner-radius) + var(--sf-segment-gap) * 2)
-      calc(var(--sf-segment-gap) * 4);
+    padding: calc(var(--sf-frame-inner) + var(--sf-segment-gap) * 2) calc(var(--sf-segment-gap) * 4);
   }
 
   /* L11: below a set width the side arm becomes a rail and elbows reduce to caps. */
   @container sf-frame (inline-size < 36rem) {
     .sf-frame__layout {
       grid-template-columns: minmax(0, 1fr);
-      grid-template-rows: var(--sf-bar-thickness) auto 1fr var(--sf-bar-thickness);
+      grid-template-rows: var(--sf-frame-top-bar) auto 1fr var(--sf-frame-bottom-bar);
       grid-template-areas:
         "header"
         "sidebar"

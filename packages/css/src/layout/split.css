@@ -1,0 +1,39 @@
+/*
+ * L3: a split frame. Two frames share one side arm, stacked a narrow gap apart: a short
+ * upper region for the title and summary, a taller lower region for the work. The bars
+ * between them are thinner than the frame bar (about 0.3 U above, 0.55 U below), the
+ * elbows keep the side arm's outer radius, and their inner radius is about 0.53 R (G7).
+ *
+ * Markup: .sf-split > .sf-frame (upper) + .sf-frame (lower).
+ */
+@layer sf.layout {
+  .sf-split {
+    display: grid;
+    grid-template-rows: minmax(0, 0.38fr) minmax(0, 1fr);
+    gap: var(--sf-segment-gap-narrow);
+    min-block-size: 32rem;
+  }
+
+  .sf-split > .sf-frame > .sf-frame__layout {
+    --sf-frame-inner: calc(var(--sf-elbow-outer-radius) * 0.53);
+
+    block-size: 100%;
+  }
+
+  .sf-split > .sf-frame:first-child > .sf-frame__layout {
+    --sf-frame-bottom-bar: calc(var(--sf-control-height) * 0.3);
+  }
+
+  .sf-split > .sf-frame:last-child > .sf-frame__layout {
+    --sf-frame-top-bar: calc(var(--sf-control-height) * 0.55);
+  }
+
+  .sf-split > .sf-frame,
+  .sf-split .sf-frame__sidebar {
+    min-block-size: 0;
+  }
+
+  .sf-split .sf-frame__sidebar {
+    gap: var(--sf-segment-gap-narrow);
+  }
+}

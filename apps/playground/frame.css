@@ -58,3 +58,21 @@
 .demo-readout--alt {
   color: var(--sf-color-secondary);
 }
+
+.demo-frame[hidden] {
+  display: none;
+}
+
+.demo-summary {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  align-content: center;
+  gap: var(--sf-segment-gap) var(--sf-space-3);
+  color: var(--sf-color-neutral);
+  text-transform: uppercase;
+  letter-spacing: var(--sf-font-tracking);
+}
+
+.sf-split .sf-frame__content {
+  padding-block: calc(var(--sf-segment-gap) * 2);
+}
