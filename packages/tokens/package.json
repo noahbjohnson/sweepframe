@@ -1,6 +1,6 @@
 {
   "name": "@sweepframe/tokens",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Design tokens for Sweepframe: color themes, frame geometry ratios, type and motion as CSS custom properties, JSON and ES modules.",
   "keywords": [
     "design-tokens",
