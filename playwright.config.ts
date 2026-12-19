@@ -26,6 +26,11 @@ export default defineConfig({
       url: 'http://localhost:4174/index.json',
       reuseExistingServer: !process.env.CI,
     },
+    {
+      command: 'pnpm --filter @sweepframe/docs exec astro preview --port 4175 --ignore-lock',
+      url: 'http://localhost:4175/',
+      reuseExistingServer: !process.env.CI,
+    },
   ],
   projects: [
     {

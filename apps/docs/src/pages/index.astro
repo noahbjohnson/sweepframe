@@ -1,0 +1,66 @@
+---
+import Site from '../layouts/Site.astro';
+---
+
+<Site title="Sweepframe" current="home">
+  <div class="docs-prose">
+    <p>
+      A web UI library of CSS and web components, inspired by the Okudagram displays of Star
+      Trek. Frames, elbows, pill buttons and bars, built to WCAG 2.2 AA in every theme.
+    </p>
+    <div class="docs-controls">
+      <a class="sf-pill sf-role-primary" href="#install">Install</a>
+      <a class="sf-pill sf-role-secondary" href="/themes/">Themes</a>
+      <a class="sf-pill sf-role-tertiary" href="/storybook/">Storybook</a>
+    </div>
+
+    <h2 id="install">Install</h2>
+    <p>Three packages, usable on their own or together:</p>
+    <pre><code>npm install @sweepframe/elements</code></pre>
+    <ul>
+      <li><code>@sweepframe/tokens</code>: colors, geometry and motion as CSS custom properties, JSON and JS.</li>
+      <li><code>@sweepframe/css</code>: the tokens plus a stylesheet of classes, for markup with no JavaScript.</li>
+      <li><code>@sweepframe/elements</code>: Lit web components that carry the styles in their shadow roots.</li>
+    </ul>
+
+    <h2>Start</h2>
+    <pre><code>{`import '@sweepframe/css';
+import { defineSweepframe } from '@sweepframe/elements';
+
+defineSweepframe();`}</code></pre>
+    <pre><code>{`<body class="sf-root" data-sf-theme="relics">
+  <sf-frame>
+    <h1 slot="title">Operations</h1>
+    <a slot="nav" class="sf-block sf-role-tertiary" href="/helm">Helm</a>
+    <sf-button tone="primary">Engage</sf-button>
+  </sf-frame>
+</body>`}</code></pre>
+
+    <h2>Themes and frames</h2>
+    <p>
+      Two attributes, set on any element, change everything inside it. They are independent of
+      each other.
+    </p>
+    <ul>
+      <li>
+        <code>data-sf-theme</code> picks the colors: <a href="/themes/">seven themes</a>, each
+        checked for contrast.
+      </li>
+      <li>
+        <code>data-sf-frame</code> picks the geometry: <code>standard</code> (the default) or
+        <code>narrow</code>, with thinner bars and a slimmer side arm.
+      </li>
+      <li>
+        <code>data-sf-alert-frame</code> recolors a frame <code>red</code> and white or
+        <code>blue</code> and white during an alert.
+      </li>
+    </ul>
+
+    <h2>Accessibility</h2>
+    <p>
+      Every theme meets WCAG 2.2 AA, and Bynar meets AAA contrast. States never rely on color
+      alone, keyboard patterns follow the ARIA practices, and motion stops or is skipped when
+      reduced motion is requested. The tests run axe on every story in three browsers.
+    </p>
+  </div>
+</Site>

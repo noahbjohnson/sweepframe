@@ -1,0 +1,120 @@
+/* Docs site layout on top of @sweepframe/css. */
+html,
+body {
+  margin: 0;
+  min-block-size: 100%;
+}
+
+body {
+  padding: clamp(0.5rem, 2vw, 1.5rem);
+}
+
+.docs-site-frame {
+  min-block-size: calc(100dvh - 2 * clamp(0.5rem, 2vw, 1.5rem));
+}
+
+.docs-prose {
+  max-inline-size: 46rem;
+  line-height: 1.5;
+}
+
+/* Running text reads better in a regular-width face; headings and docs-controls keep Antonio. */
+.docs-prose p,
+.docs-prose li,
+.docs-theme-card p {
+  font-family: system-ui, sans-serif;
+}
+
+.docs-prose h2 {
+  margin-block: 2rem 0.75rem;
+  color: var(--sf-color-primary);
+  font-size: 1.6rem;
+  letter-spacing: var(--sf-font-tracking);
+  text-transform: uppercase;
+}
+
+.docs-prose a:not([class]) {
+  color: var(--sf-color-secondary);
+}
+
+.docs-prose code,
+.docs-prose pre {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.9em;
+}
+
+.docs-prose pre {
+  overflow-x: auto;
+  padding: 1rem;
+  border-inline-start: 0.5rem solid var(--sf-color-tertiary);
+  background: color-mix(in srgb, var(--sf-color-on-surface) 8%, var(--sf-color-surface));
+}
+
+.docs-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(20rem, 1fr));
+  gap: 1.5rem;
+}
+
+.docs-theme-card {
+  display: grid;
+  gap: 0.75rem;
+  align-content: start;
+  padding: 1rem;
+  border-radius: 0 1.5rem 1.5rem 0;
+  border-inline-start: 0.75rem solid var(--sf-color-primary);
+}
+
+.docs-theme-card h3 {
+  margin: 0;
+  color: var(--sf-color-primary);
+  font-size: 1.5rem;
+  letter-spacing: var(--sf-font-tracking);
+  text-transform: uppercase;
+}
+
+.docs-theme-card p {
+  margin: 0;
+  line-height: 1.45;
+}
+
+.docs-theme-card code {
+  color: var(--sf-color-tertiary);
+}
+
+.docs-swatches {
+  display: flex;
+  gap: var(--sf-segment-gap);
+  block-size: 1.5rem;
+}
+
+.docs-swatches span {
+  flex: 1;
+}
+
+.docs-swatches span:first-child {
+  border-start-start-radius: 0.75rem;
+  border-end-start-radius: 0.75rem;
+}
+
+.docs-swatches span:last-child {
+  border-start-end-radius: 0.75rem;
+  border-end-end-radius: 0.75rem;
+}
+
+.docs-controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--sf-segment-gap);
+}
+
+.docs-element-list {
+  display: grid;
+  gap: 0.75rem;
+  padding: 0;
+  list-style: none;
+}
+
+.docs-element-list code {
+  color: var(--sf-color-tertiary);
+}

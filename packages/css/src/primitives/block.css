@@ -16,6 +16,11 @@
     text-decoration: none;
   }
 
+  /* The current page: a notch in the surface color on the inner edge, not a color change. */
+  .sf-block[aria-current]:not([aria-current="false"]) {
+    box-shadow: inset calc(var(--sf-bar-thickness) * 0.25) 0 0 var(--sf-color-surface);
+  }
+
   a.sf-block:focus-visible {
     outline: 2px solid var(--sf-color-focus);
     outline-offset: 2px;

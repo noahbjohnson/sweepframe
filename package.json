@@ -19,8 +19,8 @@
     "dev": "pnpm build && pnpm --filter @sweepframe/playground run dev",
     "changeset": "changeset",
     "release": "pnpm build && node tools/publish.mjs",
-    "visual": "pnpm build && pnpm --filter @sweepframe/playground run build && pnpm --filter @sweepframe/storybook run build && playwright test",
-    "visual:update": "pnpm build && pnpm --filter @sweepframe/playground run build && pnpm --filter @sweepframe/storybook run build && playwright test --update-snapshots",
+    "visual": "pnpm build && pnpm --filter @sweepframe/playground run build && pnpm --filter @sweepframe/storybook run build && pnpm --filter @sweepframe/docs run build && playwright test",
+    "visual:update": "pnpm build && pnpm --filter @sweepframe/playground run build && pnpm --filter @sweepframe/storybook run build && pnpm --filter @sweepframe/docs run build && playwright test --update-snapshots",
     "storybook": "pnpm build && pnpm --filter @sweepframe/storybook run dev",
     "release:dry": "pnpm build && node tools/publish.mjs --dry-run"
   },

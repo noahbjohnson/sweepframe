@@ -1,0 +1,66 @@
+---
+import '@fontsource/antonio/400.css';
+import '@fontsource/antonio/500.css';
+import '@sweepframe/css';
+import '../styles/site.css';
+
+interface Props {
+  title: string;
+  description?: string;
+  current: 'home' | 'themes' | 'elements' | 'about';
+}
+
+const { title, description, current } = Astro.props;
+const pageTitle = title === 'Sweepframe' ? title : `${title} | Sweepframe`;
+const nav = [
+  { key: 'home', href: '/', label: 'Start', role: 'sf-role-tertiary' },
+  { key: 'themes', href: '/themes/', label: 'Themes', role: 'sf-role-secondary' },
+  { key: 'elements', href: '/elements/', label: 'Elements', role: 'sf-role-accent' },
+  { key: 'about', href: '/about/', label: 'Credits', role: 'sf-role-neutral' },
+];
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{pageTitle}</title>
+    <meta
+      name="description"
+      content={description ??
+        'A web UI library of CSS and web components inspired by the displays of Star Trek.'}
+    />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  </head>
+  <body class="sf-root">
+    <sf-frame class="docs-site-frame">
+      <h1 slot="title">{title}</h1>
+      <span slot="header" class="sf-bar__segment sf-bar__segment--fixed sf-role-secondary"></span>
+      {
+        nav.map((item) => (
+          <a
+            slot="nav"
+            class={`sf-block ${item.role}`}
+            href={item.href}
+            aria-current={item.key === current ? 'page' : undefined}
+          >
+            {item.label}
+          </a>
+        ))
+      }
+      <span slot="nav" class="sf-block sf-frame__spacer sf-role-muted" aria-hidden="true"></span>
+      <a slot="nav" class="sf-block sf-role-primary" href="/storybook/">Storybook</a>
+      <a slot="nav" class="sf-block sf-role-tertiary" href="https://github.com/noahbjohnson/sweepframe"
+        >Source</a
+      >
+      <main>
+        <slot />
+      </main>
+    </sf-frame>
+    <script>
+      import { defineSweepframe } from '@sweepframe/elements';
+      defineSweepframe();
+    </script>
+  </body>
+</html>

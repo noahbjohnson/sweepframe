@@ -2,7 +2,7 @@
   "extends": ["stylelint-config-standard"],
   "ignoreFiles": ["**/dist/**", "**/node_modules/**"],
   "rules": {
-    "selector-class-pattern": "^(sf|demo)-[a-z0-9-]+(__[a-z0-9-]+)?(--[a-z0-9-]+)?$",
+    "selector-class-pattern": "^(sf|demo|docs)-[a-z0-9-]+(__[a-z0-9-]+)?(--[a-z0-9-]+)?$",
     "custom-property-pattern": "^sf-[a-z0-9-]+$",
     "color-hex-length": "long",
     "declaration-block-no-redundant-longhand-properties": [

@@ -1,0 +1,48 @@
+---
+import { roles, themes } from '../data/themes';
+import Site from '../layouts/Site.astro';
+---
+
+<Site
+  title="Themes"
+  current="themes"
+  description="Seven Sweepframe color themes, where each palette comes from, and how to use them."
+>
+  <div class="docs-prose">
+    <p>
+      Each theme is a palette sampled from the consoles of one production, mapped onto the same
+      roles, so any component works in any theme. Set <code>data-sf-theme</code> on the root or
+      on any element; it applies to everything inside. Every theme passes the same contrast
+      tests: text at 4.5:1 or more and every fill at 3:1 or more against its background.
+    </p>
+    <pre><code>{'<body class="sf-root" data-sf-theme="tapestry">'}</code></pre>
+    <p>
+      The names are episode and film titles. Most people will pick the one they like the look
+      of; the notes below say where each comes from.
+    </p>
+  </div>
+  <div class="docs-cards">
+    {
+      themes.map((theme) => (
+        <section class="docs-theme-card sf-root" data-sf-theme={theme.slug} aria-labelledby={`t-${theme.slug}`}>
+          <h3 id={`t-${theme.slug}`}>{theme.name}</h3>
+          <div class="docs-swatches" aria-hidden="true">
+            {roles.map((role) => (
+              <span style={`background:${theme.colors[role]}`} title={role} />
+            ))}
+          </div>
+          <div class="docs-controls">
+            <sf-button tone="primary">Engage</sf-button>
+            <sf-button tone="secondary">Scan</sf-button>
+            <sf-toggle checked>Shields</sf-toggle>
+          </div>
+          <p>{theme.source}</p>
+          <p>{theme.character}</p>
+          <p>
+            <code>data-sf-theme="{theme.slug}"</code>
+          </p>
+        </section>
+      ))
+    }
+  </div>
+</Site>

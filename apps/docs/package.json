@@ -4,10 +4,15 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "dev": "vite",
-    "build": "vite build"
+    "dev": "astro dev",
+    "build": "astro build",
+    "check": "astro check"
   },
   "dependencies": {
-    "@sweepframe/css": "workspace:*"
+    "@fontsource/antonio": "^5.3.1",
+    "@sweepframe/css": "workspace:*",
+    "@sweepframe/elements": "workspace:*",
+    "@sweepframe/tokens": "workspace:*",
+    "astro": "7.5.2"
   }
 }
