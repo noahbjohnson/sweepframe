@@ -19,6 +19,14 @@
     "./sf-button.js": {
       "types": "./dist/sf-button.d.ts",
       "default": "./dist/sf-button.js"
+    },
+    "./sf-bar.js": {
+      "types": "./dist/sf-bar.d.ts",
+      "default": "./dist/sf-bar.js"
+    },
+    "./sf-elbow.js": {
+      "types": "./dist/sf-elbow.d.ts",
+      "default": "./dist/sf-elbow.js"
     }
   },
   "scripts": {

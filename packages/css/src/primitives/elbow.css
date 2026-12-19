@@ -1,0 +1,58 @@
+/*
+ * A standalone elbow (G5 to G7): a thick arm and a thin arm meeting at a swept corner.
+ * One element: border-radius draws the outer sweep, three mask layers cut the L shape
+ * and the concave inner fillet. It fills its box, so the box sets the arm lengths.
+ * Orientation flips the drawing; the mask and radius are drawn for the top-start corner.
+ */
+@layer sf.primitives {
+  .sf-elbow {
+    --sf-elbow-arm: var(--sf-sidebar-width);
+    --sf-elbow-bar: var(--sf-bar-thickness);
+    --sf-elbow-outer: var(--sf-elbow-outer-radius);
+    --sf-elbow-inner: var(--sf-elbow-inner-radius);
+
+    display: block;
+    min-inline-size: calc(var(--sf-elbow-arm) + var(--sf-elbow-inner));
+    min-block-size: calc(var(--sf-elbow-bar) + max(var(--sf-elbow-outer) - var(--sf-elbow-bar), var(--sf-elbow-inner)));
+    background: var(--sf-color-primary);
+    border-top-left-radius: var(--sf-elbow-outer);
+    mask:
+      linear-gradient(black 0 0) top left / 100% var(--sf-elbow-bar) no-repeat,
+      linear-gradient(black 0 0) top left / var(--sf-elbow-arm) 100% no-repeat,
+      radial-gradient(
+          circle at 100% 100%,
+          transparent calc(var(--sf-elbow-inner) - 0.5px),
+          black var(--sf-elbow-inner)
+        )
+        var(--sf-elbow-arm) var(--sf-elbow-bar) / var(--sf-elbow-inner) var(--sf-elbow-inner) no-repeat;
+  }
+
+  .sf-elbow--top-end {
+    scale: -1 1;
+  }
+
+  .sf-elbow--bottom-start {
+    scale: 1 -1;
+  }
+
+  .sf-elbow--bottom-end {
+    scale: -1 -1;
+  }
+
+  /* Start and end follow the writing direction. */
+  .sf-elbow:dir(rtl) {
+    scale: -1 1;
+  }
+
+  .sf-elbow--top-end:dir(rtl) {
+    scale: 1 1;
+  }
+
+  .sf-elbow--bottom-start:dir(rtl) {
+    scale: -1 -1;
+  }
+
+  .sf-elbow--bottom-end:dir(rtl) {
+    scale: 1 -1;
+  }
+}

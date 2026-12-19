@@ -19,6 +19,7 @@ const files = [
   'primitives/pill.css',
   'primitives/bar.css',
   'primitives/block.css',
+  'primitives/elbow.css',
   'layout/frame.css',
   'layout/split.css',
   'layout/era.css',
