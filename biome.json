@@ -11,7 +11,8 @@
       "!**/playwright-report",
       "!**/CHANGELOG.md",
       "!.changeset/*.md",
-      "!**/.astro"
+      "!**/.astro",
+      "!**/test/out"
     ]
   },
   "formatter": {
