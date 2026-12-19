@@ -1,16 +1,16 @@
 /*
- * Structure that differs by era, beyond the ratio tokens.
- * L4: the earlier era rules its header and footer bars with a hairline one gap inside the
+ * Structure that differs for the narrow frame, beyond the ratio tokens.
+ * L4: the narrow frame (earlier television art) rules its header and footer bars with a hairline one gap inside the
  * frame, spanning the bar but not its cap (G11: 0.1 to 0.15 B thick).
  */
 @layer sf.layout {
-  [data-sf-era="early"] .sf-frame__header,
-  [data-sf-era="early"] .sf-frame__footer {
+  [data-sf-frame="narrow"] .sf-frame__header,
+  [data-sf-frame="narrow"] .sf-frame__footer {
     position: relative;
   }
 
-  [data-sf-era="early"] .sf-frame__header::after,
-  [data-sf-era="early"] .sf-frame__footer::before {
+  [data-sf-frame="narrow"] .sf-frame__header::after,
+  [data-sf-frame="narrow"] .sf-frame__footer::before {
     content: "";
     position: absolute;
     inset-inline: calc(var(--sf-frame-inner) + var(--sf-segment-gap))
@@ -19,11 +19,11 @@
     background: var(--sf-color-secondary);
   }
 
-  [data-sf-era="early"] .sf-frame__header::after {
+  [data-sf-frame="narrow"] .sf-frame__header::after {
     inset-block-start: calc(100% + var(--sf-segment-gap));
   }
 
-  [data-sf-era="early"] .sf-frame__footer::before {
+  [data-sf-frame="narrow"] .sf-frame__footer::before {
     inset-block-end: calc(100% + var(--sf-segment-gap));
   }
 }

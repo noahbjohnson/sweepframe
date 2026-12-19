@@ -1,7 +1,7 @@
 import '@sweepframe/css';
 import './elbow-spike.css';
-import early from '@sweepframe/tokens/era-early.json';
-import late from '@sweepframe/tokens/era-late.json';
+import narrow from '@sweepframe/tokens/frame-narrow.json';
+import standard from '@sweepframe/tokens/frame-standard.json';
 
 const W = 320;
 const H = 200;
@@ -109,7 +109,7 @@ function renderMatrix() {
   }
 }
 
-// Presets come straight from the era tokens, at a 24px control height.
+// Presets come straight from the frame tokens, at a 24px control height.
 function applyPreset({ geometry: g }) {
   const form = document.getElementById('controls');
   const control = 24;
@@ -125,9 +125,9 @@ function applyPreset({ geometry: g }) {
   renderLive();
 }
 
-for (const button of document.querySelectorAll('[data-era]')) {
+for (const button of document.querySelectorAll('[data-frame]')) {
   button.addEventListener('click', () =>
-    applyPreset(button.dataset.era === 'early' ? early : late),
+    applyPreset(button.dataset.frame === 'narrow' ? narrow : standard),
   );
 }
 

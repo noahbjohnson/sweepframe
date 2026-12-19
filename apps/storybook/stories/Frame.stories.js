@@ -14,7 +14,7 @@ export default {
 const nav = html`
   <a slot="nav" class="sf-block sf-role-tertiary" href="#systems">Systems</a>
   <a slot="nav" class="sf-block sf-role-secondary" href="#sensors">Sensors</a>
-  <span slot="nav" class="sf-block sf-frame__spacer sf-role-mauve" aria-hidden="true"></span>
+  <span slot="nav" class="sf-block sf-frame__spacer sf-role-muted" aria-hidden="true"></span>
   <a slot="nav" class="sf-block sf-role-primary" href="#logs">Logs</a>
 `;
 

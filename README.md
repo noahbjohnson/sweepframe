@@ -2,7 +2,7 @@
 
 A web UI library of CSS and web components inspired by the displays of Star Trek. Documentation lives at [sweepframe.dev](https://sweepframe.dev).
 
-> Status: early development. The first 0.x release is being prepared; nothing is on npm yet.
+> Status: early development, published on npm as 0.x. Expect breaking changes before 1.0.
 
 ## Packages
 
@@ -11,6 +11,38 @@ A web UI library of CSS and web components inspired by the displays of Star Trek
 | `@sweepframe/tokens`   | Design tokens as CSS custom properties and JSON     |
 | `@sweepframe/css`      | The pure CSS layer: pills, bars, elbows, frame grid |
 | `@sweepframe/elements` | Lit web components built on the CSS layer           |
+
+## Usage
+
+```sh
+npm install @sweepframe/css @sweepframe/elements
+```
+
+```js
+import '@sweepframe/css';
+import '@sweepframe/elements';
+```
+
+```html
+<body class="sf-root" data-sf-theme="relics" data-sf-frame="standard">
+  <sf-frame>
+    <h1 slot="title">Operations</h1>
+    <a slot="nav" class="sf-block sf-role-tertiary" href="#helm">Helm</a>
+    <sf-panel heading="Helm">
+      <sf-button-group label="Helm">
+        <sf-button tone="primary">Engage</sf-button>
+      </sf-button-group>
+    </sf-panel>
+  </sf-frame>
+</body>
+```
+
+Two independent settings work on any element, and nest:
+
+- `data-sf-theme` sets the colors: `relics` (the default), `haven`, `all-good-things`, `emissary`, `tapestry`, `qpid`, or `bynar` for high contrast.
+- `data-sf-frame` sets the geometry: `standard` (the default) or `narrow`.
+
+The typeface is Antonio, which you load yourself, for example from `@fontsource/antonio`. Every element is documented in the [Storybook workbench](https://sweepframe.dev/storybook/).
 
 ## Development
 

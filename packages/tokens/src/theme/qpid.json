@@ -1,0 +1,77 @@
+{
+  "color": {
+    "$description": "Qpid: tangerine and gold on a navy surface, after the animated Cerritos.",
+    "surface": {
+      "$type": "color",
+      "$value": "#1f1d2b"
+    },
+    "on-surface": {
+      "$type": "color",
+      "$value": "#fffdf2"
+    },
+    "primary": {
+      "$type": "color",
+      "$value": "#fa9640"
+    },
+    "on-primary": {
+      "$type": "color",
+      "$value": "#1f1d2b"
+    },
+    "secondary": {
+      "$type": "color",
+      "$value": "#f2cf5a"
+    },
+    "on-secondary": {
+      "$type": "color",
+      "$value": "#1f1d2b"
+    },
+    "tertiary": {
+      "$type": "color",
+      "$value": "#f4efa8"
+    },
+    "on-tertiary": {
+      "$type": "color",
+      "$value": "#1f1d2b"
+    },
+    "accent": {
+      "$type": "color",
+      "$value": "#9a97e6"
+    },
+    "on-accent": {
+      "$type": "color",
+      "$value": "#1f1d2b"
+    },
+    "neutral": {
+      "$type": "color",
+      "$value": "#ece9f2"
+    },
+    "on-neutral": {
+      "$type": "color",
+      "$value": "#1f1d2b"
+    },
+    "alert": {
+      "$type": "color",
+      "$value": "#ff7466"
+    },
+    "on-alert": {
+      "$type": "color",
+      "$value": "#1f1d2b"
+    },
+    "caution": {
+      "$type": "color",
+      "$value": "#fff6a0"
+    },
+    "on-caution": {
+      "$type": "color",
+      "$value": "#1f1d2b"
+    },
+    "muted": {
+      "$type": "color",
+      "$value": "#c98d3e"
+    },
+    "focus": {
+      "$type": "color",
+      "$value": "#fffdf2"
+    }
+  }
+}

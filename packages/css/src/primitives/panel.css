@@ -2,7 +2,7 @@
  * A bracket around a group of controls (G12): one thick side joined by elbows to thin top
  * and bottom rails, open on the far side. The side is about 2.5 U wide and the rails about
  * 0.6 U thick. The outer radius sits in the blend band for that arm ratio (G6) and the
- * inner radius follows the era's inner ratio (G7).
+ * inner radius follows the frame's inner ratio (G7).
  */
 @layer sf.primitives {
   .sf-panel {

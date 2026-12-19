@@ -2,7 +2,7 @@ import { readFileSync } from 'node:fs';
 import AxeBuilder from '@axe-core/playwright';
 import { expect, type Page, test } from '@playwright/test';
 
-// Every Storybook story, in both eras: a screenshot and an axe check at WCAG 2.2 AA.
+// Every Storybook story, in both frames: a screenshot and an axe check at WCAG 2.2 AA.
 const storybook = 'http://localhost:4174';
 const index = JSON.parse(readFileSync('apps/storybook/dist/index.json', 'utf8')) as {
   entries: Record<string, { type: string }>;
@@ -29,13 +29,34 @@ async function axe(page: Page) {
 }
 
 for (const id of stories) {
-  for (const era of ['late', 'early']) {
-    test(`story ${id} ${era}`, async ({ page }) => {
+  for (const frame of ['standard', 'narrow']) {
+    test(`story ${id} ${frame}`, async ({ page }) => {
       await page.setViewportSize({ width: 1100, height: 700 });
-      await page.goto(`${storybook}/iframe.html?id=${id}&viewMode=story&globals=era:${era}`);
+      await page.goto(`${storybook}/iframe.html?id=${id}&viewMode=story&globals=frame:${frame}`);
       await page.locator('#storybook-root').waitFor();
       await page.evaluate(() => document.fonts.ready);
-      await expect(page).toHaveScreenshot(`story-${id}-${era}.png`);
+      await expect(page).toHaveScreenshot(`story-${id}-${frame}.png`);
+      expect(await axe(page)).toEqual([]);
+    });
+  }
+}
+
+// Every theme on the console composition and the button and toggle states: a screenshot
+// and an axe check, so each theme's colors are tested in real components.
+const themes = ['relics', 'haven', 'all-good-things', 'emissary', 'tapestry', 'qpid', 'bynar'];
+const themed = [
+  'compositions-console--console',
+  'elements-sf-button--tones',
+  'elements-sf-toggle--states',
+];
+for (const theme of themes) {
+  for (const id of themed) {
+    test(`theme ${theme} ${id}`, async ({ page }) => {
+      await page.setViewportSize({ width: 1100, height: 700 });
+      await page.goto(`${storybook}/iframe.html?id=${id}&viewMode=story&globals=theme:${theme}`);
+      await page.locator('#storybook-root').waitFor();
+      await page.evaluate(() => document.fonts.ready);
+      await expect(page).toHaveScreenshot(`theme-${theme}-${id}.png`);
       expect(await axe(page)).toEqual([]);
     });
   }

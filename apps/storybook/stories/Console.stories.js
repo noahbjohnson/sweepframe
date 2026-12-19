@@ -8,7 +8,7 @@ export const Console = {
     <span slot="header" class="sf-bar__segment sf-bar__segment--fixed sf-role-secondary"></span>
     <a slot="nav" class="sf-block sf-role-tertiary" href="#helm">Helm</a>
     <a slot="nav" class="sf-block sf-role-secondary" href="#sensors">Sensors</a>
-    <span slot="nav" class="sf-block sf-frame__spacer sf-role-mauve" aria-hidden="true"></span>
+    <span slot="nav" class="sf-block sf-frame__spacer sf-role-muted" aria-hidden="true"></span>
     <a slot="nav" class="sf-block sf-role-primary" href="#logs">Logs</a>
     <div style="display:flex;flex-wrap:wrap;gap:2rem;align-items:flex-start">
       <sf-panel heading="Helm" collapsible>

@@ -1,0 +1,77 @@
+{
+  "color": {
+    "$description": "All Good Things: straw, periwinkle and cream, after the series-finale Enterprise-D.",
+    "surface": {
+      "$type": "color",
+      "$value": "#000000"
+    },
+    "on-surface": {
+      "$type": "color",
+      "$value": "#f8f6f0"
+    },
+    "primary": {
+      "$type": "color",
+      "$value": "#ecbc62"
+    },
+    "on-primary": {
+      "$type": "color",
+      "$value": "#000000"
+    },
+    "secondary": {
+      "$type": "color",
+      "$value": "#9fa9e2"
+    },
+    "on-secondary": {
+      "$type": "color",
+      "$value": "#000000"
+    },
+    "tertiary": {
+      "$type": "color",
+      "$value": "#e7d7c1"
+    },
+    "on-tertiary": {
+      "$type": "color",
+      "$value": "#000000"
+    },
+    "accent": {
+      "$type": "color",
+      "$value": "#c6b3e8"
+    },
+    "on-accent": {
+      "$type": "color",
+      "$value": "#000000"
+    },
+    "neutral": {
+      "$type": "color",
+      "$value": "#eef0f6"
+    },
+    "on-neutral": {
+      "$type": "color",
+      "$value": "#000000"
+    },
+    "alert": {
+      "$type": "color",
+      "$value": "#ff6b5c"
+    },
+    "on-alert": {
+      "$type": "color",
+      "$value": "#000000"
+    },
+    "caution": {
+      "$type": "color",
+      "$value": "#fff6a8"
+    },
+    "on-caution": {
+      "$type": "color",
+      "$value": "#000000"
+    },
+    "muted": {
+      "$type": "color",
+      "$value": "#ad977d"
+    },
+    "focus": {
+      "$type": "color",
+      "$value": "#f8f6f0"
+    }
+  }
+}

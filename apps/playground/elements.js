@@ -6,7 +6,7 @@ import './elements.css';
 
 const params = new URLSearchParams(location.search);
 const frame = document.getElementById('frame');
-if (params.get('era')) frame.era = params.get('era');
+if (params.get('frame')) frame.frame = params.get('frame');
 if (params.get('width')) frame.style.inlineSize = `${params.get('width')}px`;
 
 const form = document.getElementById('form');

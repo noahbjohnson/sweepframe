@@ -1,5 +1,7 @@
 @layer sf.base {
-  .sf-root {
+  /* A themed region paints its own surface, so themes can nest. */
+  .sf-root,
+  .sf-root [data-sf-theme] {
     background: var(--sf-color-surface);
     color: var(--sf-color-on-surface);
     font-family: var(--sf-font-family);

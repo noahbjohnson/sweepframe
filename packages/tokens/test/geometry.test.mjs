@@ -1,10 +1,11 @@
-// Checks each era's ratio tokens against the design grammar's geometry bands (draft 2, reviewed: blend from 3.0 t).
+// Checks each frame's ratio tokens against the design grammar's geometry bands (draft 2, reviewed: blend from 3.0 t).
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 import { test } from 'node:test';
 
-const load = async (era) =>
-  JSON.parse(await readFile(new URL(`../dist/era-${era}.json`, import.meta.url), 'utf8')).geometry;
+const load = async (frame) =>
+  JSON.parse(await readFile(new URL(`../dist/frame-${frame}.json`, import.meta.url), 'utf8'))
+    .geometry;
 
 // G6: band for R as a multiple of t, given k = w/t.
 function outerBand(k) {
@@ -18,16 +19,16 @@ function outerBand(k) {
 }
 
 const bands = {
-  late: { bar: [1.0, 1.1], sidebar: [4.7, 5.1], inner: [0.6, 0.72], gap: [0.2, 0.35] },
-  early: { bar: [1.08, 1.14], sidebar: [2.2, 2.8], inner: [0.44, 0.48], gap: [0.25, 0.4] },
+  standard: { bar: [1.0, 1.1], sidebar: [4.7, 5.1], inner: [0.6, 0.72], gap: [0.2, 0.35] },
+  narrow: { bar: [1.08, 1.14], sidebar: [2.2, 2.8], inner: [0.44, 0.48], gap: [0.25, 0.4] },
 };
 
-for (const era of Object.keys(bands)) {
-  test(`${era} era ratios sit inside the grammar bands`, async () => {
-    const g = await load(era);
-    const b = bands[era];
+for (const frame of Object.keys(bands)) {
+  test(`${frame} frame ratios sit inside the grammar bands`, async () => {
+    const g = await load(frame);
+    const b = bands[frame];
     const within = (v, [lo, hi], label) =>
-      assert.ok(v >= lo && v <= hi, `${era} ${label} ${v} outside ${lo} to ${hi}`);
+      assert.ok(v >= lo && v <= hi, `${frame} ${label} ${v} outside ${lo} to ${hi}`);
     within(g['bar-ratio'], b.bar, 'U/B (G1)');
     within(g['sidebar-ratio'], b.sidebar, 'w/t (G5)');
     within(g['inner-ratio'], b.inner, 'r/R (G7)');

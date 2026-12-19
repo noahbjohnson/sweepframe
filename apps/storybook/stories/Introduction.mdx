@@ -4,7 +4,12 @@ import { Meta } from '@storybook/addon-docs/blocks';
 
 # Sweepframe workbench
 
-Every element and CSS primitive, in every state. Use the **Era** control in the toolbar to switch between the later television era (the default) and the earlier one: the stories recompute their geometry from the era tokens.
+Every element and CSS primitive, in every state. Two toolbar controls change every story:
+
+- **Theme** sets the colors (`data-sf-theme`). Relics, the orange and lilac of printed production art, is the default. Haven, All Good Things, Emissary, Tapestry and Qpid follow on-screen consoles from different productions, and Bynar is the high-contrast theme, with text at 7:1 or more.
+- **Frame** sets the geometry (`data-sf-frame`). The standard frame is the default; the narrow frame has the thin side arm and ruled header of the earliest television art.
+
+The two are independent: any theme works with either frame.
 
 The **Accessibility** panel runs axe against WCAG 2.2 AA on each story.
 

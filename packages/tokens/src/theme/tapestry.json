@@ -1,0 +1,77 @@
+{
+  "color": {
+    "$description": "Tapestry: peach and lavender, after the Enterprise-E in First Contact.",
+    "surface": {
+      "$type": "color",
+      "$value": "#000000"
+    },
+    "on-surface": {
+      "$type": "color",
+      "$value": "#faf6f2"
+    },
+    "primary": {
+      "$type": "color",
+      "$value": "#f2a273"
+    },
+    "on-primary": {
+      "$type": "color",
+      "$value": "#000000"
+    },
+    "secondary": {
+      "$type": "color",
+      "$value": "#bba9e3"
+    },
+    "on-secondary": {
+      "$type": "color",
+      "$value": "#000000"
+    },
+    "tertiary": {
+      "$type": "color",
+      "$value": "#ead3a0"
+    },
+    "on-tertiary": {
+      "$type": "color",
+      "$value": "#000000"
+    },
+    "accent": {
+      "$type": "color",
+      "$value": "#a0b2ea"
+    },
+    "on-accent": {
+      "$type": "color",
+      "$value": "#000000"
+    },
+    "neutral": {
+      "$type": "color",
+      "$value": "#f1edf3"
+    },
+    "on-neutral": {
+      "$type": "color",
+      "$value": "#000000"
+    },
+    "alert": {
+      "$type": "color",
+      "$value": "#ff6655"
+    },
+    "on-alert": {
+      "$type": "color",
+      "$value": "#000000"
+    },
+    "caution": {
+      "$type": "color",
+      "$value": "#ffe680"
+    },
+    "on-caution": {
+      "$type": "color",
+      "$value": "#000000"
+    },
+    "muted": {
+      "$type": "color",
+      "$value": "#c48a9c"
+    },
+    "focus": {
+      "$type": "color",
+      "$value": "#faf6f2"
+    }
+  }
+}

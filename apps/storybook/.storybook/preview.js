@@ -8,23 +8,46 @@ import './preview.css';
 /** @type {import('@storybook/web-components-vite').Preview} */
 export default {
   globalTypes: {
-    era: {
-      description: 'Era: geometry and structure (data-sf-era)',
+    frame: {
+      description: 'Frame geometry (data-sf-frame)',
       toolbar: {
-        title: 'Era',
+        title: 'Frame',
         icon: 'component',
         items: [
-          { value: 'late', title: 'Later television era' },
-          { value: 'early', title: 'Earlier television era' },
+          { value: 'standard', title: 'Standard frame' },
+          { value: 'narrow', title: 'Narrow frame' },
+        ],
+        dynamicTitle: true,
+      },
+    },
+    theme: {
+      description: 'Color theme (data-sf-theme)',
+      toolbar: {
+        title: 'Theme',
+        icon: 'paintbrush',
+        items: [
+          { value: 'relics', title: 'Relics' },
+          { value: 'haven', title: 'Haven' },
+          { value: 'all-good-things', title: 'All Good Things' },
+          { value: 'emissary', title: 'Emissary' },
+          { value: 'tapestry', title: 'Tapestry' },
+          { value: 'qpid', title: 'Qpid' },
+          { value: 'bynar', title: 'Bynar (high contrast)' },
         ],
         dynamicTitle: true,
       },
     },
   },
-  initialGlobals: { era: 'late' },
+  initialGlobals: { frame: 'standard', theme: 'relics' },
   decorators: [
     (story, context) =>
-      html`<div class="sf-root sb-stage" data-sf-era=${context.globals.era}>${story()}</div>`,
+      html`<div
+        class="sf-root sb-stage"
+        data-sf-frame=${context.globals.frame}
+        data-sf-theme=${context.globals.theme}
+      >
+        ${story()}
+      </div>`,
   ],
   parameters: {
     layout: 'fullscreen',

@@ -1,0 +1,77 @@
+{
+  "color": {
+    "$description": "Haven: amber, sage and steel blue, after the pilot and Generations-era Enterprise-D consoles.",
+    "surface": {
+      "$type": "color",
+      "$value": "#000000"
+    },
+    "on-surface": {
+      "$type": "color",
+      "$value": "#fbfaf0"
+    },
+    "primary": {
+      "$type": "color",
+      "$value": "#e3ad54"
+    },
+    "on-primary": {
+      "$type": "color",
+      "$value": "#000000"
+    },
+    "secondary": {
+      "$type": "color",
+      "$value": "#c3cf7c"
+    },
+    "on-secondary": {
+      "$type": "color",
+      "$value": "#000000"
+    },
+    "tertiary": {
+      "$type": "color",
+      "$value": "#93b3c4"
+    },
+    "on-tertiary": {
+      "$type": "color",
+      "$value": "#000000"
+    },
+    "accent": {
+      "$type": "color",
+      "$value": "#ee9568"
+    },
+    "on-accent": {
+      "$type": "color",
+      "$value": "#000000"
+    },
+    "neutral": {
+      "$type": "color",
+      "$value": "#eef0e0"
+    },
+    "on-neutral": {
+      "$type": "color",
+      "$value": "#000000"
+    },
+    "alert": {
+      "$type": "color",
+      "$value": "#ff6a5a"
+    },
+    "on-alert": {
+      "$type": "color",
+      "$value": "#000000"
+    },
+    "caution": {
+      "$type": "color",
+      "$value": "#fff59a"
+    },
+    "on-caution": {
+      "$type": "color",
+      "$value": "#000000"
+    },
+    "muted": {
+      "$type": "color",
+      "$value": "#8f9a5c"
+    },
+    "focus": {
+      "$type": "color",
+      "$value": "#fbfaf0"
+    }
+  }
+}

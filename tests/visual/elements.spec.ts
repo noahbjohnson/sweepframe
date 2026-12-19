@@ -6,11 +6,11 @@ test.describe('sf-frame and sf-button', () => {
     await page.setViewportSize({ width: 1064, height: 760 });
   });
 
-  for (const era of ['late', 'early']) {
-    test(`elements ${era} screenshot`, async ({ page }) => {
-      await page.goto(`/elements.html?era=${era}&width=1000`);
+  for (const frame of ['standard', 'narrow']) {
+    test(`elements ${frame} screenshot`, async ({ page }) => {
+      await page.goto(`/elements.html?frame=${frame}&width=1000`);
       await page.evaluate(() => document.fonts.ready);
-      await expect(page.locator('#frame')).toHaveScreenshot(`elements-${era}-1000.png`);
+      await expect(page.locator('#frame')).toHaveScreenshot(`elements-${frame}-1000.png`);
     });
   }
 
@@ -18,26 +18,26 @@ test.describe('sf-frame and sf-button', () => {
     await page.setViewportSize({ width: 480, height: 760 });
     await page.goto('/elements.html?width=320');
     await page.evaluate(() => document.fonts.ready);
-    await expect(page.locator('#frame')).toHaveScreenshot('elements-late-320.png');
+    await expect(page.locator('#frame')).toHaveScreenshot('elements-standard-320.png');
   });
 
-  test('era attribute switches geometry', async ({ page }) => {
-    await page.goto('/elements.html?era=late');
-    const sidebar = (era: string) =>
+  test('frame attribute switches geometry', async ({ page }) => {
+    await page.goto('/elements.html?frame=standard');
+    const sidebar = (value: string) =>
       page.evaluate(async (e) => {
         const frame = document.getElementById('frame') as HTMLElement & {
-          era: string;
+          frame: string;
           updateComplete: Promise<boolean>;
         };
-        frame.era = e;
+        frame.frame = e;
         await frame.updateComplete;
         const nav = frame.shadowRoot ? frame.shadowRoot.querySelector('.sf-frame__sidebar') : null;
         return nav ? nav.getBoundingClientRect().width : 0;
-      }, era);
-    const late = await sidebar('late');
-    const early = await sidebar('early');
-    expect(late).toBeGreaterThan(early * 1.5);
-    await expect(page.locator('#frame')).toHaveAttribute('data-sf-era', 'early');
+      }, value);
+    const standard = await sidebar('standard');
+    const narrow = await sidebar('narrow');
+    expect(standard).toBeGreaterThan(narrow * 1.5);
+    await expect(page.locator('#frame')).toHaveAttribute('data-sf-frame', 'narrow');
   });
 
   test('submit button submits its form, reset resets it', async ({ page }) => {

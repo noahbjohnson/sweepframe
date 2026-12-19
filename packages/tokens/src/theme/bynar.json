@@ -1,0 +1,77 @@
+{
+  "color": {
+    "$description": "Bynar: high contrast. Every text-bearing fill reaches 7:1 (WCAG AAA).",
+    "surface": {
+      "$type": "color",
+      "$value": "#000000"
+    },
+    "on-surface": {
+      "$type": "color",
+      "$value": "#ffffff"
+    },
+    "primary": {
+      "$type": "color",
+      "$value": "#ffbb55"
+    },
+    "on-primary": {
+      "$type": "color",
+      "$value": "#000000"
+    },
+    "secondary": {
+      "$type": "color",
+      "$value": "#e3c8ff"
+    },
+    "on-secondary": {
+      "$type": "color",
+      "$value": "#000000"
+    },
+    "tertiary": {
+      "$type": "color",
+      "$value": "#ffe0bf"
+    },
+    "on-tertiary": {
+      "$type": "color",
+      "$value": "#000000"
+    },
+    "accent": {
+      "$type": "color",
+      "$value": "#c6d2ff"
+    },
+    "on-accent": {
+      "$type": "color",
+      "$value": "#000000"
+    },
+    "neutral": {
+      "$type": "color",
+      "$value": "#ffffff"
+    },
+    "on-neutral": {
+      "$type": "color",
+      "$value": "#000000"
+    },
+    "alert": {
+      "$type": "color",
+      "$value": "#ff9a8c"
+    },
+    "on-alert": {
+      "$type": "color",
+      "$value": "#000000"
+    },
+    "caution": {
+      "$type": "color",
+      "$value": "#ffff6e"
+    },
+    "on-caution": {
+      "$type": "color",
+      "$value": "#000000"
+    },
+    "muted": {
+      "$type": "color",
+      "$value": "#e6b3cc"
+    },
+    "focus": {
+      "$type": "color",
+      "$value": "#ffffff"
+    }
+  }
+}

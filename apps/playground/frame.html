@@ -9,9 +9,9 @@
   <body class="sf-root demo-page">
     <form class="demo-toolbar" id="toolbar">
       <fieldset class="demo-toolbar__group">
-        <legend>Era</legend>
-        <label><input type="radio" name="era" value="late" checked /> Later</label>
-        <label><input type="radio" name="era" value="early" /> Earlier</label>
+        <legend>Frame</legend>
+        <label><input type="radio" name="frame" value="standard" checked /> Standard</label>
+        <label><input type="radio" name="frame" value="narrow" /> Narrow</label>
       </fieldset>
       <fieldset class="demo-toolbar__group">
         <legend>Layout</legend>
@@ -24,7 +24,7 @@
       </label>
     </form>
 
-    <div class="sf-frame demo-frame" id="frame" data-sf-era="late">
+    <div class="sf-frame demo-frame" id="frame" data-sf-frame="standard">
       <div class="sf-frame__layout">
         <div class="sf-frame__elbow sf-frame__elbow--top" aria-hidden="true"></div>
         <header class="sf-frame__header sf-bar">
@@ -38,7 +38,7 @@
           <a class="sf-block sf-role-tertiary" href="#systems">Systems</a>
           <a class="sf-block sf-role-secondary" href="#sensors">Sensors</a>
           <a class="sf-block sf-role-primary" href="#logs">Logs</a>
-          <span class="sf-block sf-frame__spacer sf-role-mauve" aria-hidden="true"></span>
+          <span class="sf-block sf-frame__spacer sf-role-muted" aria-hidden="true"></span>
           <a class="sf-block sf-role-tertiary" href="#settings">Settings</a>
         </nav>
 
@@ -62,7 +62,7 @@
         </footer>
       </div>
     </div>
-    <div class="sf-split demo-frame" id="split" data-sf-era="late" hidden>
+    <div class="sf-split demo-frame" id="split" data-sf-frame="standard" hidden>
       <div class="sf-frame">
         <div class="sf-frame__layout">
           <div class="sf-frame__elbow sf-frame__elbow--top" aria-hidden="true"></div>
@@ -96,7 +96,7 @@
           <nav class="sf-frame__sidebar" aria-label="Sections">
             <a class="sf-block sf-role-tertiary" href="#systems">Systems</a>
             <a class="sf-block sf-role-secondary" href="#sensors">Sensors</a>
-            <span class="sf-block sf-frame__spacer sf-role-mauve" aria-hidden="true"></span>
+            <span class="sf-block sf-frame__spacer sf-role-muted" aria-hidden="true"></span>
             <a class="sf-block sf-role-primary" href="#logs">Logs</a>
           </nav>
           <main class="sf-frame__content">

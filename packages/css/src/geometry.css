@@ -1,10 +1,10 @@
 /*
- * Frame geometry derived from the era ratio tokens. Declared on every element that sets an
- * era so nested eras recompute instead of inheriting the outer era's resolved lengths.
+ * Frame geometry derived from the frame ratio tokens. Declared on every element that sets a
+ * frame so nested frames recompute instead of inheriting the outer frame's resolved lengths.
  */
 @layer sf.tokens {
   :root,
-  [data-sf-era] {
+  [data-sf-frame] {
     --sf-control-height: max(var(--sf-geometry-control-height), var(--sf-shape-target-min));
 
     /* Rounded to whole pixels so mask layers and grid tracks meet without hairline seams. */

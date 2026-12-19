@@ -6,7 +6,9 @@
   .sf-role-neutral { background: var(--sf-color-neutral); color: var(--sf-color-on-neutral); }
   .sf-role-alert { background: var(--sf-color-alert); color: var(--sf-color-on-alert); }
   .sf-role-caution { background: var(--sf-color-caution); color: var(--sf-color-on-caution); }
-  .sf-role-mauve { background: var(--sf-ref-mauve); color: transparent; }
+
+  /* The darker tier: decorative fills only, never behind text. */
+  .sf-role-muted { background: var(--sf-color-muted); color: transparent; }
 
   .sf-visually-hidden {
     position: absolute;

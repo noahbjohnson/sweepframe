@@ -3,7 +3,7 @@ import { sweepframeStyles } from './styles.js';
 
 /**
  * A frame: a side arm of navigation joined by elbows to a header bar and a footer bar,
- * bounding the content. Sizes come from the era tokens; below 36rem the side arm becomes
+ * bounding the content. Sizes come from the frame tokens; below 36rem the side arm becomes
  * a rail and the elbows reduce to caps.
  *
  * @slot - The frame's content.
@@ -24,7 +24,7 @@ import { sweepframeStyles } from './styles.js';
  */
 export class SfFrame extends LitElement {
   static override properties = {
-    era: { type: String, reflect: true },
+    frame: { type: String, reflect: true },
     navLabel: { type: String, attribute: 'nav-label' },
     landmarks: { type: Boolean, reflect: true },
     hasTitle: { state: true },
@@ -81,7 +81,7 @@ export class SfFrame extends LitElement {
     `,
   ];
 
-  declare era: 'late' | 'early' | undefined;
+  declare frame: 'standard' | 'narrow' | undefined;
   declare navLabel: string;
   declare landmarks: boolean;
   declare hasTitle: boolean;
@@ -94,10 +94,10 @@ export class SfFrame extends LitElement {
   }
 
   override updated(changed: Map<string, unknown>) {
-    // The era tokens key on data-sf-era, so mirror the attribute onto the host.
-    if (changed.has('era')) {
-      if (this.era) this.dataset.sfEra = this.era;
-      else delete this.dataset.sfEra;
+    // The frame tokens key on data-sf-frame, so mirror the attribute onto the host.
+    if (changed.has('frame')) {
+      if (this.frame) this.dataset.sfFrame = this.frame;
+      else delete this.dataset.sfFrame;
     }
   }
 

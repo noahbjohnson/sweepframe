@@ -1,45 +1,84 @@
 {
   "color": {
-    "surface": { "$type": "color", "$value": "{ref.black}" },
-    "on-surface": { "$type": "color", "$value": "{ref.ivory}" },
+    "surface": {
+      "$type": "color",
+      "$value": "{ref.black}"
+    },
+    "on-surface": {
+      "$type": "color",
+      "$value": "{ref.ivory}"
+    },
     "primary": {
       "$type": "color",
       "$value": "{ref.orange}",
       "$description": "Most chromatic warm (C3)"
     },
-    "on-primary": { "$type": "color", "$value": "{ref.black}" },
+    "on-primary": {
+      "$type": "color",
+      "$value": "{ref.black}"
+    },
     "secondary": {
       "$type": "color",
       "$value": "{ref.lilac}",
       "$description": "Violet family (C3)"
     },
-    "on-secondary": { "$type": "color", "$value": "{ref.black}" },
-    "tertiary": { "$type": "color", "$value": "{ref.tan}", "$description": "Low-chroma warm (C3)" },
-    "on-tertiary": { "$type": "color", "$value": "{ref.black}" },
+    "on-secondary": {
+      "$type": "color",
+      "$value": "{ref.black}"
+    },
+    "tertiary": {
+      "$type": "color",
+      "$value": "{ref.tan}",
+      "$description": "Low-chroma warm (C3)"
+    },
+    "on-tertiary": {
+      "$type": "color",
+      "$value": "{ref.black}"
+    },
     "accent": {
       "$type": "color",
       "$value": "{ref.periwinkle}",
       "$description": "Blue-violet, used sparingly (C3)"
     },
-    "on-accent": { "$type": "color", "$value": "{ref.black}" },
+    "on-accent": {
+      "$type": "color",
+      "$value": "{ref.black}"
+    },
     "neutral": {
       "$type": "color",
       "$value": "{ref.frost}",
       "$description": "Pale cool tint for dense data text (C3)"
     },
-    "on-neutral": { "$type": "color", "$value": "{ref.black}" },
+    "on-neutral": {
+      "$type": "color",
+      "$value": "{ref.black}"
+    },
     "alert": {
       "$type": "color",
       "$value": "{ref.red}",
       "$description": "Light red so alert text and fills pass AA (C6)"
     },
-    "on-alert": { "$type": "color", "$value": "{ref.black}" },
+    "on-alert": {
+      "$type": "color",
+      "$value": "{ref.black}"
+    },
     "caution": {
       "$type": "color",
       "$value": "{ref.yellow}",
       "$description": "Pale yellow, lighter than primary; always with label and hatch (C9)"
     },
-    "on-caution": { "$type": "color", "$value": "{ref.black}" },
-    "focus": { "$type": "color", "$value": "{ref.ivory}" }
+    "on-caution": {
+      "$type": "color",
+      "$value": "{ref.black}"
+    },
+    "focus": {
+      "$type": "color",
+      "$value": "{ref.ivory}"
+    },
+    "muted": {
+      "$type": "color",
+      "$value": "{ref.mauve}",
+      "$description": "Darker tier (C5). Decorative fills only, never behind text."
+    }
   }
 }

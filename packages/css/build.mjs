@@ -24,7 +24,7 @@ const files = [
   'primitives/readout.css',
   'layout/frame.css',
   'layout/split.css',
-  'layout/era.css',
+  'layout/frame-narrow.css',
   'utilities.css',
 ];
 const tokens = await readFile(require.resolve('@sweepframe/tokens/tokens.css'), 'utf8');
