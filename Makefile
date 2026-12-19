@@ -1,7 +1,7 @@
 # All build, test and release logic lives here and in package.json scripts,
 # so CI on any forge is a thin wrapper around these targets.
 
-.PHONY: install ci lint typecheck build test site dev release clean
+.PHONY: install ci lint typecheck build test site dev release clean visual visual-update
 
 install:
 	pnpm install --frozen-lockfile
@@ -26,6 +26,12 @@ site: install
 
 dev: install
 	pnpm dev
+
+visual: install
+	pnpm visual
+
+visual-update: install
+	pnpm visual:update
 
 release: install
 	pnpm release

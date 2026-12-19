@@ -19,5 +19,14 @@ function update() {
   form.querySelector('output').value = `${data.get('width')}px`;
 }
 
+// URL parameters set the initial state, so visual tests can load any combination directly.
+const params = new URLSearchParams(location.search);
+for (const name of ['era', 'layout']) {
+  const value = params.get(name);
+  const input = value && form.querySelector(`input[name="${name}"][value="${value}"]`);
+  if (input) input.checked = true;
+}
+if (params.has('width')) form.elements.width.value = params.get('width');
+
 form.addEventListener('input', update);
 update();

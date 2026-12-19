@@ -1,0 +1,50 @@
+name: visual
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+    inputs:
+      update:
+        description: Regenerate screenshot baselines and upload them as an artifact
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+jobs:
+  visual:
+    runs-on: ubuntu-latest
+    # Baselines are made and compared in the same image, so rendering is stable.
+    container: mcr.microsoft.com/playwright:v1.66.1-noble
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .node-version
+          cache: pnpm
+      - name: Compare screenshots
+        if: ${{ !inputs.update }}
+        run: make visual
+        env:
+          HOME: /root
+      - name: Regenerate baselines
+        if: ${{ inputs.update }}
+        run: make visual-update
+        env:
+          HOME: /root
+      - uses: actions/upload-artifact@v4
+        if: ${{ inputs.update }}
+        with:
+          name: screenshot-baselines
+          path: tests/visual/__screenshots__
+      - uses: actions/upload-artifact@v4
+        if: ${{ failure() }}
+        with:
+          name: visual-report
+          path: |
+            playwright-report
+            test-results
