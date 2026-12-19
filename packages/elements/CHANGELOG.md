@@ -1,5 +1,14 @@
 # @sweepframe/elements
 
+## 0.3.1
+
+### Patch Changes
+
+- abeed88: Ship a Custom Elements Manifest (`custom-elements.json`, linked from the `customElements` field) so editors and Storybook know each element's attributes, slots and parts.
+- b4b487a: Add search keywords to the package metadata.
+- Updated dependencies [b4b487a]
+  - @sweepframe/css@0.3.1
+
 ## 0.3.0
 
 ### Minor Changes

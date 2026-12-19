@@ -1,5 +1,13 @@
 # @sweepframe/css
 
+## 0.3.1
+
+### Patch Changes
+
+- b4b487a: Add search keywords to the package metadata.
+- Updated dependencies [b4b487a]
+  - @sweepframe/tokens@0.3.1
+
 ## 0.3.0
 
 ### Minor Changes

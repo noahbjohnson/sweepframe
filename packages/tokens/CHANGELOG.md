@@ -1,5 +1,11 @@
 # @sweepframe/tokens
 
+## 0.3.1
+
+### Patch Changes
+
+- b4b487a: Add search keywords to the package metadata.
+
 ## 0.3.0
 
 ### Minor Changes
