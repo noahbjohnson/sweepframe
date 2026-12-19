@@ -10,7 +10,8 @@
       "!**/test-results",
       "!**/playwright-report",
       "!**/CHANGELOG.md",
-      "!.changeset/*.md"
+      "!.changeset/*.md",
+      "!**/.astro"
     ]
   },
   "formatter": {
