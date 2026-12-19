@@ -44,3 +44,13 @@ export const Narrow = {
     <sf-readout slot="fourth" value="4" label="Contacts"></sf-readout>
   </sf-quad>`,
 };
+
+/** The minimal form: a plain cross, for the most display area. */
+export const Plain = {
+  render: () => html`<sf-quad plain label="Sample comparison" style="max-inline-size:60rem">
+    <sf-viewport slot="first">${contours(3, 'Placeholder: sample one')}</sf-viewport>
+    <sf-viewport slot="second">${starfield(9, 'Placeholder: sample two')}</sf-viewport>
+    <sf-viewport slot="third">${trace(5, 'Placeholder: sample three')}</sf-viewport>
+    <sf-viewport slot="fourth">${plan(11, 'Placeholder: sample four')}</sf-viewport>
+  </sf-quad>`,
+};

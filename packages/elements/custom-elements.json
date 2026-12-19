@@ -1930,7 +1930,7 @@
       "declarations": [
         {
           "kind": "class",
-          "description": "A four-up display: four windows, each in its own small frame of an arm, an elbow and a\nthin bar, mirrored so the four elbows sweep toward the center. Use it to compare four\npictures, charts or readings. Below about 34rem the four stack in one column.\n\nEach arm takes blocks, such as `<span class=\"sf-block sf-role-tertiary\">04-107</span>`;\nan arm with none shows a single plain block.",
+          "description": "A four-up display: four windows, each in its own small frame of an arm, an elbow and a\nthin bar, mirrored so the four elbows sweep toward the center. Use it to compare four\npictures, charts or readings. Below about 34rem the four stack in one column. With\n`plain`, the frames are replaced by a simple cross, which gives the content more room.\n\nEach arm takes blocks, such as `<span class=\"sf-block sf-role-tertiary\">04-107</span>`;\nan arm with none shows a single plain block.",
           "name": "SfQuad",
           "cssParts": [
             {
@@ -1995,6 +1995,18 @@
               "default": "'accent'",
               "attribute": "lower-tone",
               "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "plain",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "The minimal form: no arms or elbows, only a cross in the tone color between the four\nwindows, which leaves the most room for the content.",
+              "default": "false",
+              "attribute": "plain",
+              "reflects": true
             }
           ],
           "attributes": [
@@ -2024,6 +2036,15 @@
               "description": "Color of the two lower frames.",
               "default": "'accent'",
               "fieldName": "lowerTone"
+            },
+            {
+              "name": "plain",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "The minimal form: no arms or elbows, only a cross in the tone color between the four\nwindows, which leaves the most room for the content.",
+              "default": "false",
+              "fieldName": "plain"
             }
           ],
           "superclass": {

@@ -107,6 +107,7 @@ declare module '@solidjs/web' {
         label?: SfQuad['label'];
         tone?: SfQuad['tone'];
         'lower-tone'?: SfQuad['lowerTone'];
+        plain?: SfQuad['plain'];
       };
       'sf-readout': HTMLAttributes<SfReadout> & {
         value?: SfReadout['value'];

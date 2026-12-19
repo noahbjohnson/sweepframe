@@ -453,6 +453,27 @@ test.describe('sf-quad', () => {
     expect(layout).toEqual([true, true, true, true]);
   });
 
+  test('plain keeps the four windows and drops the frames, so the windows are larger', async ({
+    page,
+  }) => {
+    const width = async (id: string) => {
+      await story(page, id);
+      return page.evaluate(
+        () => document.querySelector('sf-quad sf-viewport')?.getBoundingClientRect().width ?? 0,
+      );
+    };
+    const swept = await width('elements-sf-quad--default');
+    const plain = await width('elements-sf-quad--plain');
+    await expect(page.locator('sf-quad sf-viewport')).toHaveCount(4);
+    expect(
+      await page.evaluate(
+        () =>
+          document.querySelector('sf-quad')?.shadowRoot?.querySelectorAll('.sf-quadrant').length,
+      ),
+    ).toBe(0);
+    expect(plain).toBeGreaterThan(swept * 1.2);
+  });
+
   test('stacks in one column when narrow', async ({ page }) => {
     await story(page, 'elements-sf-quad--narrow');
     const columns = await page.evaluate(() => {

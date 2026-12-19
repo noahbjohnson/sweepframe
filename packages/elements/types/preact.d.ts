@@ -119,6 +119,7 @@ declare global {
         tone?: SfQuad['tone'];
         lowerTone?: SfQuad['lowerTone'];
         'lower-tone'?: SfQuad['lowerTone'];
+        plain?: SfQuad['plain'];
       };
       'sf-readout': preact.HTMLAttributes<SfReadout> & {
         value?: SfReadout['value'];

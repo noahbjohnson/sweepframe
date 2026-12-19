@@ -14,7 +14,8 @@ const quadrants = [
 /**
  * A four-up display: four windows, each in its own small frame of an arm, an elbow and a
  * thin bar, mirrored so the four elbows sweep toward the center. Use it to compare four
- * pictures, charts or readings. Below about 34rem the four stack in one column.
+ * pictures, charts or readings. Below about 34rem the four stack in one column. With
+ * `plain`, the frames are replaced by a simple cross, which gives the content more room.
  *
  * Each arm takes blocks, such as `<span class="sf-block sf-role-tertiary">04-107</span>`;
  * an arm with none shows a single plain block.
@@ -33,6 +34,7 @@ export class SfQuad extends LitElement {
     label: { type: String },
     tone: { type: String, reflect: true },
     lowerTone: { type: String, attribute: 'lower-tone', reflect: true },
+    plain: { type: Boolean, reflect: true },
   };
 
   static override styles = [
@@ -66,17 +68,30 @@ export class SfQuad extends LitElement {
   declare tone: Tone;
   /** Color of the two lower frames. */
   declare lowerTone: Tone;
+  /**
+   * The minimal form: no arms or elbows, only a cross in the tone color between the four
+   * windows, which leaves the most room for the content.
+   */
+  declare plain: boolean;
 
   constructor() {
     super();
     this.label = '';
     this.tone = 'secondary';
     this.lowerTone = 'accent';
+    this.plain = false;
   }
 
   override render() {
     const upper = tones.includes(this.tone) ? this.tone : 'secondary';
     const lower = tones.includes(this.lowerTone) ? this.lowerTone : 'accent';
+    if (this.plain) {
+      return html`<div class="sf-quad" role="group" aria-label=${this.label || 'Four views'}>
+        <div class="sf-quad__grid" style="--sf-quad-color:var(--sf-color-${upper})">
+          ${quadrants.map((q) => html`<div part="quadrant"><slot name=${q.name}></slot></div>`)}
+        </div>
+      </div>`;
+    }
     return html`<div class="sf-quad" role="group" aria-label=${this.label || 'Four views'}>
       <div class="sf-quad__grid sf-quad__grid--swept">
         ${quadrants.map((q) => {

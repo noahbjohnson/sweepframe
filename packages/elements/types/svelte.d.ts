@@ -121,6 +121,7 @@ declare module 'svelte/elements' {
       tone?: SfQuad['tone'];
       lowerTone?: SfQuad['lowerTone'];
       'lower-tone'?: SfQuad['lowerTone'];
+      plain?: SfQuad['plain'];
     };
     'sf-readout': HTMLAttributes<SfReadout> & {
       value?: SfReadout['value'];
