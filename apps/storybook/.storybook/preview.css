@@ -1,0 +1,11 @@
+html,
+body {
+  margin: 0;
+  background: #000;
+}
+
+.sb-stage {
+  box-sizing: border-box;
+  min-block-size: 100vh;
+  padding: 1.5rem;
+}

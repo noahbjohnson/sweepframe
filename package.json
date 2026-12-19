@@ -15,12 +15,13 @@
     "typecheck": "pnpm -r run typecheck",
     "test": "pnpm -r run test",
     "check": "pnpm lint && pnpm build && pnpm typecheck && pnpm test",
-    "site": "pnpm build && pnpm --filter @sweepframe/docs run build && node tools/assemble-site.mjs",
+    "site": "pnpm build && pnpm --filter @sweepframe/docs run build && pnpm --filter @sweepframe/storybook run build && node tools/assemble-site.mjs",
     "dev": "pnpm build && pnpm --filter @sweepframe/playground run dev",
     "changeset": "changeset",
     "release": "pnpm build && changeset publish",
-    "visual": "pnpm build && pnpm --filter @sweepframe/playground run build && playwright test",
-    "visual:update": "pnpm build && pnpm --filter @sweepframe/playground run build && playwright test --update-snapshots"
+    "visual": "pnpm build && pnpm --filter @sweepframe/playground run build && pnpm --filter @sweepframe/storybook run build && playwright test",
+    "visual:update": "pnpm build && pnpm --filter @sweepframe/playground run build && pnpm --filter @sweepframe/storybook run build && playwright test --update-snapshots",
+    "storybook": "pnpm build && pnpm --filter @sweepframe/storybook run dev"
   },
   "devDependencies": {
     "@axe-core/playwright": "4.14.1",

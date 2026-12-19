@@ -14,11 +14,19 @@ export default defineConfig({
     baseURL: 'http://localhost:4173',
     deviceScaleFactor: 1,
   },
-  webServer: {
-    command: 'pnpm --filter @sweepframe/playground exec vite preview --port 4173 --strictPort',
-    url: 'http://localhost:4173',
-    reuseExistingServer: !process.env.CI,
-  },
+  webServer: [
+    {
+      command: 'pnpm --filter @sweepframe/playground exec vite preview --port 4173 --strictPort',
+      url: 'http://localhost:4173',
+      reuseExistingServer: !process.env.CI,
+    },
+    {
+      command:
+        'pnpm --filter @sweepframe/storybook exec vite preview --outDir dist --port 4174 --strictPort',
+      url: 'http://localhost:4174/index.json',
+      reuseExistingServer: !process.env.CI,
+    },
+  ],
   projects: [
     {
       name: 'chromium',

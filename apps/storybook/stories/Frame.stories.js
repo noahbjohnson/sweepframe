@@ -1,0 +1,38 @@
+import { html } from 'lit';
+
+export default {
+  title: 'Elements/sf-frame',
+  component: 'sf-frame',
+  argTypes: {
+    width: { control: { type: 'range', min: 320, max: 1400, step: 10 } },
+    title: { control: 'text' },
+    landmarks: { control: 'boolean' },
+  },
+  args: { width: 1000, title: 'Sweepframe', landmarks: false },
+};
+
+const nav = html`
+  <a slot="nav" class="sf-block sf-role-tertiary" href="#systems">Systems</a>
+  <a slot="nav" class="sf-block sf-role-secondary" href="#sensors">Sensors</a>
+  <span slot="nav" class="sf-block sf-frame__spacer sf-role-mauve" aria-hidden="true"></span>
+  <a slot="nav" class="sf-block sf-role-primary" href="#logs">Logs</a>
+`;
+
+export const Default = {
+  render: ({ width, title, landmarks }) => html`
+    <sf-frame style="inline-size:${width}px;max-inline-size:100%;min-block-size:28rem" ?landmarks=${landmarks}>
+      <h1 slot="title">${title}</h1>
+      <span slot="header" class="sf-bar__segment sf-bar__segment--fixed sf-role-secondary"></span>
+      ${nav}
+      <p style="color:var(--sf-color-neutral);text-transform:uppercase">Content goes here.</p>
+      <span slot="footer" class="sf-bar__segment sf-bar__segment--fixed sf-role-tertiary"></span>
+    </sf-frame>
+  `,
+};
+
+export const Collapsed = { ...Default, args: { width: 320 } };
+
+export const CustomColor = {
+  render: (args) =>
+    html`<div style="--sf-frame-color: var(--sf-color-secondary)">${Default.render(args)}</div>`,
+};
