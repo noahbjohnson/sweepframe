@@ -1,0 +1,23 @@
+/* T3, T6: numeric readouts in tabular figures, end aligned, numerals about 1.0 U tall. */
+@layer sf.primitives {
+  .sf-readout {
+    display: inline-flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: calc(var(--sf-segment-gap) * 0.5);
+    color: var(--sf-color-primary);
+  }
+
+  .sf-readout__value {
+    font-size: calc(var(--sf-control-height) / 0.86);
+    font-variant-numeric: tabular-nums;
+    line-height: 1;
+  }
+
+  .sf-readout__label {
+    color: var(--sf-color-neutral);
+    font-size: max(0.75rem, calc(var(--sf-bar-thickness) * 0.5));
+    letter-spacing: var(--sf-font-tracking);
+    text-transform: uppercase;
+  }
+}
