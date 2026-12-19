@@ -1,6 +1,6 @@
 {
   "name": "@sweepframe/css",
-  "version": "0.0.0",
+  "version": "0.1.0",
   "description": "The Sweepframe CSS layer: frames, elbows, bars, pills, panels and readouts in cascade layers, with no JavaScript.",
   "keywords": [
     "css",
