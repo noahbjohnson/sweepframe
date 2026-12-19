@@ -1,12 +1,16 @@
 {
   "geometry": {
-    "$description": "Earlier television era. Ratios from the design grammar (draft 1, midpoints).",
+    "$description": "Earlier television era. Ratios from design grammar draft 2.",
     "control-height": {
       "$type": "dimension",
       "$value": "1.5rem",
       "$description": "U. Never below 24px (WCAG 2.5.8)."
     },
-    "bar-ratio": { "$type": "number", "$value": 1.1, "$description": "U / B (G1: about 1.1)" },
+    "bar-ratio": {
+      "$type": "number",
+      "$value": 1.1,
+      "$description": "U / B (G1 draft 2, earlier era: 1.08 to 1.14)"
+    },
     "sidebar-ratio": {
       "$type": "number",
       "$value": 2.5,
@@ -14,10 +18,18 @@
     },
     "outer-ratio": {
       "$type": "number",
-      "$value": 1.875,
-      "$description": "R / t, from R = 0.75 w (G6: 0.5 to 1.0 w)"
+      "$value": 2.3,
+      "$description": "R / t (era table: 2.2 to 2.7; R = 0.92 w, inside 0.8 to 0.95 w)"
     },
-    "inner-ratio": { "$type": "number", "$value": 0.45, "$description": "r / R (G7: about 0.45)" },
-    "gap-ratio": { "$type": "number", "$value": 0.25, "$description": "g / U (G2: 0.2 to 0.4)" }
+    "inner-ratio": {
+      "$type": "number",
+      "$value": 0.45,
+      "$description": "r / R (G7: 0.44 to 0.48)"
+    },
+    "gap-ratio": {
+      "$type": "number",
+      "$value": 0.3,
+      "$description": "g / U (G2 draft 2, earlier era: 0.25 to 0.4)"
+    }
   }
 }
