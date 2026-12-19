@@ -14,7 +14,7 @@
     "format": "biome check --write .",
     "typecheck": "pnpm -r run typecheck",
     "test": "pnpm -r run test",
-    "check": "pnpm lint && pnpm typecheck && pnpm build && pnpm test",
+    "check": "pnpm lint && pnpm build && pnpm typecheck && pnpm test",
     "site": "pnpm build && pnpm --filter @sweepframe/docs run build && node tools/assemble-site.mjs",
     "dev": "pnpm build && pnpm --filter @sweepframe/playground run dev",
     "changeset": "changeset",
