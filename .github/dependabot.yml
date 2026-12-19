@@ -1,0 +1,38 @@
+# Dependabot: weekly version updates, grouped to keep pull requests few. Security updates
+# open on their own as soon as an advisory is published.
+version: 2
+updates:
+  - package-ecosystem: npm
+    directory: /
+    schedule:
+      interval: weekly
+      day: monday
+    open-pull-requests-limit: 5
+    commit-message:
+      prefix: Update
+    groups:
+      # Tooling and app dependencies: nothing here ships in the published packages.
+      development:
+        dependency-type: development
+        update-types: [minor, patch]
+      # Dependencies of the published packages (lit and the like).
+      production:
+        dependency-type: production
+        update-types: [minor, patch]
+    ignore:
+      # The Playwright version is tied to the container image in visual.yml and to the
+      # screenshot baselines, so it is updated by hand.
+      - dependency-name: "@playwright/test"
+      - dependency-name: "@axe-core/playwright"
+        update-types: [version-update:semver-major]
+
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+      day: monday
+    commit-message:
+      prefix: Update
+    groups:
+      actions:
+        patterns: ["*"]
