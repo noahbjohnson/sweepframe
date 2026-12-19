@@ -1,5 +1,21 @@
 # @sweepframe/css
 
+## 0.3.0
+
+### Minor Changes
+
+- 7371d0c: Add alerts and the data cascade.
+  
+  - `sf-alert` and the `.sf-alert` primitive: red, yellow and blue alert banners. Each level has its own label and pattern, so the state never rests on color. Red and blue announce assertively, yellow politely. An optional `pulse` stops within five seconds and is off under reduced motion.
+  - `data-sf-alert-frame="red"` or `"blue"` recolors everything inside it in red and white or blue and white, the way the bridge consoles changed during an alert. It is opt-in.
+  - `sf-data-cascade` and the `.sf-cascade` primitive: decorative columns of numerals, hidden from assistive technology. They change for five seconds and then hold still, never change under reduced motion, and can run continuously with a `paused` control.
+
+### Patch Changes
+
+- 65d74e6: Mark the current page on `.sf-block` navigation: a block with `aria-current` shows a notch in the surface color on its inner edge, so the state does not rest on color.
+- Updated dependencies [7371d0c]
+  - @sweepframe/tokens@0.3.0
+
 ## 0.2.0
 
 ### Minor Changes
