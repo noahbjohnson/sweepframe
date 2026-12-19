@@ -1,4 +1,4 @@
-import { css, html, LitElement } from 'lit';
+import { css, html, LitElement, nothing } from 'lit';
 import { sweepframeStyles } from './styles.js';
 
 const tones = [
@@ -29,6 +29,7 @@ export class SfButton extends LitElement {
     cap: { type: String, reflect: true },
     type: { type: String, reflect: true },
     disabled: { type: Boolean, reflect: true },
+    focusIndex: { type: Number, attribute: 'focus-index' },
   };
 
   static override styles = [
@@ -60,6 +61,8 @@ export class SfButton extends LitElement {
   declare cap: 'both' | 'start' | 'end' | 'none';
   declare type: 'button' | 'submit' | 'reset';
   declare disabled: boolean;
+  /** Tab index for the inner button. Set by groups that manage a single tab stop. */
+  declare focusIndex: number | undefined;
 
   private readonly internals: ElementInternals;
 
@@ -102,6 +105,7 @@ export class SfButton extends LitElement {
       type="button"
       class="sf-pill sf-role-${tone} ${capClass ?? ''}"
       ?disabled=${this.disabled}
+      tabindex=${this.focusIndex ?? nothing}
       @click=${this.onClick}
     >
       <slot></slot>
