@@ -32,9 +32,9 @@ jobs:
       # Once that pull request is merged, publishes the new versions to npm.
       - uses: changesets/action@v2
         with:
-          version: pnpm changeset version
-          publish: pnpm release
-          commit: Version packages
-          title: Version packages
+          version-script: pnpm changeset version
+          publish-script: pnpm release
+          commit-message: Version packages
+          pr-title: Version packages
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
