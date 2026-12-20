@@ -2354,6 +2354,579 @@
     },
     {
       "kind": "javascript-module",
+      "path": "src/sf-radial.ts",
+      "declarations": [
+        {
+          "kind": "class",
+          "description": "A radial dial: rings of wedge-shaped keys around a hub, like the round selectors on the\nconsoles. Put `sf-radial-ring` elements inside, each holding `sf-radial-key` elements;\nthe first ring is the innermost. A key can reach outward across several rings with\n`depth`, which makes the fanned, lopsided dials. Anything in the `center` slot sits on\nthe hub, and an `sf-dpad` there is sized to fit.\n\nThe dial is one tab stop. Left and Right move along a ring, Up and Down move between\nrings, Home and End jump to the ends of a ring, and Enter or Space presses the key.",
+          "name": "SfRadial",
+          "cssProperties": [
+            {
+              "description": "Diameter of the dial. Defaults to thirteen control heights.",
+              "name": "--sf-radial-size"
+            }
+          ],
+          "cssParts": [
+            {
+              "description": "The drawing.",
+              "name": "dial"
+            },
+            {
+              "description": "Each wedge.",
+              "name": "key"
+            }
+          ],
+          "slots": [
+            {
+              "description": "`sf-radial-ring` elements.",
+              "name": ""
+            },
+            {
+              "description": "Content for the hub, such as an `sf-dpad` or an `sf-readout`.",
+              "name": "center"
+            }
+          ],
+          "members": [
+            {
+              "kind": "field",
+              "name": "label",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "description": "The accessible name of the dial, such as \"Flight control\".",
+              "default": "''",
+              "attribute": "label"
+            },
+            {
+              "kind": "field",
+              "name": "hub",
+              "privacy": "public",
+              "type": {
+                "text": "number"
+              },
+              "description": "The hub's share of the dial's radius, from 0 to 0.8.",
+              "default": "0.4",
+              "attribute": "hub"
+            },
+            {
+              "kind": "field",
+              "name": "disabled",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Disables every key.",
+              "default": "false",
+              "attribute": "disabled",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "resizes",
+              "type": {
+                "text": "ResizeObserver | undefined"
+              },
+              "privacy": "private"
+            },
+            {
+              "kind": "field",
+              "name": "changes",
+              "type": {
+                "text": "MutationObserver | undefined"
+              },
+              "privacy": "private"
+            },
+            {
+              "kind": "field",
+              "name": "hubShare",
+              "privacy": "private",
+              "readonly": true
+            },
+            {
+              "kind": "method",
+              "name": "wedges",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "Wedge[]"
+                }
+              },
+              "description": "Lay the rings and keys out as wedges, in pixels of the drawing."
+            },
+            {
+              "kind": "method",
+              "name": "point",
+              "privacy": "private",
+              "parameters": [
+                {
+                  "name": "radius",
+                  "type": {
+                    "text": "number"
+                  }
+                },
+                {
+                  "name": "degrees",
+                  "type": {
+                    "text": "number"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "method",
+              "name": "shape",
+              "privacy": "private",
+              "parameters": [
+                {
+                  "name": "wedge",
+                  "type": {
+                    "text": "Wedge"
+                  }
+                },
+                {
+                  "name": "gap",
+                  "type": {
+                    "text": "number"
+                  }
+                }
+              ],
+              "description": "A wedge whose sides stay a constant gap from its neighbors at every radius."
+            },
+            {
+              "kind": "method",
+              "name": "mark",
+              "privacy": "private",
+              "parameters": [
+                {
+                  "name": "wedge",
+                  "type": {
+                    "text": "Wedge"
+                  }
+                },
+                {
+                  "name": "gap",
+                  "type": {
+                    "text": "number"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "method",
+              "name": "press",
+              "privacy": "private",
+              "parameters": [
+                {
+                  "name": "wedge",
+                  "type": {
+                    "text": "Wedge"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "method",
+              "name": "focusKey",
+              "privacy": "private",
+              "parameters": [
+                {
+                  "name": "index",
+                  "type": {
+                    "text": "number"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "method",
+              "name": "onKeydown",
+              "privacy": "private",
+              "parameters": [
+                {
+                  "name": "event",
+                  "type": {
+                    "text": "KeyboardEvent"
+                  }
+                },
+                {
+                  "name": "live",
+                  "type": {
+                    "text": "Wedge[]"
+                  }
+                },
+                {
+                  "name": "index",
+                  "type": {
+                    "text": "number"
+                  }
+                }
+              ]
+            }
+          ],
+          "events": [
+            {
+              "name": "sf-select",
+              "type": {
+                "text": "CustomEvent"
+              },
+              "description": "When a key is pressed. `detail.value` is the key's value and `detail.key` is its element."
+            }
+          ],
+          "attributes": [
+            {
+              "name": "label",
+              "type": {
+                "text": "string"
+              },
+              "description": "The accessible name of the dial, such as \"Flight control\".",
+              "default": "''",
+              "fieldName": "label"
+            },
+            {
+              "name": "hub",
+              "type": {
+                "text": "number"
+              },
+              "description": "The hub's share of the dial's radius, from 0 to 0.8.",
+              "default": "0.4",
+              "fieldName": "hub"
+            },
+            {
+              "name": "disabled",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Disables every key.",
+              "default": "false",
+              "fieldName": "disabled"
+            }
+          ],
+          "superclass": {
+            "name": "LitElement",
+            "package": "lit"
+          },
+          "tagName": "sf-radial",
+          "customElement": true
+        },
+        {
+          "kind": "class",
+          "description": "One ring of an `sf-radial`. Its keys share the ring's sweep in proportion to their\n`span`. A ring that sweeps less than a full turn leaves the rest of the circle open.",
+          "name": "SfRadialRing",
+          "slots": [
+            {
+              "description": "`sf-radial-key` elements.",
+              "name": ""
+            }
+          ],
+          "members": [
+            {
+              "kind": "field",
+              "name": "start",
+              "privacy": "public",
+              "type": {
+                "text": "number"
+              },
+              "description": "Where the ring begins, in degrees clockwise from the top.",
+              "default": "0",
+              "attribute": "start",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "sweep",
+              "privacy": "public",
+              "type": {
+                "text": "number"
+              },
+              "description": "How much of the circle the ring covers, in degrees.",
+              "default": "360",
+              "attribute": "sweep",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "tone",
+              "privacy": "public",
+              "type": {
+                "text": "Tone"
+              },
+              "description": "The color of the ring's keys, unless a key sets its own.",
+              "default": "'tertiary'",
+              "attribute": "tone",
+              "reflects": true
+            }
+          ],
+          "attributes": [
+            {
+              "name": "start",
+              "type": {
+                "text": "number"
+              },
+              "description": "Where the ring begins, in degrees clockwise from the top.",
+              "default": "0",
+              "fieldName": "start"
+            },
+            {
+              "name": "sweep",
+              "type": {
+                "text": "number"
+              },
+              "description": "How much of the circle the ring covers, in degrees.",
+              "default": "360",
+              "fieldName": "sweep"
+            },
+            {
+              "name": "tone",
+              "type": {
+                "text": "Tone"
+              },
+              "description": "The color of the ring's keys, unless a key sets its own.",
+              "default": "'tertiary'",
+              "fieldName": "tone"
+            }
+          ],
+          "superclass": {
+            "name": "LitElement",
+            "package": "lit"
+          },
+          "tagName": "sf-radial-ring",
+          "customElement": true
+        },
+        {
+          "kind": "class",
+          "description": "One wedge of an `sf-radial-ring`. Its text is shown on the wedge and is its accessible\nname unless `label` gives a fuller one.",
+          "name": "SfRadialKey",
+          "slots": [
+            {
+              "description": "The short text shown on the wedge.",
+              "name": ""
+            }
+          ],
+          "members": [
+            {
+              "kind": "field",
+              "name": "value",
+              "privacy": "public",
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "The value reported by `sf-select`. Defaults to the key's text.",
+              "attribute": "value",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "label",
+              "privacy": "public",
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "The accessible name, when the text on the wedge is not enough.",
+              "attribute": "label",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "span",
+              "privacy": "public",
+              "type": {
+                "text": "number"
+              },
+              "description": "The key's share of the ring, relative to its neighbors.",
+              "default": "1",
+              "attribute": "span",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "depth",
+              "privacy": "public",
+              "type": {
+                "text": "number"
+              },
+              "description": "How many ring widths the wedge reaches outward.",
+              "default": "1",
+              "attribute": "depth",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "tone",
+              "privacy": "public",
+              "type": {
+                "text": "Tone | undefined"
+              },
+              "description": "The color of the wedge. Defaults to the ring's.",
+              "attribute": "tone",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "selected",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Marks the key as the chosen one.",
+              "default": "false",
+              "attribute": "selected",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "disabled",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Disables the key.",
+              "default": "false",
+              "attribute": "disabled",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "fixed",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Draws the wedge as a plain shape that cannot be pressed.",
+              "default": "false",
+              "attribute": "fixed",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "blank",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Leaves the wedge's place empty.",
+              "default": "false",
+              "attribute": "blank",
+              "reflects": true
+            }
+          ],
+          "attributes": [
+            {
+              "name": "value",
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "The value reported by `sf-select`. Defaults to the key's text.",
+              "fieldName": "value"
+            },
+            {
+              "name": "label",
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "The accessible name, when the text on the wedge is not enough.",
+              "fieldName": "label"
+            },
+            {
+              "name": "span",
+              "type": {
+                "text": "number"
+              },
+              "description": "The key's share of the ring, relative to its neighbors.",
+              "default": "1",
+              "fieldName": "span"
+            },
+            {
+              "name": "depth",
+              "type": {
+                "text": "number"
+              },
+              "description": "How many ring widths the wedge reaches outward.",
+              "default": "1",
+              "fieldName": "depth"
+            },
+            {
+              "name": "tone",
+              "type": {
+                "text": "Tone | undefined"
+              },
+              "description": "The color of the wedge. Defaults to the ring's.",
+              "fieldName": "tone"
+            },
+            {
+              "name": "selected",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Marks the key as the chosen one.",
+              "default": "false",
+              "fieldName": "selected"
+            },
+            {
+              "name": "disabled",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Disables the key.",
+              "default": "false",
+              "fieldName": "disabled"
+            },
+            {
+              "name": "fixed",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Draws the wedge as a plain shape that cannot be pressed.",
+              "default": "false",
+              "fieldName": "fixed"
+            },
+            {
+              "name": "blank",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Leaves the wedge's place empty.",
+              "default": "false",
+              "fieldName": "blank"
+            }
+          ],
+          "superclass": {
+            "name": "LitElement",
+            "package": "lit"
+          },
+          "tagName": "sf-radial-key",
+          "customElement": true
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "SfRadial",
+          "declaration": {
+            "name": "SfRadial",
+            "module": "src/sf-radial.ts"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "SfRadialRing",
+          "declaration": {
+            "name": "SfRadialRing",
+            "module": "src/sf-radial.ts"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "SfRadialKey",
+          "declaration": {
+            "name": "SfRadialKey",
+            "module": "src/sf-radial.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
       "path": "src/sf-readout.ts",
       "declarations": [
         {

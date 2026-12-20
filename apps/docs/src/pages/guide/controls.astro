@@ -95,6 +95,20 @@ import Guide from '../../layouts/Guide.astro';
       <sf-dpad label="Pan view" center-label="Reset view"></sf-dpad>
     </div>
 
+    <h2 id="radial">Build a dial</h2>
+    <p>
+      <code>sf-radial</code> draws rings of wedge-shaped keys around a hub. Each
+      <code>sf-radial-ring</code> is one ring, innermost first, and its
+      <code>sf-radial-key</code> elements share it in proportion to their
+      <code>span</code>. Give a key a <code>depth</code> to make it reach outward across
+      several rings, and give a ring a <code>sweep</code> to cover only part of the circle;
+      together they make the lopsided, fanned dials. Whatever you put in the
+      <code>center</code> slot sits on the hub, and a direction pad there is sized to fit.
+      The dial fires <code>sf-select</code> with the pressed key's value.
+    </p>
+    <pre tabindex="0"><code>{code.radial}</code></pre>
+    <div class="docs-example" set:html={code.radial} />
+
     <h2 id="together">See them together</h2>
     <p>
       Storybook has full pages built from these pieces:

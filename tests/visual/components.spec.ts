@@ -617,3 +617,118 @@ test.describe('sf-panel heading', () => {
     }
   });
 });
+
+test.describe('sf-radial', () => {
+  test('is a named toolbar of named keys with one tab stop', async ({ page }) => {
+    await story(page, 'elements-sf-radial--selector');
+    const dial = page.getByRole('toolbar', { name: 'Bearing' });
+    await expect(dial.getByRole('button')).toHaveCount(8);
+    await expect(dial.getByRole('button', { name: 'Bearing 000' })).toHaveAttribute(
+      'aria-pressed',
+      'true',
+    );
+    await expect(dial.getByRole('button', { name: 'Bearing 225' })).toHaveAttribute(
+      'aria-disabled',
+      'true',
+    );
+    const stops = await page.evaluate(
+      () =>
+        document.querySelector('sf-radial')?.shadowRoot?.querySelectorAll('[tabindex="0"]').length,
+    );
+    expect(stops).toBe(1);
+  });
+
+  test('clicks and the keyboard choose a key, and a disabled key does nothing', async ({
+    page,
+  }) => {
+    await story(page, 'elements-sf-radial--selector');
+    const dial = page.getByRole('toolbar', { name: 'Bearing' });
+    const readout = page.locator('#bearing');
+    await dial.getByRole('button', { name: 'Bearing 090' }).click();
+    await expect(readout).toHaveJSProperty('value', '090');
+    await expect(dial.getByRole('button', { name: 'Bearing 090' })).toHaveAttribute(
+      'aria-pressed',
+      'true',
+    );
+    await expect(dial.getByRole('button', { name: 'Bearing 000' })).not.toHaveAttribute(
+      'aria-pressed',
+    );
+    // Arrow keys walk the ring; Enter and Space press.
+    await page.keyboard.press('ArrowRight');
+    await expect(dial.getByRole('button', { name: 'Bearing 135' })).toBeFocused();
+    await page.keyboard.press('Enter');
+    await expect(readout).toHaveJSProperty('value', '135');
+    await page.keyboard.press('End');
+    await expect(dial.getByRole('button', { name: 'Bearing 315' })).toBeFocused();
+    await page.keyboard.press('ArrowRight');
+    await expect(dial.getByRole('button', { name: 'Bearing 000' })).toBeFocused();
+    await page.keyboard.press(' ');
+    await expect(readout).toHaveJSProperty('value', '000');
+    await dial.getByRole('button', { name: 'Bearing 225' }).click({ force: true });
+    await expect(readout).toHaveJSProperty('value', '000');
+  });
+
+  test('Up and Down move between rings, and the pad on the hub keeps its own arrows', async ({
+    page,
+  }) => {
+    await story(page, 'elements-sf-radial--default');
+    const dial = page.getByRole('toolbar', { name: 'Flight control' });
+    await dial.getByRole('button', { name: '12', exact: true }).focus();
+    await page.keyboard.press('ArrowUp');
+    const outer = await page.evaluate(() => {
+      const root = document.querySelector('sf-radial')?.shadowRoot as ShadowRoot;
+      return root.activeElement?.getAttribute('aria-label');
+    });
+    expect(['351', '412']).toContain(outer);
+    await page.keyboard.press('ArrowDown');
+    await expect(dial.getByRole('button', { name: '12', exact: true })).toBeFocused();
+    // The pad sits on the hub, inside the innermost ring, and is centered on the dial.
+    const fit = await page.evaluate(() => {
+      const dial = document.querySelector('sf-radial') as HTMLElement;
+      const box = dial.getBoundingClientRect();
+      const pad = (dial.querySelector('sf-dpad') as HTMLElement).getBoundingClientRect();
+      return {
+        dx: pad.left + pad.width / 2 - (box.left + box.width / 2),
+        dy: pad.top + pad.height / 2 - (box.top + box.height / 2),
+        share: pad.width / box.width,
+      };
+    });
+    expect(Math.abs(fit.dx)).toBeLessThan(0.6);
+    expect(Math.abs(fit.dy)).toBeLessThan(0.6);
+    expect(fit.share).toBeLessThan(0.4);
+    expect(fit.share).toBeGreaterThan(0.33);
+  });
+
+  test('every key meets the 24px target size, at every density', async ({ page }) => {
+    for (const density of ['standard', 'compact', 'comfortable']) {
+      for (const id of ['default', 'fanned', 'selector', 'helm']) {
+        await page.goto(
+          `http://localhost:4174/iframe.html?id=elements-sf-radial--${id}&viewMode=story&globals=density:${density}`,
+        );
+        await page.locator('sf-radial:defined').first().waitFor();
+        await page.waitForTimeout(150);
+        const sizes = await page.evaluate(() =>
+          [...document.querySelectorAll('sf-radial')].flatMap((dial) =>
+            [...(dial.shadowRoot?.querySelectorAll('[role="button"] .shape') ?? [])].map((key) => {
+              const box = key.getBoundingClientRect();
+              return Math.min(box.width, box.height);
+            }),
+          ),
+        );
+        expect(sizes.length).toBeGreaterThan(0);
+        expect(Math.min(...sizes), `${density} ${id}`).toBeGreaterThanOrEqual(24);
+      }
+    }
+  });
+
+  test('fixed and blank wedges are not keys', async ({ page }) => {
+    await story(page, 'elements-sf-radial--decorative');
+    const dial = page.getByRole('toolbar', { name: 'Status ring' });
+    await expect(dial.getByRole('button')).toHaveCount(1);
+    await expect(dial.getByRole('button', { name: 'Reset' })).toBeVisible();
+    const shapes = await page.evaluate(
+      () => document.querySelector('sf-radial')?.shadowRoot?.querySelectorAll('.shape').length,
+    );
+    expect(shapes).toBe(5);
+  });
+});

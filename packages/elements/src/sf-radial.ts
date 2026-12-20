@@ -1,0 +1,534 @@
+import { css, html, LitElement, nothing, svg } from 'lit';
+import { sweepframeStyles } from './styles.js';
+
+const tones = ['primary', 'secondary', 'tertiary', 'accent', 'neutral'] as const;
+type Tone = (typeof tones)[number];
+
+interface Wedge {
+  source: Element;
+  ring: number;
+  from: number;
+  to: number;
+  inner: number;
+  outer: number;
+  tone: Tone;
+  text: string;
+  name: string;
+  value: string;
+  fixed: boolean;
+  disabled: boolean;
+  selected: boolean;
+}
+
+const radians = (degrees: number) => (degrees * Math.PI) / 180;
+const number = (value: string | null, fallback: number) => {
+  const parsed = Number.parseFloat(value ?? '');
+  return Number.isFinite(parsed) ? parsed : fallback;
+};
+const toneOf = (value: string | null, fallback: Tone): Tone =>
+  tones.includes(value as Tone) ? (value as Tone) : fallback;
+
+/**
+ * A radial dial: rings of wedge-shaped keys around a hub, like the round selectors on the
+ * consoles. Put `sf-radial-ring` elements inside, each holding `sf-radial-key` elements;
+ * the first ring is the innermost. A key can reach outward across several rings with
+ * `depth`, which makes the fanned, lopsided dials. Anything in the `center` slot sits on
+ * the hub, and an `sf-dpad` there is sized to fit.
+ *
+ * The dial is one tab stop. Left and Right move along a ring, Up and Down move between
+ * rings, Home and End jump to the ends of a ring, and Enter or Space presses the key.
+ *
+ * @slot - `sf-radial-ring` elements.
+ * @slot center - Content for the hub, such as an `sf-dpad` or an `sf-readout`.
+ * @fires sf-select - When a key is pressed. `detail.value` is the key's value and `detail.key` is its element.
+ * @csspart dial - The drawing.
+ * @csspart key - Each wedge.
+ *
+ * @cssprop --sf-radial-size - Diameter of the dial. Defaults to thirteen control heights.
+ *
+ * @tagname sf-radial
+ */
+export class SfRadial extends LitElement {
+  static override properties = {
+    label: { type: String },
+    hub: { type: Number },
+    disabled: { type: Boolean, reflect: true },
+    size: { state: true },
+    current: { state: true },
+  };
+
+  static override styles = [
+    sweepframeStyles,
+    css`
+      :host {
+        position: relative;
+        display: inline-block;
+        inline-size: var(--sf-radial-size, calc(var(--sf-control-height) * 13));
+        max-inline-size: 100%;
+        aspect-ratio: 1;
+        vertical-align: middle;
+      }
+
+      :host([hidden]) {
+        display: none;
+      }
+
+      svg {
+        display: block;
+        inline-size: 100%;
+        block-size: 100%;
+        overflow: visible;
+        font-size: var(--sf-font-size-sm);
+        letter-spacing: var(--sf-font-tracking);
+        text-transform: uppercase;
+      }
+
+      .key {
+        outline: none;
+      }
+
+      .key path {
+        fill: var(--tone);
+      }
+
+      .key--live {
+        cursor: pointer;
+      }
+
+      .key text {
+        fill: var(--sf-color-surface);
+        text-anchor: middle;
+        dominant-baseline: central;
+        pointer-events: none;
+      }
+
+      /* Selected is marked by a band along the rim as well as by a lighter fill. */
+      .key .mark {
+        fill: none;
+        stroke: var(--sf-color-surface);
+        stroke-width: 3;
+        pointer-events: none;
+      }
+
+      .key--selected .shape {
+        fill: color-mix(in srgb, var(--tone) 70%, white);
+      }
+
+      .key--live:active .shape {
+        filter: brightness(1.25);
+      }
+
+      .key:focus-visible .shape {
+        stroke: var(--sf-color-focus);
+        stroke-width: 3;
+        paint-order: stroke;
+      }
+
+      .key--disabled {
+        cursor: not-allowed;
+      }
+
+      .key--disabled .shape {
+        fill: var(--sf-color-muted);
+      }
+
+      .key--disabled text {
+        opacity: 0.6;
+      }
+
+      .hub {
+        position: absolute;
+        inset: 0;
+        display: grid;
+        place-items: center;
+        pointer-events: none;
+      }
+
+      .hub ::slotted(*) {
+        pointer-events: auto;
+      }
+
+      @media (forced-colors: active) {
+        .key .shape {
+          fill: ButtonText;
+        }
+
+        .key text {
+          fill: ButtonFace;
+        }
+
+        .key .mark {
+          stroke: ButtonFace;
+        }
+
+        .key--selected .shape {
+          fill: Highlight;
+        }
+
+        .key:focus-visible .shape {
+          stroke: Highlight;
+        }
+
+        .key--disabled .shape {
+          fill: GrayText;
+        }
+      }
+    `,
+  ];
+
+  /** The accessible name of the dial, such as "Flight control". */
+  declare label: string;
+  /** The hub's share of the dial's radius, from 0 to 0.8. */
+  declare hub: number;
+  /** Disables every key. */
+  declare disabled: boolean;
+  declare size: number;
+  declare current: number;
+
+  private resizes: ResizeObserver | undefined;
+  private changes: MutationObserver | undefined;
+
+  constructor() {
+    super();
+    this.label = '';
+    this.hub = 0.4;
+    this.disabled = false;
+    this.size = 312;
+    this.current = -1;
+  }
+
+  override connectedCallback() {
+    super.connectedCallback();
+    this.resizes = new ResizeObserver(([entry]) => {
+      const width = entry?.contentRect.width ?? 0;
+      if (width > 0 && Math.abs(width - this.size) > 0.25) this.size = width;
+    });
+    this.resizes.observe(this);
+    // The rings and keys are read from the light DOM, so redraw when they change.
+    this.changes = new MutationObserver((records) => {
+      if (records.some((record) => record.target !== this)) this.requestUpdate();
+      else if (records.some((record) => record.type === 'childList')) this.requestUpdate();
+    });
+    this.changes.observe(this, {
+      attributes: true,
+      childList: true,
+      characterData: true,
+      subtree: true,
+    });
+  }
+
+  override disconnectedCallback() {
+    super.disconnectedCallback();
+    this.resizes?.disconnect();
+    this.changes?.disconnect();
+  }
+
+  private get hubShare() {
+    return Math.min(0.8, Math.max(0, Number.isFinite(this.hub) ? this.hub : 0.4));
+  }
+
+  /** Lay the rings and keys out as wedges, in pixels of the drawing. */
+  private wedges(): Wedge[] {
+    const rings = [...this.querySelectorAll(':scope > sf-radial-ring')];
+    const radius = this.size / 2;
+    const hub = radius * this.hubShare;
+    // The dial's reach, in ring widths: the furthest any key extends.
+    let reach = rings.length;
+    rings.forEach((ring, index) => {
+      for (const key of ring.querySelectorAll(':scope > sf-radial-key')) {
+        reach = Math.max(reach, index + Math.max(1, number(key.getAttribute('depth'), 1)));
+      }
+    });
+    const band = (radius - hub) / Math.max(1, reach);
+    const wedges: Wedge[] = [];
+    rings.forEach((ring, index) => {
+      const keys = [...ring.querySelectorAll(':scope > sf-radial-key')];
+      const start = number(ring.getAttribute('start'), 0);
+      const sweep = Math.min(360, Math.max(0, number(ring.getAttribute('sweep'), 360)));
+      const ringTone = toneOf(ring.getAttribute('tone'), 'tertiary');
+      const spans = keys.map((key) => Math.max(0, number(key.getAttribute('span'), 1)));
+      const total = spans.reduce((sum, span) => sum + span, 0) || 1;
+      let at = start;
+      keys.forEach((key, position) => {
+        const from = at;
+        at += (sweep * (spans[position] ?? 1)) / total;
+        if (key.hasAttribute('blank')) return;
+        const text = (key.textContent ?? '').trim();
+        const inner = hub + band * index;
+        wedges.push({
+          source: key,
+          ring: index,
+          from,
+          to: at,
+          inner,
+          outer: inner + band * Math.max(1, number(key.getAttribute('depth'), 1)),
+          tone: toneOf(key.getAttribute('tone'), ringTone),
+          text,
+          name: key.getAttribute('label') || text,
+          value: key.getAttribute('value') ?? text,
+          fixed: key.hasAttribute('fixed'),
+          disabled: this.disabled || key.hasAttribute('disabled'),
+          selected: key.hasAttribute('selected'),
+        });
+      });
+    });
+    return wedges;
+  }
+
+  private point(radius: number, degrees: number) {
+    const center = this.size / 2;
+    const angle = radians(degrees);
+    return `${(center + radius * Math.sin(angle)).toFixed(2)} ${(center - radius * Math.cos(angle)).toFixed(2)}`;
+  }
+
+  /** A wedge whose sides stay a constant gap from its neighbors at every radius. */
+  private shape(wedge: Wedge, gap: number) {
+    const inner = wedge.inner + gap / 2;
+    const outer = wedge.outer - gap / 2;
+    const inset = (radius: number) =>
+      (Math.asin(Math.min(1, gap / 2 / Math.max(radius, 1))) * 180) / Math.PI;
+    // A full circle cannot be drawn as one arc, so stop just short of it.
+    const to = Math.min(wedge.to, wedge.from + 359.9);
+    const large = (radius: number) => (to - wedge.from - 2 * inset(radius) > 180 ? 1 : 0);
+    return [
+      `M${this.point(outer, wedge.from + inset(outer))}`,
+      `A${outer} ${outer} 0 ${large(outer)} 1 ${this.point(outer, to - inset(outer))}`,
+      `L${this.point(inner, to - inset(inner))}`,
+      `A${inner} ${inner} 0 ${large(inner)} 0 ${this.point(inner, wedge.from + inset(inner))}`,
+      'Z',
+    ].join('');
+  }
+
+  private mark(wedge: Wedge, gap: number) {
+    const radius = wedge.outer - gap / 2 - 5;
+    const inset = (Math.asin(Math.min(1, (gap / 2 + 4) / radius)) * 180) / Math.PI;
+    const to = Math.min(wedge.to, wedge.from + 359.9);
+    const large = to - wedge.from - 2 * inset > 180 ? 1 : 0;
+    return `M${this.point(radius, wedge.from + inset)}A${radius} ${radius} 0 ${large} 1 ${this.point(radius, to - inset)}`;
+  }
+
+  private press(wedge: Wedge) {
+    if (wedge.disabled || wedge.fixed) return;
+    this.dispatchEvent(
+      new CustomEvent('sf-select', {
+        detail: { value: wedge.value, key: wedge.source },
+        bubbles: true,
+        composed: true,
+      }),
+    );
+  }
+
+  private async focusKey(index: number) {
+    this.current = index;
+    await this.updateComplete;
+    this.renderRoot.querySelector<SVGGElement>(`[data-index="${index}"]`)?.focus();
+  }
+
+  private onKeydown(event: KeyboardEvent, live: Wedge[], index: number) {
+    const wedge = live[index];
+    if (!wedge) return;
+    if (event.key === 'Enter' || event.key === ' ') {
+      event.preventDefault();
+      this.press(wedge);
+      return;
+    }
+    const ring = live.map((_, at) => at).filter((at) => live[at]?.ring === wedge.ring);
+    const place = ring.indexOf(index);
+    let next: number | undefined;
+    if (event.key === 'ArrowRight') next = ring[(place + 1) % ring.length];
+    else if (event.key === 'ArrowLeft') next = ring[(place - 1 + ring.length) % ring.length];
+    else if (event.key === 'Home') next = ring[0];
+    else if (event.key === 'End') next = ring[ring.length - 1];
+    else if (event.key === 'ArrowUp' || event.key === 'ArrowDown') {
+      // Step to the nearest ring outward or inward that has keys, and to its key
+      // closest in angle to this one.
+      const step = event.key === 'ArrowUp' ? 1 : -1;
+      const rings = [...new Set(live.map((other) => other.ring))].sort((a, b) => a - b);
+      const target = rings[rings.indexOf(wedge.ring) + step];
+      if (target !== undefined) {
+        const middle = (wedge.from + wedge.to) / 2;
+        const apart = (other: Wedge) => {
+          const off = Math.abs(
+            (((((other.from + other.to) / 2 - middle) % 360) + 540) % 360) - 180,
+          );
+          return off;
+        };
+        let best = Number.POSITIVE_INFINITY;
+        live.forEach((other, at) => {
+          if (other.ring === target && apart(other) < best) {
+            best = apart(other);
+            next = at;
+          }
+        });
+      }
+    } else return;
+    event.preventDefault();
+    if (next !== undefined && next !== index) this.focusKey(next);
+  }
+
+  override updated() {
+    // An sf-dpad on the hub reads its size from this.
+    const hub = this.size * this.hubShare;
+    const gap = Number.parseFloat(getComputedStyle(this).getPropertyValue('--sf-segment-gap'));
+    this.style.setProperty(
+      '--sf-dpad-size',
+      `${Math.max(0, hub - (Number.isFinite(gap) ? gap : 4)).toFixed(1)}px`,
+    );
+  }
+
+  override render() {
+    const computed = Number.parseFloat(getComputedStyle(this).getPropertyValue('--sf-segment-gap'));
+    const gap = Number.isFinite(computed) && computed > 0 ? computed : 4;
+    const wedges = this.wedges();
+    const live = wedges.filter((wedge) => !wedge.fixed);
+    const stop = live[this.current] ? this.current : live.findIndex((wedge) => !wedge.disabled);
+    return html`<svg
+        part="dial"
+        viewBox="0 0 ${this.size} ${this.size}"
+        role="toolbar"
+        aria-label=${this.label || nothing}
+      >
+        ${wedges.map((wedge) => {
+          const index = live.indexOf(wedge);
+          const middle = (wedge.from + wedge.to) / 2;
+          const [x, y] = this.point((wedge.inner + wedge.outer) / 2, middle).split(' ');
+          const classes = [
+            'key',
+            wedge.fixed ? '' : 'key--live',
+            wedge.selected ? 'key--selected' : '',
+            wedge.disabled ? 'key--disabled' : '',
+          ]
+            .filter(Boolean)
+            .join(' ');
+          const drawing = svg`<path class="shape" d=${this.shape(wedge, gap)}></path>
+            ${wedge.selected ? svg`<path class="mark" d=${this.mark(wedge, gap)}></path>` : nothing}
+            ${wedge.text ? svg`<text x=${x} y=${y} aria-hidden=${wedge.fixed ? nothing : 'true'}>${wedge.text}</text>` : nothing}`;
+          if (wedge.fixed) {
+            return svg`<g part="key" class=${classes} style="--tone:var(--sf-color-${wedge.tone})">${drawing}</g>`;
+          }
+          return svg`<g
+            part="key"
+            class=${classes}
+            style="--tone:var(--sf-color-${wedge.tone})"
+            role="button"
+            tabindex=${index === stop ? 0 : -1}
+            data-index=${index}
+            aria-label=${wedge.name || nothing}
+            aria-pressed=${wedge.selected ? 'true' : nothing}
+            aria-disabled=${wedge.disabled ? 'true' : nothing}
+            @click=${() => {
+              this.current = index;
+              this.press(wedge);
+            }}
+            @focus=${() => {
+              this.current = index;
+            }}
+            @keydown=${(event: KeyboardEvent) => this.onKeydown(event, live, index)}
+          >${drawing}</g>`;
+        })}
+      </svg>
+      <div class="hub"><slot name="center"></slot></div>
+      <slot></slot>`;
+  }
+}
+
+/**
+ * One ring of an `sf-radial`. Its keys share the ring's sweep in proportion to their
+ * `span`. A ring that sweeps less than a full turn leaves the rest of the circle open.
+ *
+ * @slot - `sf-radial-key` elements.
+ *
+ * @tagname sf-radial-ring
+ */
+export class SfRadialRing extends LitElement {
+  static override properties = {
+    start: { type: Number, reflect: true },
+    sweep: { type: Number, reflect: true },
+    tone: { type: String, reflect: true },
+  };
+
+  static override styles = css`
+    :host {
+      display: none;
+    }
+  `;
+
+  /** Where the ring begins, in degrees clockwise from the top. */
+  declare start: number;
+  /** How much of the circle the ring covers, in degrees. */
+  declare sweep: number;
+  /** The color of the ring's keys, unless a key sets its own. */
+  declare tone: Tone;
+
+  constructor() {
+    super();
+    this.start = 0;
+    this.sweep = 360;
+    this.tone = 'tertiary';
+  }
+
+  override render() {
+    return nothing;
+  }
+}
+
+/**
+ * One wedge of an `sf-radial-ring`. Its text is shown on the wedge and is its accessible
+ * name unless `label` gives a fuller one.
+ *
+ * @slot - The short text shown on the wedge.
+ *
+ * @tagname sf-radial-key
+ */
+export class SfRadialKey extends LitElement {
+  static override properties = {
+    value: { type: String, reflect: true },
+    label: { type: String, reflect: true },
+    span: { type: Number, reflect: true },
+    depth: { type: Number, reflect: true },
+    tone: { type: String, reflect: true },
+    selected: { type: Boolean, reflect: true },
+    disabled: { type: Boolean, reflect: true },
+    fixed: { type: Boolean, reflect: true },
+    blank: { type: Boolean, reflect: true },
+  };
+
+  static override styles = css`
+    :host {
+      display: none;
+    }
+  `;
+
+  /** The value reported by `sf-select`. Defaults to the key's text. */
+  declare value: string | undefined;
+  /** The accessible name, when the text on the wedge is not enough. */
+  declare label: string | undefined;
+  /** The key's share of the ring, relative to its neighbors. */
+  declare span: number;
+  /** How many ring widths the wedge reaches outward. */
+  declare depth: number;
+  /** The color of the wedge. Defaults to the ring's. */
+  declare tone: Tone | undefined;
+  /** Marks the key as the chosen one. */
+  declare selected: boolean;
+  /** Disables the key. */
+  declare disabled: boolean;
+  /** Draws the wedge as a plain shape that cannot be pressed. */
+  declare fixed: boolean;
+  /** Leaves the wedge's place empty. */
+  declare blank: boolean;
+
+  constructor() {
+    super();
+    this.span = 1;
+    this.depth = 1;
+    this.selected = false;
+    this.disabled = false;
+    this.fixed = false;
+    this.blank = false;
+  }
+
+  override render() {
+    return nothing;
+  }
+}

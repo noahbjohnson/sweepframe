@@ -17,6 +17,9 @@ import type {
   SfPlot,
   SfPlotPoint,
   SfQuad,
+  SfRadial,
+  SfRadialKey,
+  SfRadialRing,
   SfReadout,
   SfTab,
   SfTabPanel,
@@ -133,6 +136,29 @@ declare module 'svelte/elements' {
       lowerTone?: SfQuad['lowerTone'];
       'lower-tone'?: SfQuad['lowerTone'];
       plain?: SfQuad['plain'];
+    };
+    'sf-radial': HTMLAttributes<SfRadial> & {
+      label?: SfRadial['label'];
+      hub?: SfRadial['hub'];
+      disabled?: SfRadial['disabled'];
+      'onsf-select'?: (event: CustomEvent) => void;
+      'on:sf-select'?: (event: CustomEvent) => void;
+    };
+    'sf-radial-key': HTMLAttributes<SfRadialKey> & {
+      value?: SfRadialKey['value'];
+      label?: SfRadialKey['label'];
+      span?: SfRadialKey['span'];
+      depth?: SfRadialKey['depth'];
+      tone?: SfRadialKey['tone'];
+      selected?: SfRadialKey['selected'];
+      disabled?: SfRadialKey['disabled'];
+      fixed?: SfRadialKey['fixed'];
+      blank?: SfRadialKey['blank'];
+    };
+    'sf-radial-ring': HTMLAttributes<SfRadialRing> & {
+      start?: SfRadialRing['start'];
+      sweep?: SfRadialRing['sweep'];
+      tone?: SfRadialRing['tone'];
     };
     'sf-readout': HTMLAttributes<SfReadout> & {
       value?: SfReadout['value'];

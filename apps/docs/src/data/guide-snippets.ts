@@ -268,3 +268,18 @@ export const quad = `<sf-quad label="Sample comparison" tone="accent" lower-tone
   <sf-viewport slot="third">...</sf-viewport>
   <sf-viewport slot="fourth">...</sf-viewport>
 </sf-quad>`;
+
+export const radial = `<sf-radial label="Flight control">
+  <sf-radial-ring>
+    <sf-radial-key tone="accent">12</sf-radial-key>
+    <sf-radial-key tone="primary">47</sf-radial-key>
+    <sf-radial-key tone="accent">08</sf-radial-key>
+    <sf-radial-key tone="primary" depth="2">31</sf-radial-key>
+  </sf-radial-ring>
+  <sf-radial-ring sweep="270">
+    <sf-radial-key>351</sf-radial-key>
+    <sf-radial-key tone="secondary">412</sf-radial-key>
+    <sf-radial-key>132</sf-radial-key>
+  </sf-radial-ring>
+  <sf-dpad slot="center" label="Heading"></sf-dpad>
+</sf-radial>`;

@@ -296,6 +296,94 @@ export const entries: Entry[] = [
     ],
   },
   {
+    slug: 'radial',
+    name: 'sf-radial',
+    kind: 'element',
+    group: 'Controls',
+    summary: 'A dial of wedge-shaped keys in rings around a hub, which can hold a direction pad.',
+    also: ['sf-radial-ring', 'sf-radial-key'],
+    story: 'elements-sf-radial--default',
+    demos: [
+      {
+        title: 'Rings around a pad',
+        note: 'The dial is one tab stop. Left and Right move along a ring, Up and Down move between rings, and Enter or Space presses the key.',
+        html: `<sf-radial label="Flight control">
+  <sf-radial-ring>
+    <sf-radial-key tone="accent">12</sf-radial-key>
+    <sf-radial-key tone="primary">47</sf-radial-key>
+    <sf-radial-key tone="accent">08</sf-radial-key>
+    <sf-radial-key tone="primary">31</sf-radial-key>
+    <sf-radial-key tone="accent">26</sf-radial-key>
+    <sf-radial-key tone="primary">90</sf-radial-key>
+  </sf-radial-ring>
+  <sf-radial-ring start="-20">
+    <sf-radial-key>351</sf-radial-key>
+    <sf-radial-key tone="secondary">412</sf-radial-key>
+    <sf-radial-key>132</sf-radial-key>
+    <sf-radial-key tone="accent">874</sf-radial-key>
+    <sf-radial-key>205</sf-radial-key>
+    <sf-radial-key tone="secondary">633</sf-radial-key>
+    <sf-radial-key>079</sf-radial-key>
+  </sf-radial-ring>
+  <sf-dpad slot="center" label="Heading" center-label="Hold heading" tone="primary"></sf-dpad>
+</sf-radial>`,
+      },
+      {
+        title: 'Fanned',
+        note: 'A key reaches outward across several rings with depth, and a ring can sweep only part of the circle.',
+        html: `<sf-radial label="Mode select" hub="0.3" style="--sf-radial-size:24rem">
+  <sf-radial-ring>
+    <sf-radial-key tone="accent">331</sf-radial-key>
+    <sf-radial-key tone="secondary">840</sf-radial-key>
+    <sf-radial-key tone="accent">08</sf-radial-key>
+    <sf-radial-key tone="secondary">665</sf-radial-key>
+  </sf-radial-ring>
+  <sf-radial-ring>
+    <sf-radial-key>12</sf-radial-key>
+    <sf-radial-key tone="primary" label="End program">End</sf-radial-key>
+    <sf-radial-key>154</sf-radial-key>
+    <sf-radial-key tone="secondary">979</sf-radial-key>
+    <sf-radial-key tone="accent" depth="2">70</sf-radial-key>
+    <sf-radial-key tone="secondary" depth="3" span="1.5" label="Sensor sweep">Sweep</sf-radial-key>
+    <sf-radial-key depth="2">59</sf-radial-key>
+    <sf-radial-key tone="primary" depth="3" span="1.5">120</sf-radial-key>
+  </sf-radial-ring>
+  <sf-radial-ring start="20" sweep="130">
+    <sf-radial-key tone="secondary" span="2">700</sf-radial-key>
+    <sf-radial-key>200</sf-radial-key>
+    <sf-radial-key tone="accent">640</sf-radial-key>
+  </sf-radial-ring>
+  <sf-dpad slot="center" label="Step"></sf-dpad>
+</sf-radial>`,
+      },
+      {
+        title: 'Choosing one',
+        note: 'The dial reports the key that was pressed with sf-select. The page marks the chosen key selected, which shows as a band along its rim as well as a lighter fill.',
+        html: `<sf-radial id="docs-bearing" label="Bearing" hub="0.45" style="--sf-radial-size:18rem">
+  <sf-radial-ring start="-22.5">
+    <sf-radial-key label="Bearing 000" selected>000</sf-radial-key>
+    <sf-radial-key label="Bearing 045" tone="secondary">045</sf-radial-key>
+    <sf-radial-key label="Bearing 090">090</sf-radial-key>
+    <sf-radial-key label="Bearing 135" tone="secondary">135</sf-radial-key>
+    <sf-radial-key label="Bearing 180">180</sf-radial-key>
+    <sf-radial-key label="Bearing 225" tone="secondary" disabled>225</sf-radial-key>
+    <sf-radial-key label="Bearing 270">270</sf-radial-key>
+    <sf-radial-key label="Bearing 315" tone="secondary">315</sf-radial-key>
+  </sf-radial-ring>
+  <sf-readout slot="center" value="000" label="Bearing" live></sf-readout>
+</sf-radial>
+<script>
+  document.getElementById('docs-bearing').addEventListener('sf-select', (event) => {
+    for (const key of event.currentTarget.querySelectorAll('sf-radial-key')) {
+      key.toggleAttribute('selected', key === event.detail.key);
+    }
+    event.currentTarget.querySelector('sf-readout').value = event.detail.value;
+  });
+</script>`,
+      },
+    ],
+  },
+  {
     slug: 'viewport',
     name: 'sf-viewport',
     kind: 'element',

@@ -18,6 +18,9 @@ import {
   SfPlot as SfPlotElement,
   SfPlotPoint as SfPlotPointElement,
   SfQuad as SfQuadElement,
+  SfRadial as SfRadialElement,
+  SfRadialKey as SfRadialKeyElement,
+  SfRadialRing as SfRadialRingElement,
   SfReadout as SfReadoutElement,
   SfTab as SfTabElement,
   SfTabPanel as SfTabPanelElement,
@@ -183,6 +186,44 @@ export const SfQuad = wrap({
   elementClass: SfQuadElement,
   displayName: 'SfQuad',
   attributes: { label: 'label', tone: 'tone', lowerTone: 'lower-tone', plain: 'plain' },
+});
+
+/** A radial dial: rings of wedge-shaped keys around a hub, like the round selectors on the consoles. Put `sf-radial-ring` elements inside, each holding `sf-radial-key` elements; the first ring is the innermost. A key can reach outward across several rings with `depth`, which makes the fanned, lopsided dials. Anything in the `center` slot sits on the hub, and an `sf-dpad` there is sized to fit. Renders `<sf-radial>`. */
+export const SfRadial = wrap({
+  tagName: 'sf-radial',
+  elementClass: SfRadialElement,
+  displayName: 'SfRadial',
+  attributes: { label: 'label', hub: 'hub', disabled: 'disabled' },
+  events: {
+    /** When a key is pressed. `detail.value` is the key's value and `detail.key` is its element. */
+    onSfSelect: 'sf-select' as EventName<CustomEvent>,
+  },
+});
+
+/** One wedge of an `sf-radial-ring`. Its text is shown on the wedge and is its accessible name unless `label` gives a fuller one. Renders `<sf-radial-key>`. */
+export const SfRadialKey = wrap({
+  tagName: 'sf-radial-key',
+  elementClass: SfRadialKeyElement,
+  displayName: 'SfRadialKey',
+  attributes: {
+    value: 'value',
+    label: 'label',
+    span: 'span',
+    depth: 'depth',
+    tone: 'tone',
+    selected: 'selected',
+    disabled: 'disabled',
+    fixed: 'fixed',
+    blank: 'blank',
+  },
+});
+
+/** One ring of an `sf-radial`. Its keys share the ring's sweep in proportion to their `span`. A ring that sweeps less than a full turn leaves the rest of the circle open. Renders `<sf-radial-ring>`. */
+export const SfRadialRing = wrap({
+  tagName: 'sf-radial-ring',
+  elementClass: SfRadialRingElement,
+  displayName: 'SfRadialRing',
+  attributes: { start: 'start', sweep: 'sweep', tone: 'tone' },
 });
 
 /** A numeric readout in tabular figures with an optional label. With `count-up`, numeric changes count up or down over the base motion duration, unless the user asks for reduced motion. With `live`, the final value is announced politely; the animated digits are hidden from assistive technology so they don't announce every frame. Renders `<sf-readout>`. */

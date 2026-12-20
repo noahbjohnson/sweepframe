@@ -17,7 +17,9 @@
     display: inline-grid;
     grid-template: repeat(3, minmax(0, 1fr)) / repeat(3, minmax(0, 1fr));
     place-content: center;
-    gap: max(2px, calc(var(--sf-dpad-diameter) * 0.025));
+
+    /* Hairlines only, so the keys read as one cross and not as five tiles. */
+    gap: 2px;
     box-sizing: border-box;
     inline-size: var(--sf-dpad-diameter);
     block-size: var(--sf-dpad-diameter);
@@ -25,9 +27,16 @@
     /* Never smaller than three 24px keys, their gaps and the margin. */
     min-inline-size: 6.5rem;
     min-block-size: 6.5rem;
-    padding: calc(var(--sf-dpad-diameter) * 0.12);
+    padding: calc(var(--sf-dpad-diameter) * 0.06);
     border-radius: 50%;
     background: var(--sf-dpad-color);
+  }
+
+  /* The middle of the cross is filled even when there is no center key. */
+  .sf-dpad::before {
+    content: "";
+    grid-area: 2 / 2;
+    background: var(--sf-dpad-key);
   }
 
   .sf-dpad__key {
@@ -53,7 +62,7 @@
   /* The arrow: a triangle in the surface color, pointing the key's way. */
   .sf-dpad__key::before {
     content: "";
-    inline-size: 45%;
+    inline-size: 50%;
     aspect-ratio: 1;
     background: currentcolor;
     clip-path: polygon(50% 10%, 95% 85%, 5% 85%);

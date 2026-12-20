@@ -17,6 +17,9 @@ import type {
   SfPlot,
   SfPlotPoint,
   SfQuad,
+  SfRadial,
+  SfRadialKey,
+  SfRadialRing,
   SfReadout,
   SfTab,
   SfTabPanel,
@@ -68,6 +71,16 @@ declare module 'vue' {
     >;
     'sf-plot-point': DefineComponent<Props<SfPlotPoint, 'x' | 'y' | 'tone' | 'marker'>>;
     'sf-quad': DefineComponent<Props<SfQuad, 'label' | 'tone' | 'lowerTone' | 'plain'>>;
+    'sf-radial': DefineComponent<
+      Props<SfRadial, 'label' | 'hub' | 'disabled'> & { onSfSelect?: (event: CustomEvent) => void }
+    >;
+    'sf-radial-key': DefineComponent<
+      Props<
+        SfRadialKey,
+        'value' | 'label' | 'span' | 'depth' | 'tone' | 'selected' | 'disabled' | 'fixed' | 'blank'
+      >
+    >;
+    'sf-radial-ring': DefineComponent<Props<SfRadialRing, 'start' | 'sweep' | 'tone'>>;
     'sf-readout': DefineComponent<
       Props<SfReadout, 'value' | 'label' | 'digits' | 'countUp' | 'live'>
     >;
