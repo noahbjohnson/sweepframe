@@ -894,7 +894,7 @@
           "name": "SfDpad",
           "cssProperties": [
             {
-              "description": "Diameter of the pad.",
+              "description": "Diameter of the pad. Defaults to five control heights; never below 6.5rem.",
               "name": "--sf-dpad-size"
             }
           ],

@@ -22,7 +22,7 @@ const arrows: Record<string, Direction> = {
  * @csspart pad - The disc.
  * @csspart key - Each key.
  *
- * @cssprop --sf-dpad-size - Diameter of the pad.
+ * @cssprop --sf-dpad-size - Diameter of the pad. Defaults to five control heights; never below 6.5rem.
  *
  * @tagname sf-dpad
  */

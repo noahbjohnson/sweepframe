@@ -411,6 +411,46 @@ test.describe('sf-dpad', () => {
     await expect(page.locator('#position')).toHaveAttribute('value', '50 50');
   });
 
+  test('the cross of keys is centered on the disc, at every density and size', async ({ page }) => {
+    for (const density of ['standard', 'compact', 'comfortable']) {
+      await page.goto(
+        `http://localhost:4174/iframe.html?id=elements-sf-dpad--with-center&viewMode=story&globals=density:${density}`,
+      );
+      await page.locator('sf-dpad:defined').first().waitFor();
+      const offsets = await page.evaluate(() =>
+        [...document.querySelectorAll('sf-dpad')].map((pad) => {
+          const disc = pad.shadowRoot
+            ?.querySelector('.sf-dpad')
+            ?.getBoundingClientRect() as DOMRect;
+          const keys = [...(pad.shadowRoot?.querySelectorAll('button') ?? [])].map((key) =>
+            key.getBoundingClientRect(),
+          );
+          const middle = (low: number[], high: number[]) =>
+            (Math.min(...low) + Math.max(...high)) / 2;
+          return [
+            middle(
+              keys.map((k) => k.left),
+              keys.map((k) => k.right),
+            ) -
+              (disc.left + disc.width / 2),
+            middle(
+              keys.map((k) => k.top),
+              keys.map((k) => k.bottom),
+            ) -
+              (disc.top + disc.height / 2),
+            disc.width,
+          ];
+        }),
+      );
+      for (const [dx, dy] of offsets) {
+        expect(Math.abs(dx), `${density} horizontal offset`).toBeLessThan(0.6);
+        expect(Math.abs(dy), `${density} vertical offset`).toBeLessThan(0.6);
+      }
+      // The second pad in the story asks for its own size through --sf-dpad-size.
+      expect(offsets[1][2]).toBeCloseTo(112, 0);
+    }
+  });
+
   test('keys meet the 24px target size', async ({ page }) => {
     await story(page, 'elements-sf-dpad--with-center');
     const sizes = await page.evaluate(() =>

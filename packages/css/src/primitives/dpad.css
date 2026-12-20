@@ -4,17 +4,28 @@
  */
 @layer sf.primitives {
   .sf-dpad {
-    --sf-dpad-size: calc(var(--sf-control-height) * 4.5);
+    /*
+     * The disc's diameter. It is read with a fallback and not set here, so a value given
+     * on the element or its host is used. The margin and gap are fractions of it, sized so
+     * three keys of at least 24px always fit; a key that could not shrink would push the
+     * cross off center.
+     */
+    --sf-dpad-diameter: var(--sf-dpad-size, calc(var(--sf-control-height) * 5));
     --sf-dpad-color: var(--sf-color-tertiary);
     --sf-dpad-key: var(--sf-color-accent);
 
     display: inline-grid;
-    grid-template: repeat(3, 1fr) / repeat(3, 1fr);
-    gap: var(--sf-segment-gap);
+    grid-template: repeat(3, minmax(0, 1fr)) / repeat(3, minmax(0, 1fr));
+    place-content: center;
+    gap: max(2px, calc(var(--sf-dpad-diameter) * 0.025));
     box-sizing: border-box;
-    inline-size: var(--sf-dpad-size);
-    block-size: var(--sf-dpad-size);
-    padding: calc(var(--sf-dpad-size) * 0.14);
+    inline-size: var(--sf-dpad-diameter);
+    block-size: var(--sf-dpad-diameter);
+
+    /* Never smaller than three 24px keys, their gaps and the margin. */
+    min-inline-size: 6.5rem;
+    min-block-size: 6.5rem;
+    padding: calc(var(--sf-dpad-diameter) * 0.12);
     border-radius: 50%;
     background: var(--sf-dpad-color);
   }
@@ -22,8 +33,8 @@
   .sf-dpad__key {
     display: grid;
     place-items: center;
-    min-inline-size: var(--sf-shape-target-min, 24px);
-    min-block-size: var(--sf-shape-target-min, 24px);
+    min-inline-size: 0;
+    min-block-size: 0;
     padding: 0;
     border: 0;
     border-radius: 0;
