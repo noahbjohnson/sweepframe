@@ -487,3 +487,54 @@ test.describe('sf-quad', () => {
     expect(columns).toBe(1);
   });
 });
+
+test.describe('sf-frame split', () => {
+  test('puts the upper region above the main one and keeps one navigation landmark', async ({
+    page,
+  }) => {
+    await story(page, 'elements-sf-frame--split');
+    const order = await page.evaluate(() => {
+      const top = (text: string) =>
+        [...document.querySelectorAll('sf-frame p')]
+          .find((p) => p.textContent === text)
+          ?.getBoundingClientRect().top ?? 0;
+      return top('Summary') < top('Main region');
+    });
+    expect(order).toBe(true);
+    await expect(page.getByRole('navigation')).toHaveCount(1);
+    await expect(page.getByRole('heading', { name: 'Archive' })).toBeVisible();
+  });
+});
+
+test.describe('sf-callout', () => {
+  test('puts its point at the given position and keeps the label as text', async ({ page }) => {
+    await story(page, 'elements-sf-viewport--callouts');
+    await expect(page.locator('sf-callout').first()).toHaveText('Section 342');
+    const offsets = await page.evaluate(() => {
+      const viewport = document.querySelector('sf-viewport') as HTMLElement;
+      const box = viewport.shadowRoot
+        ?.querySelector('.sf-viewport__window')
+        ?.getBoundingClientRect() as DOMRect;
+      return [...document.querySelectorAll('sf-callout')].map((callout) => {
+        const el = callout as HTMLElement & { x: number; y: number };
+        const leader = el.shadowRoot?.querySelector('.sf-callout__leader') as HTMLElement;
+        const dot = getComputedStyle(leader, '::after');
+        const rect = leader.getBoundingClientRect();
+        // The dot sits at the leader's corner nearest the point.
+        const px =
+          dot.insetInlineStart !== 'auto' && Number.parseFloat(dot.insetInlineStart) < 0
+            ? rect.left
+            : rect.right;
+        const py = Number.parseFloat(dot.insetBlockEnd) < 0 ? rect.bottom : rect.top;
+        return [
+          Math.abs((px - box.left) / box.width - el.x / 100),
+          Math.abs((py - box.top) / box.height - el.y / 100),
+        ];
+      });
+    });
+    for (const [dx, dy] of offsets) {
+      expect(dx).toBeLessThan(0.02);
+      expect(dy).toBeLessThan(0.02);
+    }
+  });
+});

@@ -49,3 +49,15 @@ export const Fill = {
     </div>
   </sf-frame>`,
 };
+
+/** Two regions sharing one side arm: a short summary above and the main region below. */
+export const Split = {
+  render: () => html`<sf-frame split style="min-block-size:32rem;max-inline-size:900px">
+    <h1 slot="title">Archive</h1>
+    <p slot="upper" style="margin:0;color:var(--sf-color-neutral);text-transform:uppercase">Summary</p>
+    <a slot="nav" class="sf-block sf-role-tertiary" href="#a">Scan</a>
+    <a slot="nav" class="sf-block sf-role-secondary" href="#b">Logs</a>
+    <span slot="nav" class="sf-block sf-frame__spacer sf-role-muted" aria-hidden="true"></span>
+    <p style="margin:0;color:var(--sf-color-neutral);text-transform:uppercase">Main region</p>
+  </sf-frame>`,
+};

@@ -6,6 +6,7 @@ import type {
   SfBar,
   SfButton,
   SfButtonGroup,
+  SfCallout,
   SfDataCascade,
   SfDpad,
   SfElbow,
@@ -44,6 +45,13 @@ declare module '@solidjs/web' {
         orientation?: SfButtonGroup['orientation'];
         label?: SfButtonGroup['label'];
       };
+      'sf-callout': HTMLAttributes<SfCallout> & {
+        x?: SfCallout['x'];
+        y?: SfCallout['y'];
+        side?: SfCallout['side'];
+        below?: SfCallout['below'];
+        tone?: SfCallout['tone'];
+      };
       'sf-data-cascade': HTMLAttributes<SfDataCascade> & {
         columns?: SfDataCascade['columns'];
         rows?: SfDataCascade['rows'];
@@ -72,6 +80,8 @@ declare module '@solidjs/web' {
         'nav-label'?: SfFrame['navLabel'];
         landmarks?: SfFrame['landmarks'];
         fill?: SfFrame['fill'];
+        split?: SfFrame['split'];
+        'upper-label'?: SfFrame['upperLabel'];
       };
       'sf-meter': HTMLAttributes<SfMeter> & {
         label?: SfMeter['label'];

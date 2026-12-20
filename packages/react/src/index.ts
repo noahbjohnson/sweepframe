@@ -8,6 +8,7 @@ import {
   SfBar as SfBarElement,
   SfButton as SfButtonElement,
   SfButtonGroup as SfButtonGroupElement,
+  SfCallout as SfCalloutElement,
   SfDataCascade as SfDataCascadeElement,
   SfDpad as SfDpadElement,
   SfElbow as SfElbowElement,
@@ -56,6 +57,14 @@ export const SfButtonGroup = wrap({
   elementClass: SfButtonGroupElement,
   displayName: 'SfButtonGroup',
   attributes: { orientation: 'orientation', label: 'label' },
+});
+
+/** A callout: a label joined to a point on a picture by a thin right-angled leader line. Put it in the `overlay` slot of an `sf-viewport` (or in any positioned element) and give the point as `x` and `y`, each from 0 to 100, measured from the top start corner. The label is ordinary text, so it is read with the figure. Renders `<sf-callout>`. */
+export const SfCallout = wrap({
+  tagName: 'sf-callout',
+  elementClass: SfCalloutElement,
+  displayName: 'SfCallout',
+  attributes: { x: 'x', y: 'y', side: 'side', below: 'below', tone: 'tone' },
 });
 
 /** A decorative data cascade: columns of numerals that change, as on the consoles. It is hidden from assistive technology and carries no information. Renders `<sf-data-cascade>`. */
@@ -107,7 +116,14 @@ export const SfFrame = wrap({
   tagName: 'sf-frame',
   elementClass: SfFrameElement,
   displayName: 'SfFrame',
-  attributes: { frame: 'frame', navLabel: 'nav-label', landmarks: 'landmarks', fill: 'fill' },
+  attributes: {
+    frame: 'frame',
+    navLabel: 'nav-label',
+    landmarks: 'landmarks',
+    fill: 'fill',
+    split: 'split',
+    upperLabel: 'upper-label',
+  },
 });
 
 /** A meter: a label, a horizontal bar on a ruled track, and the value in numerals. The value is always shown as text, so the reading never rests on the bar's length or color. Stack several inside an element with the `sf-meter-group` class for a bar chart whose labels and scales line up. Renders `<sf-meter>`. */

@@ -12,6 +12,7 @@ test('every element has a wrapper', () => {
     'SfBar',
     'SfButton',
     'SfButtonGroup',
+    'SfCallout',
     'SfDataCascade',
     'SfDpad',
     'SfElbow',

@@ -31,9 +31,13 @@ const files = [
   'primitives/meter.css',
   'primitives/plot.css',
   'primitives/dpad.css',
+  'primitives/keys.css',
+  'primitives/callout.css',
   'layout/frame.css',
   'layout/split.css',
   'layout/quad.css',
+  'layout/strip.css',
+  'layout/wall.css',
   'layout/frame-narrow.css',
   'utilities.css',
 ];

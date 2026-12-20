@@ -7,6 +7,7 @@ import type {
   SfBar,
   SfButton,
   SfButtonGroup,
+  SfCallout,
   SfDataCascade,
   SfDpad,
   SfElbow,
@@ -32,6 +33,7 @@ declare module 'vue' {
     'sf-bar': DefineComponent<Props<SfBar, 'cap' | 'tone'>>;
     'sf-button': DefineComponent<Props<SfButton, 'tone' | 'cap' | 'type' | 'disabled'>>;
     'sf-button-group': DefineComponent<Props<SfButtonGroup, 'orientation' | 'label'>>;
+    'sf-callout': DefineComponent<Props<SfCallout, 'x' | 'y' | 'side' | 'below' | 'tone'>>;
     'sf-data-cascade': DefineComponent<
       Props<SfDataCascade, 'columns' | 'rows' | 'seed' | 'continuous' | 'paused'>
     >;
@@ -50,7 +52,9 @@ declare module 'vue' {
       > & { onSfMove?: (event: CustomEvent) => void }
     >;
     'sf-elbow': DefineComponent<Props<SfElbow, 'orientation' | 'tone'>>;
-    'sf-frame': DefineComponent<Props<SfFrame, 'frame' | 'navLabel' | 'landmarks' | 'fill'>>;
+    'sf-frame': DefineComponent<
+      Props<SfFrame, 'frame' | 'navLabel' | 'landmarks' | 'fill' | 'split' | 'upperLabel'>
+    >;
     'sf-meter': DefineComponent<
       Props<SfMeter, 'label' | 'value' | 'min' | 'max' | 'valueText' | 'ticks' | 'tone'>
     >;

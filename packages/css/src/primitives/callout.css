@@ -1,0 +1,107 @@
+/*
+ * A callout: a label joined to a point on a picture by a thin right-angled leader line,
+ * all in one color. Place it in an .sf-callout-layer over the picture; --sf-callout-x and
+ * --sf-callout-y put its point, as fractions of the layer's width and height. The leader
+ * rises from the point and runs toward the end edge; modifiers send it below or toward
+ * the start edge.
+ */
+@layer sf.primitives {
+  .sf-callout-layer {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+  }
+
+  .sf-callout {
+    --sf-callout-color: var(--sf-color-caution);
+    --sf-callout-run: 3rem;
+    --sf-callout-rise: 1.5rem;
+    --sf-callout-line: 1.5px;
+
+    position: absolute;
+    inset-inline-start: calc(var(--sf-callout-x, 0.5) * 100%);
+    inset-block-start: calc(var(--sf-callout-y, 0.5) * 100%);
+    display: flex;
+    align-items: flex-start;
+    color: var(--sf-callout-color);
+    font-size: var(--sf-font-size-sm);
+    letter-spacing: var(--sf-font-tracking);
+    line-height: 1;
+    text-transform: uppercase;
+    white-space: nowrap;
+
+    /* Put the foot of the leader, not the box's corner, on the point. */
+    translate: 0 calc(-1 * var(--sf-callout-rise));
+  }
+
+  .sf-callout--alert { --sf-callout-color: var(--sf-color-alert); }
+  .sf-callout--primary { --sf-callout-color: var(--sf-color-primary); }
+  .sf-callout--secondary { --sf-callout-color: var(--sf-color-secondary); }
+  .sf-callout--neutral { --sf-callout-color: var(--sf-color-neutral); }
+
+  .sf-callout__leader {
+    position: relative;
+    flex: none;
+    box-sizing: border-box;
+    inline-size: var(--sf-callout-run);
+    block-size: var(--sf-callout-rise);
+    border: 0 solid currentcolor;
+    border-block-start-width: var(--sf-callout-line);
+    border-inline-start-width: var(--sf-callout-line);
+  }
+
+  /* The point: a dot at the foot of the leader. */
+  .sf-callout__leader::after {
+    content: "";
+    position: absolute;
+    inset-block-end: -0.3em;
+    inset-inline-start: calc(-0.3em - var(--sf-callout-line) / 2);
+    inline-size: 0.6em;
+    block-size: 0.6em;
+    border-radius: 50%;
+    background: currentcolor;
+  }
+
+  /* The label is centered on the line it ends. */
+  .sf-callout__label {
+    padding: 0.2em 0.4em;
+    background: var(--sf-color-surface);
+    translate: 0 -50%;
+  }
+
+  .sf-callout--below {
+    align-items: flex-end;
+    translate: none;
+  }
+
+  .sf-callout--below .sf-callout__leader {
+    border-block-start-width: 0;
+    border-block-end-width: var(--sf-callout-line);
+  }
+
+  .sf-callout--below .sf-callout__leader::after {
+    inset-block: -0.3em auto;
+  }
+
+  .sf-callout--below .sf-callout__label {
+    translate: 0 50%;
+  }
+
+  .sf-callout--start {
+    flex-direction: row-reverse;
+    translate: -100% calc(-1 * var(--sf-callout-rise));
+  }
+
+  .sf-callout--start.sf-callout--below {
+    translate: -100% 0;
+  }
+
+  .sf-callout--start .sf-callout__leader {
+    border-inline-start-width: 0;
+    border-inline-end-width: var(--sf-callout-line);
+  }
+
+  .sf-callout--start .sf-callout__leader::after {
+    inset-inline: auto calc(-0.3em - var(--sf-callout-line) / 2);
+  }
+}

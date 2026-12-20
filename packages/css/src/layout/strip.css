@@ -1,0 +1,63 @@
+/*
+ * A status strip: the row of blocks and large numerals that sits under a display. Blocks
+ * are decoration unless they hold text; values are the numerals. A second row can end in
+ * a cap.
+ *
+ * Markup: .sf-strip > .sf-strip__block and .sf-strip__value, in any order.
+ */
+@layer sf.layout {
+  .sf-strip {
+    display: flex;
+    align-items: stretch;
+    gap: var(--sf-segment-gap);
+    min-block-size: calc(var(--sf-control-height) * 1.25);
+    color: var(--sf-color-accent);
+  }
+
+  .sf-strip__block {
+    display: flex;
+    flex: 1 1 4rem;
+    align-items: flex-end;
+    justify-content: flex-end;
+    min-inline-size: 0;
+    padding: 0 var(--sf-space-2) 0.1em;
+    background: var(--sf-color-tertiary);
+    color: var(--sf-color-surface);
+    font-size: var(--sf-font-size-sm);
+    letter-spacing: var(--sf-font-tracking);
+    line-height: 1.2;
+    text-transform: uppercase;
+    white-space: nowrap;
+  }
+
+  .sf-strip__block--narrow {
+    flex: 0 0 calc(var(--sf-control-height) * 0.5);
+    padding: 0;
+  }
+
+  .sf-strip__block--wide {
+    flex-grow: 3;
+  }
+
+  .sf-strip__block--cap {
+    flex: 0 0 calc(var(--sf-control-height) * 0.75);
+    padding: 0;
+    border-start-end-radius: var(--sf-shape-pill-radius);
+    border-end-end-radius: var(--sf-shape-pill-radius);
+  }
+
+  .sf-strip__value {
+    flex: 0 0 auto;
+    align-self: center;
+    padding-inline: var(--sf-space-2);
+    font-size: calc(var(--sf-control-height) * 1.4);
+    font-variant-numeric: tabular-nums;
+    letter-spacing: var(--sf-font-tracking);
+    line-height: 0.9;
+  }
+
+  .sf-strip-stack {
+    display: grid;
+    gap: var(--sf-segment-gap);
+  }
+}

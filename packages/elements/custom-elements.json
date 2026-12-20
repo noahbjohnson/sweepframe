@@ -531,6 +531,160 @@
     },
     {
       "kind": "javascript-module",
+      "path": "src/sf-callout.ts",
+      "declarations": [
+        {
+          "kind": "class",
+          "description": "A callout: a label joined to a point on a picture by a thin right-angled leader line.\nPut it in the `overlay` slot of an `sf-viewport` (or in any positioned element) and\ngive the point as `x` and `y`, each from 0 to 100, measured from the top start corner.\nThe label is ordinary text, so it is read with the figure.",
+          "name": "SfCallout",
+          "cssProperties": [
+            {
+              "description": "Length of the leader's horizontal part. Defaults to 3rem.",
+              "name": "--sf-callout-run"
+            },
+            {
+              "description": "Length of the leader's vertical part. Defaults to 1.5rem.",
+              "name": "--sf-callout-rise"
+            }
+          ],
+          "cssParts": [
+            {
+              "description": "The callout.",
+              "name": "callout"
+            }
+          ],
+          "slots": [
+            {
+              "description": "The label.",
+              "name": ""
+            }
+          ],
+          "members": [
+            {
+              "kind": "field",
+              "name": "x",
+              "privacy": "public",
+              "type": {
+                "text": "number"
+              },
+              "description": "Horizontal position of the point, 0 to 100.",
+              "default": "50",
+              "attribute": "x"
+            },
+            {
+              "kind": "field",
+              "name": "y",
+              "privacy": "public",
+              "type": {
+                "text": "number"
+              },
+              "description": "Vertical position of the point, 0 to 100 from the top.",
+              "default": "50",
+              "attribute": "y"
+            },
+            {
+              "kind": "field",
+              "name": "side",
+              "privacy": "public",
+              "type": {
+                "text": "'end' | 'start'"
+              },
+              "description": "Which way the leader runs to the label: `end` (default) or `start`.",
+              "default": "'end'",
+              "attribute": "side",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "below",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Send the leader and label below the point instead of above it.",
+              "default": "false",
+              "attribute": "below",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "tone",
+              "privacy": "public",
+              "type": {
+                "text": "(typeof tones)[number]"
+              },
+              "default": "'caution'",
+              "attribute": "tone",
+              "reflects": true
+            }
+          ],
+          "attributes": [
+            {
+              "name": "x",
+              "type": {
+                "text": "number"
+              },
+              "description": "Horizontal position of the point, 0 to 100.",
+              "default": "50",
+              "fieldName": "x"
+            },
+            {
+              "name": "y",
+              "type": {
+                "text": "number"
+              },
+              "description": "Vertical position of the point, 0 to 100 from the top.",
+              "default": "50",
+              "fieldName": "y"
+            },
+            {
+              "name": "side",
+              "type": {
+                "text": "'end' | 'start'"
+              },
+              "description": "Which way the leader runs to the label: `end` (default) or `start`.",
+              "default": "'end'",
+              "fieldName": "side"
+            },
+            {
+              "name": "below",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Send the leader and label below the point instead of above it.",
+              "default": "false",
+              "fieldName": "below"
+            },
+            {
+              "name": "tone",
+              "type": {
+                "text": "(typeof tones)[number]"
+              },
+              "default": "'caution'",
+              "fieldName": "tone"
+            }
+          ],
+          "superclass": {
+            "name": "LitElement",
+            "package": "lit"
+          },
+          "tagName": "sf-callout",
+          "customElement": true
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "SfCallout",
+          "declaration": {
+            "name": "SfCallout",
+            "module": "src/sf-callout.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
       "path": "src/sf-data-cascade.ts",
       "declarations": [
         {
@@ -1134,6 +1288,10 @@
             {
               "description": "Fill of the elbows and the first bar segments. Defaults to primary.",
               "name": "--sf-frame-color"
+            },
+            {
+              "description": "The same for the upper region of a split frame. Defaults to secondary.",
+              "name": "--sf-frame-upper-color"
             }
           ],
           "cssParts": [
@@ -1164,6 +1322,10 @@
             {
               "description": "The footer bar.",
               "name": "footer"
+            },
+            {
+              "description": "The upper region of a split frame.",
+              "name": "upper"
             }
           ],
           "slots": [
@@ -1186,6 +1348,14 @@
             {
               "description": "Extra footer bar segments, before the end cap.",
               "name": "footer"
+            },
+            {
+              "description": "Content of the upper region of a split frame.",
+              "name": "upper"
+            },
+            {
+              "description": "Blocks for the upper region's part of the side arm.",
+              "name": "upper-nav"
             }
           ],
           "members": [
@@ -1233,6 +1403,29 @@
               "reflects": true
             },
             {
+              "kind": "field",
+              "name": "split",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Two regions sharing the side arm: a short upper one for the title and a summary, and\nthe main one below, joined by facing elbows and thinner bars. The upper region takes\nthe `upper` and `upper-nav` slots.",
+              "default": "false",
+              "attribute": "split",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "upperLabel",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "description": "Accessible name of the upper region's side arm, when it has links.",
+              "default": "'Summary sections'",
+              "attribute": "upper-label"
+            },
+            {
               "kind": "method",
               "name": "onTitleSlotChange",
               "privacy": "private",
@@ -1244,6 +1437,35 @@
                   }
                 }
               ]
+            },
+            {
+              "kind": "method",
+              "name": "header",
+              "privacy": "private"
+            },
+            {
+              "kind": "method",
+              "name": "plainBar",
+              "privacy": "private",
+              "parameters": [
+                {
+                  "name": "position",
+                  "type": {
+                    "text": "'top' | 'bottom'"
+                  }
+                }
+              ],
+              "description": "A thin bar with no title, used where the two regions of a split frame face each other."
+            },
+            {
+              "kind": "method",
+              "name": "footer",
+              "privacy": "private"
+            },
+            {
+              "kind": "method",
+              "name": "main",
+              "privacy": "private"
             }
           ],
           "attributes": [
@@ -1278,6 +1500,24 @@
               "description": "Fill the height of the host and scroll the content inside, so the bars and the side arm\nstay in view. Give the host a height, for example `block-size: 100dvh`.",
               "default": "false",
               "fieldName": "fill"
+            },
+            {
+              "name": "split",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Two regions sharing the side arm: a short upper one for the title and a summary, and\nthe main one below, joined by facing elbows and thinner bars. The upper region takes\nthe `upper` and `upper-nav` slots.",
+              "default": "false",
+              "fieldName": "split"
+            },
+            {
+              "name": "upper-label",
+              "type": {
+                "text": "string"
+              },
+              "description": "Accessible name of the upper region's side arm, when it has links.",
+              "default": "'Summary sections'",
+              "fieldName": "upperLabel"
             }
           ],
           "superclass": {
@@ -2780,6 +3020,10 @@
             {
               "description": "The caption beneath the window.",
               "name": "caption"
+            },
+            {
+              "description": "Things laid over the content, such as `sf-callout` labels.",
+              "name": "overlay"
             }
           ],
           "members": [

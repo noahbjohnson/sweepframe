@@ -14,6 +14,7 @@ const letters = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ';
  *
  * @slot - The content: an `img`, `video`, `svg`, `canvas` or anything else. It fills the window.
  * @slot caption - The caption beneath the window.
+ * @slot overlay - Things laid over the content, such as `sf-callout` labels.
  * @csspart viewport - The figure.
  * @csspart window - The window that holds the content.
  * @csspart caption - The caption.
@@ -118,6 +119,7 @@ export class SfViewport extends LitElement {
         <div part="window" class="sf-viewport__window">
           <slot></slot>
           ${this.grid ? html`<div class="sf-viewport__grid" aria-hidden="true"></div>` : nothing}
+          <div class="sf-callout-layer"><slot name="overlay"></slot></div>
         </div>
       </div>
       <figcaption part="caption" class="sf-viewport__caption"><slot name="caption"></slot></figcaption>

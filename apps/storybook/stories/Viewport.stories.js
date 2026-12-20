@@ -24,3 +24,15 @@ export const Grid = {
     <span slot="caption">Survey log · Grid reference</span>
   </sf-viewport>`,
 };
+
+/** Labels joined to points on the picture by leader lines. */
+export const Callouts = {
+  render: () => html`<sf-viewport style="max-inline-size:36rem">
+    ${wireframe()}
+    <sf-callout slot="overlay" x="62" y="36" tone="alert">Section 342</sf-callout>
+    <sf-callout slot="overlay" x="30" y="40" side="start">Outer ring</sf-callout>
+    <sf-callout slot="overlay" x="50" y="50" below tone="primary">Core</sf-callout>
+    <sf-callout slot="overlay" x="38" y="70" side="start" below tone="secondary">Rib 12</sf-callout>
+    <span slot="caption">Field geometry</span>
+  </sf-viewport>`,
+};

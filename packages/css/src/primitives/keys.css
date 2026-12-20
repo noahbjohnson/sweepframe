@@ -1,0 +1,36 @@
+/*
+ * A numbered key column: a list of pills, each with a large number beside it, for menus
+ * and option lists. Use on a list; each item holds a .sf-keys__number and a pill.
+ */
+@layer sf.primitives {
+  .sf-keys {
+    display: grid;
+    grid-template-columns: max-content minmax(0, max-content);
+    gap: var(--sf-segment-gap) var(--sf-space-3);
+    align-items: center;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .sf-keys > li {
+    display: grid;
+    grid-column: 1 / -1;
+    grid-template-columns: subgrid;
+    align-items: center;
+  }
+
+  .sf-keys__number {
+    color: var(--sf-color-secondary);
+    font-size: calc(var(--sf-control-height) * 1.15);
+    font-variant-numeric: tabular-nums;
+    letter-spacing: var(--sf-font-tracking);
+    line-height: 1;
+    text-align: end;
+  }
+
+  .sf-keys .sf-pill,
+  .sf-keys sf-button {
+    min-inline-size: calc(var(--sf-control-height) * 5);
+  }
+}

@@ -1,0 +1,62 @@
+/*
+ * A wall display: several panels side by side under one shared bar and over another,
+ * like a large status board. Panels wrap onto more rows when there is no room.
+ *
+ * Markup: .sf-wall > .sf-wall__bar + .sf-wall__panels (> .sf-wall__panel ...) + .sf-wall__bar.
+ */
+@layer sf.layout {
+  .sf-wall {
+    display: grid;
+    gap: calc(var(--sf-segment-gap) * 2);
+  }
+
+  .sf-wall__bar {
+    display: flex;
+    gap: var(--sf-segment-gap);
+    block-size: var(--sf-bar-thickness);
+  }
+
+  .sf-wall__bar > * {
+    flex: 1 1 0;
+    background: var(--sf-color-primary);
+  }
+
+  .sf-wall__bar > :first-child {
+    border-start-start-radius: var(--sf-shape-pill-radius);
+    border-end-start-radius: var(--sf-shape-pill-radius);
+  }
+
+  .sf-wall__bar > :last-child {
+    border-start-end-radius: var(--sf-shape-pill-radius);
+    border-end-end-radius: var(--sf-shape-pill-radius);
+  }
+
+  .sf-wall__panels {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(16rem, 100%), 1fr));
+    gap: var(--sf-space-6);
+    align-items: start;
+  }
+
+  /* Each panel: a rule in a role color down its start edge, a heading, and its content. */
+  .sf-wall__panel {
+    --sf-wall-color: var(--sf-color-secondary);
+
+    display: grid;
+    gap: var(--sf-space-3);
+    align-content: start;
+    min-inline-size: 0;
+    padding-inline-start: var(--sf-space-4);
+    border-inline-start: calc(var(--sf-bar-thickness) * 0.6) solid var(--sf-wall-color);
+  }
+
+  .sf-wall__heading {
+    margin: 0;
+    color: var(--sf-wall-color);
+    font-size: var(--sf-font-size-lg);
+    font-weight: inherit;
+    letter-spacing: var(--sf-font-tracking);
+    line-height: 1.1;
+    text-transform: uppercase;
+  }
+}

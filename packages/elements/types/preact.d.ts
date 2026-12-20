@@ -6,6 +6,7 @@ import type {
   SfBar,
   SfButton,
   SfButtonGroup,
+  SfCallout,
   SfDataCascade,
   SfDpad,
   SfElbow,
@@ -44,6 +45,13 @@ declare global {
         orientation?: SfButtonGroup['orientation'];
         label?: SfButtonGroup['label'];
       };
+      'sf-callout': preact.HTMLAttributes<SfCallout> & {
+        x?: SfCallout['x'];
+        y?: SfCallout['y'];
+        side?: SfCallout['side'];
+        below?: SfCallout['below'];
+        tone?: SfCallout['tone'];
+      };
       'sf-data-cascade': preact.HTMLAttributes<SfDataCascade> & {
         columns?: SfDataCascade['columns'];
         rows?: SfDataCascade['rows'];
@@ -78,6 +86,9 @@ declare global {
         'nav-label'?: SfFrame['navLabel'];
         landmarks?: SfFrame['landmarks'];
         fill?: SfFrame['fill'];
+        split?: SfFrame['split'];
+        upperLabel?: SfFrame['upperLabel'];
+        'upper-label'?: SfFrame['upperLabel'];
       };
       'sf-meter': preact.HTMLAttributes<SfMeter> & {
         label?: SfMeter['label'];

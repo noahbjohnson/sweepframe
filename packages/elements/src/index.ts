@@ -6,6 +6,7 @@ export { SfAlert } from './sf-alert.js';
 export { SfBar } from './sf-bar.js';
 export { SfButton } from './sf-button.js';
 export { SfButtonGroup } from './sf-button-group.js';
+export { SfCallout } from './sf-callout.js';
 export { SfDataCascade } from './sf-data-cascade.js';
 export { SfDpad } from './sf-dpad.js';
 export { SfElbow } from './sf-elbow.js';

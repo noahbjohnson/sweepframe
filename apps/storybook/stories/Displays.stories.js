@@ -156,3 +156,114 @@ export const Splash = {
     <sf-bar cap="both" tone="tertiary"></sf-bar>
   </div>`,
 };
+
+/** The two-region frame: a summary above, the work below, and the status strip beneath. */
+export const TwoRegion = {
+  render: () => html`<div style="max-inline-size:1000px;display:grid;gap:1.5rem">
+    <sf-frame split style="min-block-size:34rem">
+      <h1 slot="title">Archive 40274</h1>
+      <span slot="upper-nav" class="sf-block sf-role-secondary">03-141</span>
+      <span slot="upper-nav" class="sf-block sf-role-tertiary">04-107</span>
+      <div slot="upper" style="display:flex;gap:2rem;align-items:flex-start;justify-content:space-between">
+        <sf-data-cascade columns="8" rows="3" seed="40274"></sf-data-cascade>
+        <dl class="sf-fields">
+          <dt>Source</dt><dd>Survey team</dd>
+          <dt>Entries</dt><dd>16</dd>
+        </dl>
+      </div>
+      <a slot="nav" class="sf-block sf-role-primary" href="#scan" aria-current="page">Scan</a>
+      <a slot="nav" class="sf-block sf-role-tertiary" href="#logs">Logs</a>
+      <span slot="nav" class="sf-block sf-frame__spacer sf-role-muted" aria-hidden="true"></span>
+      <div style="display:grid;gap:1rem">
+        <sf-viewport style="max-inline-size:32rem;--sf-viewport-ratio:16 / 8">
+          ${wireframe('Placeholder: field drawing')}
+          <sf-callout slot="overlay" x="62" y="38" tone="alert">Section 342</sf-callout>
+          <sf-callout slot="overlay" x="36" y="64" side="start" below>Core</sf-callout>
+        </sf-viewport>
+        <p class="sf-status sf-status--alert sf-status--end" role="status">Integrity below limit</p>
+      </div>
+    </sf-frame>
+    <div class="sf-strip-stack">
+      <div class="sf-strip">
+        <span class="sf-strip__block sf-role-accent">RG 137</span>
+        <span class="sf-strip__block sf-role-accent">HE 214</span>
+        <span class="sf-strip__block sf-role-caution">AN 805</span>
+        <span class="sf-strip__block sf-strip__block--narrow sf-role-caution" aria-hidden="true"></span>
+        <span class="sf-strip__value">00</span>
+        <span class="sf-strip__value">30040</span>
+        <span class="sf-strip__block sf-role-accent">CA 115</span>
+      </div>
+      <div class="sf-strip">
+        <span class="sf-strip__block sf-strip__block--wide sf-role-tertiary">RI 715</span>
+        <span class="sf-strip__block sf-strip__block--narrow sf-role-tertiary" aria-hidden="true"></span>
+        <span class="sf-strip__value">80</span>
+        <span class="sf-strip__value">8692015</span>
+        <span class="sf-strip__block sf-role-caution">RB 114</span>
+        <span class="sf-strip__block sf-strip__block--cap sf-role-tertiary" aria-hidden="true"></span>
+      </div>
+    </div>
+  </div>`,
+};
+
+/** A numbered key column beside the list it selects from. */
+export const Menu = {
+  render: () => html`<sf-frame style="min-block-size:30rem;max-inline-size:1000px">
+    <h1 slot="title">Mission files</h1>
+    ${nav([['Files', 'sf-role-tertiary', true], null])}
+    <div style="display:grid;grid-template-columns:auto minmax(0,1fr);gap:3rem;align-items:start">
+      <ol class="sf-keys">
+        <li><span class="sf-keys__number">51</span><sf-button tone="secondary">Orders</sf-button></li>
+        <li><span class="sf-keys__number">47</span><sf-button tone="tertiary">Charts</sf-button></li>
+        <li><span class="sf-keys__number">88</span><sf-button tone="secondary">Crew</sf-button></li>
+        <li><span class="sf-keys__number">3</span><sf-button tone="primary">Logs</sf-button></li>
+        <li><span class="sf-keys__number">20</span><sf-button tone="tertiary">Stores</sf-button></li>
+      </ol>
+      <table class="sf-table">
+        <caption>Orders</caption>
+        <tbody>
+          <tr><td>Survey the northern ridge</td><td>Open</td></tr>
+          <tr aria-current="true"><td>Map the relay network</td><td>Current</td></tr>
+          <tr><td>Recover buoy 4</td><td>Filed</td></tr>
+          <tr class="sf-table__row--alert"><td>Report on the hazard</td><td>Overdue</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </sf-frame>`,
+};
+
+/** A wall display: several panels side by side between two shared bars. */
+export const Wall = {
+  render: () => html`<div class="sf-wall" style="padding:1.5rem;max-inline-size:1060px">
+    <div class="sf-wall__bar" aria-hidden="true"><span></span><span class="sf-role-secondary" style="flex:3"></span><span class="sf-role-tertiary"></span></div>
+    <div class="sf-wall__panels">
+      <section class="sf-wall__panel">
+        <h2 class="sf-wall__heading">Power</h2>
+        <div class="sf-meter-group" style="--sf-meter-group-label-size:4rem">
+          <sf-meter label="Main" value="88"></sf-meter>
+          <sf-meter label="Reserve" value="64" tone="secondary"></sf-meter>
+          <sf-meter label="Aux" value="12" tone="alert"></sf-meter>
+        </div>
+      </section>
+      <section class="sf-wall__panel" style="--sf-wall-color:var(--sf-color-tertiary)">
+        <h2 class="sf-wall__heading">Sections</h2>
+        <table class="sf-table">
+          <tbody>
+            <tr><td>Forward</td><td>Nominal</td></tr>
+            <tr aria-current="true"><td>Midship</td><td>Checking</td></tr>
+            <tr class="sf-table__row--alert"><td>Aft</td><td>Fault</td></tr>
+            <tr><td>Lower</td><td>Nominal</td></tr>
+          </tbody>
+        </table>
+      </section>
+      <section class="sf-wall__panel" style="--sf-wall-color:var(--sf-color-accent)">
+        <h2 class="sf-wall__heading">Readings</h2>
+        <div style="display:flex;gap:1.5rem">
+          <sf-readout value="47" label="Systems"></sf-readout>
+          <sf-readout value="12" label="Sensors"></sf-readout>
+        </div>
+        <sf-data-cascade columns="5" rows="3" seed="12"></sf-data-cascade>
+      </section>
+    </div>
+    <div class="sf-wall__bar" aria-hidden="true"><span class="sf-role-tertiary"></span><span class="sf-role-secondary" style="flex:3"></span><span></span></div>
+  </div>`,
+};

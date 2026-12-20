@@ -117,6 +117,10 @@
     "./sf-quad.js": {
       "types": "./dist/sf-quad.d.ts",
       "default": "./dist/sf-quad.js"
+    },
+    "./sf-callout.js": {
+      "types": "./dist/sf-callout.d.ts",
+      "default": "./dist/sf-callout.js"
     }
   },
   "scripts": {
