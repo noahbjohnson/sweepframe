@@ -153,3 +153,196 @@ body {
 .docs-framework-tabs {
   margin-block: 1rem;
 }
+
+/* Site-wide display settings: theme, frame and density for every demo on the page. */
+.docs-settings {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--sf-space-2) var(--sf-space-4);
+  justify-content: flex-end;
+  margin-block-end: var(--sf-space-6);
+  color: var(--sf-color-neutral);
+  font-size: var(--sf-font-size-sm);
+  letter-spacing: var(--sf-font-tracking);
+  text-transform: uppercase;
+}
+
+.docs-settings label {
+  display: flex;
+  gap: var(--sf-space-2);
+  align-items: center;
+}
+
+.docs-settings select {
+  min-block-size: 24px;
+  padding: 0 var(--sf-space-2);
+  border: 1px solid var(--sf-color-secondary);
+  border-radius: var(--sf-shape-pill-radius);
+  background: var(--sf-color-surface);
+  color: var(--sf-color-neutral);
+  font: inherit;
+  letter-spacing: inherit;
+  text-transform: inherit;
+}
+
+.docs-settings select:focus-visible {
+  outline: 2px solid var(--sf-color-focus);
+  outline-offset: 2px;
+}
+
+.docs-lead,
+.docs-note,
+.docs-meta {
+  max-inline-size: 46rem;
+  font-family: system-ui, sans-serif;
+  line-height: 1.5;
+}
+
+.docs-lead {
+  font-size: 1.1rem;
+}
+
+.docs-meta a:not([class]),
+.docs-tile a:not([class]) {
+  color: var(--sf-color-secondary);
+}
+
+.docs-meta code,
+.docs-tile code,
+.docs-table code {
+  color: var(--sf-color-tertiary);
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.9em;
+}
+
+.docs-heading {
+  margin-block: 2.5rem 0.75rem;
+  color: var(--sf-color-primary);
+  font-size: 1.6rem;
+  font-weight: inherit;
+  letter-spacing: var(--sf-font-tracking);
+  text-transform: uppercase;
+}
+
+/* A stage: where a demo runs. */
+.docs-stage {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--sf-space-4);
+  align-items: flex-start;
+  padding: var(--sf-space-6);
+  border: 1px solid color-mix(in srgb, var(--sf-color-on-surface) 25%, var(--sf-color-surface));
+}
+
+/* Things that should fill the stage's width, not sit side by side. */
+.docs-stage > :is(sf-frame, sf-quad, sf-viewport, sf-plot, sf-bar, sf-alert, sf-tabs, .sf-meter-group, .sf-wall, .sf-strip-stack, .sf-root) {
+  flex: 1 1 100%;
+  min-inline-size: 0;
+}
+
+.docs-stage > sf-viewport {
+  flex-basis: 18rem;
+  max-inline-size: 30rem;
+}
+
+.docs-stage--layout {
+  display: grid;
+  gap: var(--sf-space-6);
+  max-inline-size: 64rem;
+}
+
+.docs-stage--tile {
+  max-block-size: 14rem;
+  overflow: hidden;
+  padding: var(--sf-space-4);
+}
+
+.docs-gallery {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(22rem, 100%), 1fr));
+  gap: var(--sf-space-6);
+}
+
+.docs-tile {
+  display: grid;
+  gap: var(--sf-space-2);
+  align-content: start;
+  min-inline-size: 0;
+}
+
+.docs-tile h3 {
+  margin: 0;
+  font-size: 1.1rem;
+  font-weight: inherit;
+}
+
+.docs-tile p {
+  margin: 0;
+  font-family: system-ui, sans-serif;
+  line-height: 1.4;
+}
+
+.docs-demo pre,
+.docs-code pre {
+  overflow-x: auto;
+  max-inline-size: 64rem;
+  margin-block: var(--sf-space-3) 0;
+  padding: 1rem;
+  border-inline-start: 0.5rem solid var(--sf-color-tertiary);
+  background: color-mix(in srgb, var(--sf-color-on-surface) 8%, var(--sf-color-surface));
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.85rem;
+}
+
+.docs-code summary {
+  margin-block-start: var(--sf-space-3);
+  color: var(--sf-color-secondary);
+  cursor: pointer;
+  letter-spacing: var(--sf-font-tracking);
+  text-transform: uppercase;
+}
+
+.docs-api h3 {
+  margin-block: 1.5rem 0.5rem;
+  color: var(--sf-color-secondary);
+  font-size: 1.15rem;
+  font-weight: inherit;
+  letter-spacing: var(--sf-font-tracking);
+  text-transform: uppercase;
+}
+
+.docs-table-scroll {
+  overflow-x: auto;
+  max-inline-size: 64rem;
+}
+
+.docs-table {
+  inline-size: 100%;
+  border-collapse: collapse;
+  font-family: system-ui, sans-serif;
+  font-size: 0.95rem;
+  line-height: 1.4;
+}
+
+.docs-table :is(th, td) {
+  padding: 0.4rem 1rem 0.4rem 0;
+  border-block-end: 1px solid color-mix(in srgb, var(--sf-color-on-surface) 25%, var(--sf-color-surface));
+  font-weight: inherit;
+  text-align: start;
+  vertical-align: top;
+}
+
+.docs-table thead th {
+  color: var(--sf-color-secondary);
+}
+
+.docs-pager {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--sf-segment-gap);
+  margin-block: 3rem 1rem;
+}
+
+.docs-layout {
+  scroll-margin-block-start: 1rem;
+}

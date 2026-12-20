@@ -131,8 +131,12 @@ export class SfPlotPoint extends LitElement {
     `,
   ];
 
+  /** Horizontal position, in the plot's x range. */
+
   declare x: number;
+  /** Vertical position, in the plot's y range. */
   declare y: number;
+  /** The color of the marker and label. */
   declare tone: (typeof tones)[number];
   /** `circle` (default), `square`, `diamond`, `triangle` or `ring`. */
   declare marker: (typeof markers)[number];

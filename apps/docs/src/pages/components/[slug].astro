@@ -1,0 +1,78 @@
+---
+import Api from '../../components/Api.astro';
+import { entries } from '../../data/components';
+import { api } from '../../data/manifest';
+import Site from '../../layouts/Site.astro';
+
+export function getStaticPaths() {
+  return entries.map((entry) => ({ params: { slug: entry.slug }, props: { entry } }));
+}
+
+const { entry } = Astro.props;
+const tags = entry.kind === 'element' ? [entry.name, ...(entry.also ?? [])] : [];
+const apis = tags.map((tag) => api(tag)).filter((found) => found !== undefined);
+const index = entries.indexOf(entry);
+const previous = entries[index - 1];
+const next = entries[index + 1];
+const label = (e: typeof entry) => (e.kind === 'element' ? `<${e.name}>` : e.name);
+---
+
+<Site title={label(entry)} current="components" wide description={entry.summary}>
+  <p class="docs-lead">{entry.summary}</p>
+  {
+    entry.kind === 'element' && (
+      <p class="docs-meta">
+        In React: <code>{apis[0]?.className}</code> from <code>@sweepframe/react</code>.
+        <a href={`/storybook/?path=/story/${entry.story}`}>Every state in Storybook</a>
+      </p>
+    )
+  }
+  {
+    entry.kind === 'class' && (
+      <p class="docs-meta">
+        Plain CSS from <code>@sweepframe/css</code>; no JavaScript needed.
+        <a href={`/storybook/?path=/story/${entry.story}`}>See it in Storybook</a>
+      </p>
+    )
+  }
+
+  {
+    entry.demos.map((demo) => (
+      <section class="docs-demo">
+        <h2 class="docs-heading">{demo.title}</h2>
+        {demo.note && <p class="docs-note">{demo.note}</p>}
+        <div class="docs-stage" set:html={demo.html} />
+        <pre tabindex="0"><code>{demo.code ?? demo.html}</code></pre>
+      </section>
+    ))
+  }
+
+  {
+    apis.map((found) => (
+      <section>
+        <h2 class="docs-heading">
+          Reference{apis.length > 1 ? `: ${found.tag}` : ''}
+        </h2>
+        <Api api={found} />
+      </section>
+    ))
+  }
+
+  <nav class="docs-pager" aria-label="Components">
+    {
+      previous && (
+        <a class="sf-pill sf-role-tertiary" href={`/components/${previous.slug}/`}>
+          Previous: {label(previous)}
+        </a>
+      )
+    }
+    <a class="sf-pill sf-role-secondary" href="/components/">All components</a>
+    {
+      next && (
+        <a class="sf-pill sf-role-primary" href={`/components/${next.slug}/`}>
+          Next: {label(next)}
+        </a>
+      )
+    }
+  </nav>
+</Site>

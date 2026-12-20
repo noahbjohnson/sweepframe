@@ -1,0 +1,51 @@
+---
+import { layouts } from '../data/layouts';
+import Site from '../layouts/Site.astro';
+---
+
+<Site
+  title="Layouts"
+  current="layouts"
+  wide
+  description="Full Sweepframe layouts running live: consoles, records, logs, charts and wall displays."
+>
+  <p class="docs-lead">
+    Whole displays built from the components, running live. They follow the theme, frame and
+    density set at the top of the page. Every picture is a generated placeholder.
+  </p>
+  <nav class="docs-subnav" aria-label="Layouts">
+    {layouts.map((layout) => <a class="sf-pill sf-role-tertiary" href={`#${layout.slug}`}>{layout.title}</a>)}
+  </nav>
+  {
+    layouts.map((layout) => (
+      <section class="docs-layout" id={layout.slug} aria-labelledby={`${layout.slug}-title`}>
+        <h2 class="docs-heading" id={`${layout.slug}-title`}>
+          {layout.title}
+        </h2>
+        <p class="docs-note">{layout.summary}</p>
+        <div class="docs-stage docs-stage--layout" set:html={layout.html} />
+        <details class="docs-code">
+          <summary>Show the code</summary>
+          <pre tabindex="0"><code>{layout.html.replace(/<svg[\s\S]*?<\/svg>/g, '<img src="/picture.jpg" alt="..." />')}</code></pre>
+        </details>
+      </section>
+    ))
+  }
+  <script>
+    // The chart layout: the pad moves the craft and the readout follows.
+    const pad = document.getElementById('showcase-dpad');
+    const craft = document.getElementById('showcase-craft') as (HTMLElement & { x: number; y: number }) | null;
+    const position = document.getElementById('showcase-position') as (HTMLElement & { value: string }) | null;
+    pad?.addEventListener('sf-move', (event) => {
+      if (!craft || !position) return;
+      const direction = (event as CustomEvent<{ direction: string }>).detail.direction;
+      const step: Record<string, [number, number]> = { up: [0, 5], down: [0, -5], left: [-5, 0], right: [5, 0] };
+      if (direction === 'center') [craft.x, craft.y] = [50, 50];
+      else {
+        craft.x = Math.min(95, Math.max(5, craft.x + step[direction][0]));
+        craft.y = Math.min(95, Math.max(5, craft.y + step[direction][1]));
+      }
+      position.value = `${craft.x} ${craft.y}`;
+    });
+  </script>
+</Site>

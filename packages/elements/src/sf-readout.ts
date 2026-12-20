@@ -35,12 +35,16 @@ export class SfReadout extends LitElement {
     `,
   ];
 
+  /** The value to show. */
+
   declare value: string;
+  /** A caption under the figures. */
   declare label: string;
   /** Minimum number of digits; shorter integers are zero padded. */
   declare digits: number;
   /** Count numeric changes up or down instead of jumping. */
   declare countUp: boolean;
+  /** Announce new values to screen readers. */
   declare live: boolean;
   declare shown: string;
 

@@ -1,27 +1,28 @@
+import { readdirSync, readFileSync } from 'node:fs';
 import AxeBuilder from '@axe-core/playwright';
 import { expect, test } from '@playwright/test';
 
 // The docs site at sweepframe.dev: every page screenshotted and checked with axe.
 const docs = 'http://localhost:4175';
-const pages = [
-  '',
-  'guide/',
-  'guide/controls/',
-  'guide/displays/',
-  'guide/alerts/',
-  'guide/styling/',
-  'guide/frameworks/',
-  'themes/',
-  'elements/',
-  'about/',
-];
+// Every built page, found on disk, so a new page is tested without being listed here.
+const dist = 'apps/docs/dist';
+const pages = (readdirSync(dist, { recursive: true }) as string[])
+  .filter((file) => file.endsWith('index.html'))
+  .map((file) => file.replace(/\\/g, '/').replace(/index\.html$/, ''))
+  // A redirect page has nothing to test.
+  .filter(
+    (path) => !readFileSync(`${dist}/${path}index.html`, 'utf8').includes('http-equiv="refresh"'),
+  )
+  .sort();
 
 for (const path of pages) {
-  const name = path.replace(/\/$/, '').replace('/', '-') || 'home';
+  const name = path.replace(/\/$/, '').replaceAll('/', '-') || 'home';
   test(`docs ${name}`, async ({ page }) => {
     await page.setViewportSize({ width: 1280, height: 900 });
+    // Reduced motion holds the cascades and counting readouts still for the screenshot.
+    await page.emulateMedia({ reducedMotion: 'reduce' });
     await page.goto(`${docs}/${path}`);
-    await page.locator('sf-frame:defined').waitFor();
+    await page.locator('sf-frame:defined').first().waitFor();
     await page.evaluate(() => document.fonts.ready);
     await expect(page).toHaveScreenshot(`docs-${name}.png`, { fullPage: true });
     const results = await new AxeBuilder({ page })
@@ -35,4 +36,45 @@ test('the current page is marked in the navigation', async ({ page }) => {
   await page.goto(`${docs}/themes/`);
   await expect(page.getByRole('link', { name: 'Themes' })).toHaveAttribute('aria-current', 'page');
   await expect(page.locator('[aria-current]')).toHaveCount(1);
+});
+
+test('the display settings change every demo and are remembered', async ({ page }) => {
+  await page.goto(`${docs}/components/button/`);
+  await page.locator('sf-button:defined').first().waitFor();
+  const primary = () =>
+    page.evaluate(() =>
+      getComputedStyle(document.body).getPropertyValue('--sf-color-primary').trim(),
+    );
+  const before = await primary();
+  await page.getByLabel('Theme').selectOption('emissary');
+  await page.getByLabel('Density').selectOption('comfortable');
+  expect(await primary()).not.toBe(before);
+  await expect(page.locator('html')).toHaveAttribute('data-sf-density', 'comfortable');
+  // The choice carries to the next page.
+  await page.goto(`${docs}/layouts/`);
+  await expect(page.locator('html')).toHaveAttribute('data-sf-theme', 'emissary');
+  await expect(page.getByLabel('Theme')).toHaveValue('emissary');
+});
+
+test('a component page lists its reference from the manifest', async ({ page }) => {
+  await page.goto(`${docs}/components/tabs/`);
+  await expect(page.getByRole('heading', { name: 'Reference: sf-tabs' })).toBeVisible();
+  await expect(page.getByRole('rowheader', { name: 'orientation' })).toBeVisible();
+  await expect(page.getByRole('rowheader', { name: 'sf-change' })).toBeVisible();
+});
+
+test('the chart layout steers with the direction pad', async ({ page }) => {
+  await page.goto(`${docs}/layouts/`);
+  await page.locator('sf-dpad:defined').waitFor();
+  await page
+    .getByRole('group', { name: 'Steer the craft' })
+    .getByRole('button', { name: 'Right' })
+    .click();
+  await expect
+    .poll(() =>
+      page
+        .locator('#showcase-position')
+        .evaluate((el: HTMLElement & { value: string }) => el.value),
+    )
+    .toBe('55 50');
 });

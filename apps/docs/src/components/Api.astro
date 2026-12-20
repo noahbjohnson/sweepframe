@@ -1,0 +1,54 @@
+---
+import type { Api } from '../data/manifest';
+
+interface Props {
+  api: Api;
+}
+
+const { api } = Astro.props;
+const tables = [
+  {
+    title: 'Attributes',
+    rows: api.attributes,
+    columns: ['Attribute', 'Type', 'Default', 'What it does'],
+  },
+  { title: 'Slots', rows: api.slots, columns: ['Slot', 'What goes in it'] },
+  { title: 'Events', rows: api.events, columns: ['Event', 'When it fires'] },
+  { title: 'CSS custom properties', rows: api.properties, columns: ['Property', 'What it sets'] },
+  { title: 'Parts', rows: api.parts, columns: ['Part', 'What it is'] },
+].filter((table) => table.rows.length > 0);
+const code = (text?: string) => (text ?? '').replace(/^'|'$/g, '');
+---
+
+{
+  tables.map((table) => (
+    <section class="docs-api">
+      <h3>{table.title}</h3>
+      <div class="docs-table-scroll" tabindex="0" role="region" aria-label={`${api.tag} ${table.title}`}>
+        <table class="docs-table">
+          <thead>
+            <tr>{table.columns.map((column) => <th scope="col">{column}</th>)}</tr>
+          </thead>
+          <tbody>
+            {table.rows.map((row) => (
+              <tr>
+                <th scope="row">
+                  <code>{row.name || '(default)'}</code>
+                </th>
+                {table.title === 'Attributes' && (
+                  <>
+                    <td>
+                      <code>{(row.type?.text ?? '').replace(' | undefined', '')}</code>
+                    </td>
+                    <td>{row.default ? <code>{code(row.default)}</code> : ''}</td>
+                  </>
+                )}
+                <td>{row.description ?? ''}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </section>
+  ))
+}

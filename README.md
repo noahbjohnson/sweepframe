@@ -43,7 +43,7 @@ Three independent settings work on any element, and nest:
 - `data-sf-frame` sets the geometry: `standard` (the default) or `narrow`.
 - `data-sf-density` sets how tightly controls and content are packed: `compact`, `standard` (the default) or `comfortable`.
 
-For React there is `@sweepframe/react`, with typed components for every element. Vue, Svelte, Solid and Preact use the tags directly, with type declarations at `@sweepframe/elements/vue`, `/svelte`, `/solid` and `/preact`. Angular works with `CUSTOM_ELEMENTS_SCHEMA`. See the [guide](https://sweepframe.dev/guide/frameworks/).
+For React there is `@sweepframe/react`, with typed components for every element. Vue, Svelte, Solid and Preact use the tags directly, with type declarations at `@sweepframe/elements/vue`, `/svelte`, `/solid` and `/preact`. Angular works with `CUSTOM_ELEMENTS_SCHEMA`. See the [guide](https://sweepframe.dev/guide/frameworks/). Every component runs live at [sweepframe.dev/components](https://sweepframe.dev/components/), and full layouts at [sweepframe.dev/layouts](https://sweepframe.dev/layouts/).
 
 The typeface is Antonio, which you load yourself, for example from `@fontsource/antonio`. Every element is documented in the [Storybook workbench](https://sweepframe.dev/storybook/).
 

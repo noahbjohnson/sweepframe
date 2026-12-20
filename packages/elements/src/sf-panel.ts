@@ -82,8 +82,12 @@ export class SfPanel extends LitElement {
     `,
   ];
 
+  /** The heading shown at the top of the bracket. */
+
   declare heading: string;
+  /** Make the heading a button that shows and hides the body. */
   declare collapsible: boolean;
+  /** Whether a collapsible panel is closed. */
   declare collapsed: boolean;
 
   private readonly ids = { heading: `sf-panel-heading-${++uid}`, body: `sf-panel-body-${uid}` };

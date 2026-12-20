@@ -49,6 +49,8 @@ export class SfTab extends LitElement {
     `,
   ];
 
+  /** Index of the selected tab. On a tab: whether it is the selected one. */
+
   declare selected: boolean;
 
   constructor() {
@@ -157,8 +159,12 @@ export class SfTabs extends LitElement {
     }
   `;
 
+  /** Index of the selected tab. On a tab: whether it is the selected one. */
+
   declare selected: number;
+  /** `vertical` (default) or `horizontal`. */
   declare orientation: 'vertical' | 'horizontal';
+  /** Accessible name of the tab list. */
   declare label: string;
 
   constructor() {

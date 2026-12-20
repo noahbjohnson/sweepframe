@@ -122,8 +122,12 @@ export class SfFrame extends LitElement {
     `,
   ];
 
+  /** The frame geometry for this frame: `standard` or `narrow`. Unset, it follows `data-sf-frame`. */
+
   declare frame: 'standard' | 'narrow' | undefined;
+  /** Accessible name of the side arm navigation. */
   declare navLabel: string;
+  /** Make the header a banner landmark and the content the main landmark. Use it when the frame is the page layout. */
   declare landmarks: boolean;
   /**
    * Fill the height of the host and scroll the content inside, so the bars and the side arm

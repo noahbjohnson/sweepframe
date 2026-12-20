@@ -41,6 +41,7 @@ export class SfElbow extends LitElement {
 
   /** Which corner the sweep sits in, in logical terms. */
   declare orientation: (typeof orientations)[number];
+  /** The role color of the elbow. */
   declare tone: (typeof tones)[number];
 
   constructor() {

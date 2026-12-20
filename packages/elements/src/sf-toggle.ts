@@ -72,12 +72,20 @@ export class SfToggle extends LitElement {
     `,
   ];
 
+  /** Whether the switch is on. */
+
   declare checked: boolean;
+  /** Disables the switch. */
   declare disabled: boolean;
+  /** The name sent with a form. */
   declare name: string;
+  /** The value sent with a form when on. Defaults to `on`. */
   declare value: string;
+  /** The role color of the switch. */
   declare tone: (typeof tones)[number];
+  /** The word shown when on. Defaults to "On". */
   declare onLabel: string;
+  /** The word shown when off. Defaults to "Off". */
   declare offLabel: string;
 
   private readonly internals: ElementInternals;

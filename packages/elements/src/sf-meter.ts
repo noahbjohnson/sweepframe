@@ -43,13 +43,17 @@ export class SfMeter extends LitElement {
 
   /** What is measured. Shown beside the bar and used as the accessible name. */
   declare label: string;
+  /** The current value. */
   declare value: number;
+  /** The value at the start of the track. */
   declare min: number;
+  /** The value at the end of the track. */
   declare max: number;
   /** The value as it should be shown and read, such as "72%". Defaults to the number. */
   declare valueText: string;
   /** Number of divisions ruled on the track. */
   declare ticks: number;
+  /** The color of the bar and the value. */
   declare tone: (typeof tones)[number];
 
   constructor() {

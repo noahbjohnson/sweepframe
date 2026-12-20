@@ -48,6 +48,7 @@ export class SfCallout extends LitElement {
   declare side: 'end' | 'start';
   /** Send the leader and label below the point instead of above it. */
   declare below: boolean;
+  /** The color of the leader and label. */
   declare tone: (typeof tones)[number];
 
   constructor() {

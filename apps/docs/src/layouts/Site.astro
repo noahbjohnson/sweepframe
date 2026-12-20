@@ -7,7 +7,9 @@ import '../styles/site.css';
 interface Props {
   title: string;
   description?: string;
-  current: 'home' | 'guide' | 'themes' | 'elements' | 'about';
+  current: 'home' | 'guide' | 'components' | 'layouts' | 'themes' | 'about';
+  /** Let the content use the full width, for demos. Prose pages limit their own width. */
+  wide?: boolean;
 }
 
 const { title, description, current } = Astro.props;
@@ -15,9 +17,39 @@ const pageTitle = title === 'Sweepframe' ? title : `${title} | Sweepframe`;
 const nav = [
   { key: 'home', href: '/', label: 'Start', role: 'sf-role-tertiary' },
   { key: 'guide', href: '/guide/', label: 'Guide', role: 'sf-role-secondary' },
-  { key: 'themes', href: '/themes/', label: 'Themes', role: 'sf-role-accent' },
-  { key: 'elements', href: '/elements/', label: 'Elements', role: 'sf-role-tertiary' },
+  { key: 'components', href: '/components/', label: 'Components', role: 'sf-role-primary' },
+  { key: 'layouts', href: '/layouts/', label: 'Layouts', role: 'sf-role-accent' },
+  { key: 'themes', href: '/themes/', label: 'Themes', role: 'sf-role-tertiary' },
   { key: 'about', href: '/about/', label: 'Credits', role: 'sf-role-neutral' },
+];
+const themes = [
+  ['relics', 'Relics'],
+  ['haven', 'Haven'],
+  ['all-good-things', 'All Good Things'],
+  ['emissary', 'Emissary'],
+  ['tapestry', 'Tapestry'],
+  ['qpid', 'Qpid'],
+  ['bynar', 'Bynar'],
+];
+const settings = [
+  { key: 'theme', label: 'Theme', options: themes },
+  {
+    key: 'frame',
+    label: 'Frame',
+    options: [
+      ['standard', 'Standard'],
+      ['narrow', 'Narrow'],
+    ],
+  },
+  {
+    key: 'density',
+    label: 'Density',
+    options: [
+      ['standard', 'Standard'],
+      ['compact', 'Compact'],
+      ['comfortable', 'Comfortable'],
+    ],
+  },
 ];
 ---
 
@@ -33,6 +65,17 @@ const nav = [
         'A web UI library of CSS and web components inspired by the displays of Star Trek.'}
     />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <script is:inline>
+      // Apply the saved theme, frame and density before the first paint.
+      try {
+        for (const key of ['theme', 'frame', 'density']) {
+          const value = localStorage.getItem(`sweepframe-docs-${key}`);
+          if (value) document.documentElement.setAttribute(`data-sf-${key}`, value);
+        }
+      } catch {
+        // Storage can be unavailable; the defaults apply.
+      }
+    </script>
   </head>
   <body class="sf-root">
     <sf-frame class="docs-site-frame" fill>
@@ -55,13 +98,39 @@ const nav = [
       <a slot="nav" class="sf-block sf-role-tertiary" href="https://github.com/noahbjohnson/sweepframe"
         >Source</a
       >
-      <main>
+      <main class={Astro.props.wide ? 'docs-main docs-main--wide' : 'docs-main'}>
+        <form class="docs-settings" aria-label="Display settings for this site">
+          {
+            settings.map((setting) => (
+              <label>
+                <span>{setting.label}</span>
+                <select name={setting.key} data-setting={setting.key}>
+                  {setting.options.map(([value, text]) => <option value={value}>{text}</option>)}
+                </select>
+              </label>
+            ))
+          }
+        </form>
         <slot />
       </main>
     </sf-frame>
     <script>
       import { defineSweepframe } from '@sweepframe/elements';
       defineSweepframe();
+
+      // The display settings: set the attribute on the page and remember the choice.
+      for (const select of document.querySelectorAll<HTMLSelectElement>('[data-setting]')) {
+        const key = select.dataset.setting as string;
+        select.value = document.documentElement.getAttribute(`data-sf-${key}`) ?? select.value;
+        select.addEventListener('change', () => {
+          document.documentElement.setAttribute(`data-sf-${key}`, select.value);
+          try {
+            localStorage.setItem(`sweepframe-docs-${key}`, select.value);
+          } catch {
+            // Without storage the choice lasts for this page only.
+          }
+        });
+      }
     </script>
   </body>
 </html>

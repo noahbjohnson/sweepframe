@@ -57,12 +57,17 @@ export class SfDpad extends LitElement {
   declare label: string;
   /** Name of the center key. The center key is only shown when this is set. */
   declare centerLabel: string;
+  /** Accessible name of the up key. */
   declare upLabel: string;
+  /** Accessible name of the down key. */
   declare downLabel: string;
+  /** Accessible name of the left key. */
   declare leftLabel: string;
+  /** Accessible name of the right key. */
   declare rightLabel: string;
   /** Color of the disc. */
   declare tone: (typeof tones)[number];
+  /** Disables every key. */
   declare disabled: boolean;
   /** Keep firing while a key is held down. */
   declare repeat: boolean;

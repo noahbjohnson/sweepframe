@@ -58,10 +58,14 @@ export class SfButton extends LitElement {
     `,
   ];
 
+  /** The role color of the button. */
+
   declare tone: Tone;
   /** Which ends are round: `both` (default), `start`, `end` or `none` for a block. */
   declare cap: 'both' | 'start' | 'end' | 'none';
+  /** `button` (default), `submit` or `reset`, as on a native button. */
   declare type: 'button' | 'submit' | 'reset';
+  /** Disables the button. */
   declare disabled: boolean;
   /** Tab index for the inner button. Set by groups that manage a single tab stop. */
   declare focusIndex: number | undefined;

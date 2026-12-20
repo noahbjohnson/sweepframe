@@ -1,0 +1,39 @@
+---
+import { entries, groups } from '../../data/components';
+import Site from '../../layouts/Site.astro';
+---
+
+<Site
+  title="Components"
+  current="components"
+  wide
+  description="Every Sweepframe component, live: frames, controls, displays and classes."
+>
+  <p class="docs-lead">
+    Every piece of Sweepframe, running live. Change the theme, frame or density at the top of
+    the page and every demo follows. Open a component for its variants, its code and its
+    reference.
+  </p>
+  {
+    groups.map((group) => (
+      <section>
+        <h2 class="docs-heading">{group}</h2>
+        <div class="docs-gallery">
+          {entries
+            .filter((entry) => entry.group === group)
+            .map((entry) => (
+              <article class="docs-tile">
+                <h3>
+                  <a href={`/components/${entry.slug}/`}>
+                    <code>{entry.kind === 'element' ? `<${entry.name}>` : entry.name}</code>
+                  </a>
+                </h3>
+                <p>{entry.summary}</p>
+                <div class="docs-stage docs-stage--tile" set:html={entry.demos[0].html} />
+              </article>
+            ))}
+        </div>
+      </section>
+    ))
+  }
+</Site>
