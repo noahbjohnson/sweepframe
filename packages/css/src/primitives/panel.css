@@ -14,6 +14,7 @@
     --sf-panel-color: var(--sf-color-secondary);
 
     display: grid;
+
     /* At least as wide as the top rail needs: its lead-in, the heading and the cap. */
     grid-template-columns: var(--sf-panel-side) minmax(min-content, 1fr);
     grid-template-rows: var(--sf-panel-rail) var(--sf-panel-leg) auto var(--sf-panel-leg) var(--sf-panel-rail);
