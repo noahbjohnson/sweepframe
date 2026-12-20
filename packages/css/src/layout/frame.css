@@ -126,7 +126,12 @@
     min-block-size: 0;
   }
 
+  /*
+   * Positioned, so absolutely placed things inside (visually hidden text, for one) scroll
+   * with the content and cannot stretch the page behind the frame.
+   */
   .sf-frame--fill .sf-frame__content {
+    position: relative;
     min-block-size: 0;
     overflow: auto;
   }

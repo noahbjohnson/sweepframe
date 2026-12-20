@@ -78,3 +78,11 @@ test('the chart layout steers with the direction pad', async ({ page }) => {
     )
     .toBe('55 50');
 });
+
+test('a long page scrolls inside the frame and never behind it', async ({ page }) => {
+  await page.setViewportSize({ width: 1280, height: 900 });
+  await page.goto(`${docs}/layouts/`);
+  await page.locator('sf-dpad:defined').waitFor();
+  const heights = await page.evaluate(() => [document.documentElement.scrollHeight, innerHeight]);
+  expect(heights[0]).toBe(heights[1]);
+});
