@@ -578,3 +578,42 @@ test.describe('sf-callout', () => {
     }
   });
 });
+
+test.describe('sf-panel heading', () => {
+  test('starts clear of the inner curve, even on a panel only as wide as a narrow body', async ({
+    page,
+  }) => {
+    for (const density of ['standard', 'compact', 'comfortable']) {
+      await page.goto(
+        `http://localhost:4174/iframe.html?id=elements-sf-panel--narrow&viewMode=story&globals=density:${density}`,
+      );
+      await page.locator('sf-panel:defined').first().waitFor();
+      const clear = await page.evaluate(() =>
+        [...document.querySelectorAll('sf-panel')].map((panel) => {
+          const root = panel.shadowRoot as ShadowRoot;
+          const side = root.querySelector('.sf-panel__side') as HTMLElement;
+          const fillet = Number.parseFloat(getComputedStyle(side, '::before').inlineSize);
+          const title = root.querySelector('.sf-bar__title')?.getBoundingClientRect() as DOMRect;
+          return title.left - (side.getBoundingClientRect().right + fillet);
+        }),
+      );
+      expect(clear).toHaveLength(3);
+      // And no panel's rail spills past the panel's own edge.
+      const spill = await page.evaluate(() =>
+        [...document.querySelectorAll('sf-panel')].map((panel) => {
+          const root = panel.shadowRoot as ShadowRoot;
+          const cap = root
+            .querySelector('.sf-panel__rail--top .sf-bar__cap')
+            ?.getBoundingClientRect() as DOMRect;
+          return cap.right - panel.getBoundingClientRect().right;
+        }),
+      );
+      expect(Math.max(...spill), `${density}: rail past the panel edge`).toBeLessThanOrEqual(0.5);
+      // Plain, collapsible and collapsed: each heading starts past the curve.
+      expect(
+        Math.min(...clear),
+        `${density}: gap between the curve and the heading`,
+      ).toBeGreaterThan(0);
+    }
+  });
+});

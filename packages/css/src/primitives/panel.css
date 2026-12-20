@@ -14,7 +14,8 @@
     --sf-panel-color: var(--sf-color-secondary);
 
     display: grid;
-    grid-template-columns: var(--sf-panel-side) minmax(0, 1fr);
+    /* At least as wide as the top rail needs: its lead-in, the heading and the cap. */
+    grid-template-columns: var(--sf-panel-side) minmax(min-content, 1fr);
     grid-template-rows: var(--sf-panel-rail) var(--sf-panel-leg) auto var(--sf-panel-leg) var(--sf-panel-rail);
   }
 
@@ -64,6 +65,16 @@
   .sf-panel__rail > .sf-bar__segment,
   .sf-panel__rail > .sf-bar__cap {
     background: var(--sf-panel-color);
+  }
+
+  /*
+   * The rail always runs past the inner fillet before the heading starts. Without this, a
+   * panel that is only as wide as a narrow body shrinks the rail to nothing and the
+   * heading, which is taller than the rail, sits on top of the curve.
+   */
+  .sf-panel__rail > .sf-bar__segment:first-child {
+    flex-shrink: 0;
+    min-inline-size: calc(var(--sf-panel-inner) + var(--sf-segment-gap) * 2);
   }
 
   .sf-panel__rail > .sf-bar__title {
