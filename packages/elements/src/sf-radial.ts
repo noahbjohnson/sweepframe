@@ -57,6 +57,7 @@ export class SfRadial extends LitElement {
     size: { state: true },
     current: { state: true },
     center: { state: true },
+    travel: { state: true },
   };
 
   static override styles = [
@@ -114,7 +115,7 @@ export class SfRadial extends LitElement {
        * The outline is closed and has the key's color on both sides, so it reads as a
        * frame on the key and not as a gap between keys.
        */
-      .key .mark {
+      .mark {
         fill: none;
         stroke: var(--sf-color-surface);
         stroke-width: 2;
@@ -165,6 +166,18 @@ export class SfRadial extends LitElement {
         --sf-pill-justify: center;
       }
 
+      /* Press flash: a key brightens at once when pressed and settles after release. */
+      @media (prefers-reduced-motion: no-preference) {
+        .key--live .shape {
+          transition: filter 0.4s ease-out;
+        }
+
+        .key--live:active .shape {
+          filter: brightness(1.5);
+          transition-duration: 0s;
+        }
+      }
+
       @media (forced-colors: active) {
         .key .shape {
           fill: ButtonText;
@@ -174,7 +187,7 @@ export class SfRadial extends LitElement {
           fill: ButtonFace;
         }
 
-        .key .mark {
+        .mark {
           stroke: ButtonFace;
         }
 
@@ -202,6 +215,10 @@ export class SfRadial extends LitElement {
   declare size: number;
   declare current: number;
   declare center: number;
+  declare travel: Wedge | null;
+
+  private chosen: Wedge | null = null;
+  private frame: number | undefined;
 
   private gap = 4;
   private reach = 1;
@@ -218,6 +235,7 @@ export class SfRadial extends LitElement {
     this.size = 312;
     this.current = -1;
     this.center = 0;
+    this.travel = null;
   }
 
   override connectedCallback() {
@@ -247,6 +265,7 @@ export class SfRadial extends LitElement {
     this.resizes?.disconnect();
     this.centered?.disconnect();
     this.changes?.disconnect();
+    if (this.frame !== undefined) cancelAnimationFrame(this.frame);
   }
 
   private get hubShare() {
@@ -367,6 +386,39 @@ export class SfRadial extends LitElement {
     return Math.max((inner + outer) / 2, (area * Math.sin(half)) / half);
   }
 
+  /**
+   * When the choice moves from one key to another, the outline travels there: its angles
+   * and depth are eased from the old key's to the new one's, the short way round.
+   */
+  private follow(selected: Wedge | null) {
+    const from = this.chosen;
+    this.chosen = selected;
+    if (!from || !selected || from.source === selected.source) return;
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    if (this.frame !== undefined) cancelAnimationFrame(this.frame);
+    const turn = ((((selected.from - from.from) % 360) + 540) % 360) - 180;
+    const span = (wedge: Wedge) => wedge.to - wedge.from;
+    const began = performance.now();
+    const step = (now: number) => {
+      const t = Math.min(1, (now - began) / 320);
+      const eased = 1 - (1 - t) ** 3;
+      const mix = (a: number, b: number) => a + (b - a) * eased;
+      const start = from.from + turn * eased;
+      this.travel =
+        t < 1
+          ? {
+              ...selected,
+              from: start,
+              to: start + mix(span(from), span(selected)),
+              inner: mix(from.inner, selected.inner),
+              outer: mix(from.outer, selected.outer),
+            }
+          : null;
+      this.frame = t < 1 ? requestAnimationFrame(step) : undefined;
+    };
+    this.frame = requestAnimationFrame(step);
+  }
+
   private press(wedge: Wedge) {
     if (wedge.disabled || wedge.fixed) return;
     this.dispatchEvent(
@@ -448,6 +500,10 @@ export class SfRadial extends LitElement {
     const gap = Number.isFinite(computed) && computed > 0 ? computed : 4;
     this.gap = gap;
     const wedges = this.wedges();
+    const picked = wedges.filter((wedge) => wedge.selected);
+    const selected = picked.length === 1 ? (picked[0] ?? null) : null;
+    if (selected?.source !== this.chosen?.source) queueMicrotask(() => this.follow(selected));
+    else if (selected) this.chosen = selected;
     const live = wedges.filter((wedge) => !wedge.fixed);
     const stop = live[this.current] ? this.current : live.findIndex((wedge) => !wedge.disabled);
     return html`<svg
@@ -469,7 +525,7 @@ export class SfRadial extends LitElement {
             .filter(Boolean)
             .join(' ');
           const drawing = svg`<path class="shape" d=${this.shape(wedge, gap)}></path>
-            ${wedge.selected ? svg`<path class="mark" d=${this.mark(wedge, gap)}></path>` : nothing}
+            ${wedge.selected && !this.travel ? svg`<path class="mark" d=${this.mark(wedge, gap)}></path>` : nothing}
             ${wedge.text ? svg`<text x=${x} y=${y} aria-hidden=${wedge.fixed ? nothing : 'true'}>${wedge.text}</text>` : nothing}`;
           if (wedge.fixed) {
             return svg`<g part="key" class=${classes} style="--tone:var(--sf-color-${wedge.tone})">${drawing}</g>`;
@@ -494,6 +550,7 @@ export class SfRadial extends LitElement {
             @keydown=${(event: KeyboardEvent) => this.onKeydown(event, live, index)}
           >${drawing}</g>`;
         })}
+        ${this.travel ? svg`<path class="mark mark--travel" d=${this.mark(this.travel, gap)}></path>` : nothing}
       </svg>
       <div class="hub"><slot name="center" @slotchange=${this.onCenterChange}></slot></div>
       <slot></slot>`;

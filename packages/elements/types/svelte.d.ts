@@ -94,6 +94,7 @@ declare module 'svelte/elements' {
       landmarks?: SfFrame['landmarks'];
       fill?: SfFrame['fill'];
       split?: SfFrame['split'];
+      reveal?: SfFrame['reveal'];
       upperLabel?: SfFrame['upperLabel'];
       'upper-label'?: SfFrame['upperLabel'];
     };

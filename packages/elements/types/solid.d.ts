@@ -87,6 +87,7 @@ declare module '@solidjs/web' {
         landmarks?: SfFrame['landmarks'];
         fill?: SfFrame['fill'];
         split?: SfFrame['split'];
+        reveal?: SfFrame['reveal'];
         'upper-label'?: SfFrame['upperLabel'];
       };
       'sf-hook': HTMLAttributes<SfHook> & {

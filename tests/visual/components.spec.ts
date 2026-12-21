@@ -1035,4 +1035,59 @@ test.describe('looping motion', () => {
     );
     expect(shown).toEqual(['none', 'none']);
   });
+
+  test('one-shot effects play once, and not at all under reduced motion', async ({ page }) => {
+    const shots = () =>
+      page.evaluate(() => {
+        const all: Animation[] = [];
+        const walk = (root: Document | ShadowRoot) => {
+          all.push(...root.getAnimations());
+          for (const el of root.querySelectorAll('*')) if (el.shadowRoot) walk(el.shadowRoot);
+        };
+        walk(document);
+        return all.map((a) => [
+          (a as CSSAnimation).animationName,
+          a.effect?.getComputedTiming().iterations,
+        ]);
+      });
+    await story(page, 'compositions-motion--power-up');
+    const playing = await shots();
+    const names = new Set(playing.map(([name]) => name));
+    expect(names).toContain('sf-power-up');
+    expect(names).toContain('sf-typed');
+    for (const [, iterations] of playing) expect(iterations).toBe(1);
+    // Afterwards everything is fully shown.
+    await page.waitForTimeout(2600);
+    expect(await shots()).toEqual([]);
+    await expect(page.getByText('All systems nominal')).toBeVisible();
+    await page.emulateMedia({ reducedMotion: 'reduce' });
+    await story(page, 'compositions-motion--power-up');
+    expect(await shots()).toEqual([]);
+  });
+
+  test('the dial outline travels to a newly chosen key, then rests on it', async ({ page }) => {
+    await story(page, 'elements-sf-radial--selector');
+    const dial = page.getByRole('toolbar', { name: 'Bearing' });
+    const marks = () =>
+      page.evaluate(() => {
+        const root = document.querySelector('sf-radial')?.shadowRoot as ShadowRoot;
+        return {
+          traveling: root.querySelectorAll('.mark--travel').length,
+          resting: root.querySelectorAll('.key .mark').length,
+        };
+      });
+    expect(await marks()).toEqual({ traveling: 0, resting: 1 });
+    await dial.getByRole('button', { name: 'Bearing 180' }).click();
+    await expect.poll(async () => (await marks()).traveling).toBe(1);
+    await expect.poll(marks).toEqual({ traveling: 0, resting: 1 });
+    // Under reduced motion the outline simply appears on the new key.
+    await page.emulateMedia({ reducedMotion: 'reduce' });
+    await story(page, 'elements-sf-radial--selector');
+    await page
+      .getByRole('toolbar', { name: 'Bearing' })
+      .getByRole('button', { name: 'Bearing 090' })
+      .click();
+    await page.waitForTimeout(60);
+    expect(await marks()).toEqual({ traveling: 0, resting: 1 });
+  });
 });

@@ -37,6 +37,7 @@ export class SfFrame extends LitElement {
     landmarks: { type: Boolean, reflect: true },
     fill: { type: Boolean, reflect: true },
     split: { type: Boolean, reflect: true },
+    reveal: { type: Boolean, reflect: true },
     upperLabel: { type: String, attribute: 'upper-label' },
     hasTitle: { state: true },
   };
@@ -140,6 +141,8 @@ export class SfFrame extends LitElement {
    * the `upper` and `upper-nav` slots.
    */
   declare split: boolean;
+  /** Light the frame's parts one after another when it first appears. Off under reduced motion. */
+  declare reveal: boolean;
   /** Accessible name of the upper region's side arm, when it has links. */
   declare upperLabel: string;
   declare hasTitle: boolean;
@@ -150,6 +153,7 @@ export class SfFrame extends LitElement {
     this.landmarks = false;
     this.fill = false;
     this.split = false;
+    this.reveal = false;
     this.upperLabel = 'Summary sections';
     this.hasTitle = false;
   }
@@ -216,12 +220,12 @@ export class SfFrame extends LitElement {
     const frame = this.fill ? 'sf-frame sf-frame--fill' : 'sf-frame';
     if (!this.split) {
       return html`<div class=${frame} part="frame">
-        <div class="sf-frame__layout">${this.header()} ${this.main()} ${this.footer()}</div>
+        <div class="sf-frame__layout ${this.reveal ? 'sf-reveal' : ''}">${this.header()} ${this.main()} ${this.footer()}</div>
       </div>`;
     }
     return html`<div class="sf-split" part="split">
       <div class="sf-frame upper" part="upper">
-        <div class="sf-frame__layout">
+        <div class="sf-frame__layout ${this.reveal ? 'sf-reveal' : ''}">
           ${this.header()}
           <div class="sf-frame__sidebar" part="upper-sidebar" role="group" aria-label=${this.upperLabel}>
             <slot name="upper-nav">
@@ -233,7 +237,7 @@ export class SfFrame extends LitElement {
         </div>
       </div>
       <div class=${frame} part="frame">
-        <div class="sf-frame__layout">${this.plainBar('top')} ${this.main()} ${this.footer()}</div>
+        <div class="sf-frame__layout ${this.reveal ? 'sf-reveal' : ''}">${this.plainBar('top')} ${this.main()} ${this.footer()}</div>
       </div>
     </div>`;
   }

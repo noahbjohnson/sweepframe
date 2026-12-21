@@ -1,5 +1,6 @@
 /*
- * Looping motion: decoration that keeps running, like the live consoles. Three things
+ * Motion. Loops are decoration that keeps running, like the live consoles; one-shot
+ * effects play once on load or on a press. For the loops, three things
  * always hold. It is off for anyone who asks for reduced motion. It pauses inside any
  * element with data-sf-motion="paused". And nothing flashes faster than once a second,
  * far below the three flashes a second that can trigger seizures.
@@ -55,6 +56,73 @@
       animation: sf-turn 5s linear infinite;
       animation-play-state: var(--sf-motion-play, running);
     }
+  }
+
+  /*
+   * One-shot effects. They play once and leave nothing behind, so they need no pause.
+   */
+  @media (prefers-reduced-motion: no-preference) {
+    /* Power-up: the direct children of .sf-reveal light one after another. */
+    .sf-reveal > * {
+      animation: sf-power-up 0.55s ease-out backwards;
+    }
+
+    .sf-reveal > :nth-child(2) { animation-delay: 0.12s; }
+    .sf-reveal > :nth-child(3) { animation-delay: 0.24s; }
+    .sf-reveal > :nth-child(4) { animation-delay: 0.36s; }
+    .sf-reveal > :nth-child(5) { animation-delay: 0.48s; }
+    .sf-reveal > :nth-child(6) { animation-delay: 0.6s; }
+    .sf-reveal > :nth-child(7) { animation-delay: 0.72s; }
+    .sf-reveal > :nth-child(8) { animation-delay: 0.84s; }
+    .sf-reveal > :nth-child(n + 9) { animation-delay: 0.96s; }
+
+    /* Press flash: a key brightens at once when pressed and settles after release. */
+    .sf-pill,
+    .sf-block,
+    .sf-dpad__key {
+      transition: filter 0.4s ease-out;
+    }
+
+    :is(.sf-pill, .sf-dpad__key):active,
+    a.sf-block:active,
+    button.sf-block:active {
+      filter: brightness(1.5);
+      transition-duration: 0s;
+    }
+
+    /*
+     * Typed-in text: a line appears a letter at a time. Set --sf-typed-steps to about
+     * the number of letters. Rows of a .sf-table--typed appear one after another.
+     */
+    .sf-typed {
+      display: inline-block;
+      animation: sf-typed var(--sf-typed-duration, 1.2s) steps(var(--sf-typed-steps, 24), end) backwards;
+      animation-delay: var(--sf-typed-delay, 0s);
+      white-space: nowrap;
+    }
+
+    .sf-table--typed tbody tr {
+      animation: sf-typed 0.5s steps(16, end) backwards;
+    }
+
+    .sf-table--typed tbody tr:nth-child(2) { animation-delay: 0.25s; }
+    .sf-table--typed tbody tr:nth-child(3) { animation-delay: 0.5s; }
+    .sf-table--typed tbody tr:nth-child(4) { animation-delay: 0.75s; }
+    .sf-table--typed tbody tr:nth-child(5) { animation-delay: 1s; }
+    .sf-table--typed tbody tr:nth-child(6) { animation-delay: 1.25s; }
+    .sf-table--typed tbody tr:nth-child(7) { animation-delay: 1.5s; }
+    .sf-table--typed tbody tr:nth-child(n + 8) { animation-delay: 1.75s; }
+  }
+
+  @keyframes sf-power-up {
+    0% { opacity: 0; filter: brightness(2.2); }
+    55% { opacity: 1; filter: brightness(1.7); }
+    100% { filter: none; }
+  }
+
+  @keyframes sf-typed {
+    from { clip-path: inset(0 100% 0 0); }
+    to { clip-path: inset(0); }
   }
 
   /* The scan line and the beam are only drawn while they can move. */

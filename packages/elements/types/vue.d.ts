@@ -58,7 +58,10 @@ declare module 'vue' {
     >;
     'sf-elbow': DefineComponent<Props<SfElbow, 'orientation' | 'tone'>>;
     'sf-frame': DefineComponent<
-      Props<SfFrame, 'frame' | 'navLabel' | 'landmarks' | 'fill' | 'split' | 'upperLabel'>
+      Props<
+        SfFrame,
+        'frame' | 'navLabel' | 'landmarks' | 'fill' | 'split' | 'reveal' | 'upperLabel'
+      >
     >;
     'sf-hook': DefineComponent<Props<SfHook, 'orientation' | 'tone' | 'label'>>;
     'sf-meter': DefineComponent<

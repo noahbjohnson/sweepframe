@@ -73,6 +73,24 @@ export const entries: Entry[] = [
   <p class="sf-status">Content</p>
 </sf-frame>`,
       },
+      {
+        title: 'Powering up',
+        note: "reveal lights the frame's parts one after another when it first appears. The same effect is available on any container as the sf-reveal class, and sf-typed types a line in. They play once, and not at all under reduced motion. Reload the page to see it again.",
+        html: `<sf-frame reveal style="min-block-size:18rem">
+  <h3 slot="title">Systems</h3>
+  <a slot="nav" class="sf-block sf-role-tertiary" href="#status" aria-current="page">Status</a>
+  <a slot="nav" class="sf-block sf-role-secondary" href="#logs">Logs</a>
+  <span slot="nav" class="sf-block sf-frame__spacer sf-role-muted" aria-hidden="true"></span>
+  <p class="sf-status"><span class="sf-typed" style="--sf-typed-steps:22">All systems nominal</span></p>
+  <table class="sf-table sf-table--typed">
+    <tbody>
+      <tr><td>Main power</td><td class="sf-table__num">100</td></tr>
+      <tr><td>Auxiliary</td><td class="sf-table__num">87</td></tr>
+      <tr><td>Reserve</td><td class="sf-table__num">64</td></tr>
+    </tbody>
+  </table>
+</sf-frame>`,
+      },
     ],
   },
   {

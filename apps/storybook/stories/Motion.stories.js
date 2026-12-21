@@ -31,3 +31,27 @@ export const Loops = { render: () => loops };
 
 /** The same loops inside an element with data-sf-motion="paused". */
 export const Paused = { render: () => html`<div data-sf-motion="paused">${loops}</div>` };
+
+/** One-shot effects: a frame that powers up, and text that types in. Reload to replay. */
+export const PowerUp = {
+  render: () => html`<sf-frame reveal style="min-block-size:22rem">
+    <h3 slot="title">Systems</h3>
+    <a slot="nav" class="sf-block sf-role-tertiary" href="#1" aria-current="page">Status</a>
+    <a slot="nav" class="sf-block sf-role-secondary" href="#2">Logs</a>
+    <span slot="nav" class="sf-block sf-frame__spacer sf-role-muted" aria-hidden="true"></span>
+    <div class="sf-reveal" style="display:grid;gap:1rem;justify-items:start">
+      <p class="sf-status"><span class="sf-typed" style="--sf-typed-steps:22">All systems nominal</span></p>
+      <table class="sf-table sf-table--typed">
+        <tbody>
+          <tr><td>Main power</td><td class="sf-table__num">100</td></tr>
+          <tr><td>Auxiliary</td><td class="sf-table__num">87</td></tr>
+          <tr><td>Reserve</td><td class="sf-table__num">64</td></tr>
+        </tbody>
+      </table>
+      <sf-button-group label="Actions">
+        <sf-button>Engage</sf-button>
+        <sf-button tone="secondary">Hold</sf-button>
+      </sf-button-group>
+    </div>
+  </sf-frame>`,
+};

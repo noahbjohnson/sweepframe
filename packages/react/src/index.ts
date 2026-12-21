@@ -128,6 +128,7 @@ export const SfFrame = wrap({
     landmarks: 'landmarks',
     fill: 'fill',
     split: 'split',
+    reveal: 'reveal',
     upperLabel: 'upper-label',
   },
 });

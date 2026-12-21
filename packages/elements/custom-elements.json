@@ -1460,6 +1460,18 @@
             },
             {
               "kind": "field",
+              "name": "reveal",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Light the frame's parts one after another when it first appears. Off under reduced motion.",
+              "default": "false",
+              "attribute": "reveal",
+              "reflects": true
+            },
+            {
+              "kind": "field",
               "name": "upperLabel",
               "privacy": "public",
               "type": {
@@ -1556,6 +1568,15 @@
               "description": "Two regions sharing the side arm: a short upper one for the title and a summary, and\nthe main one below, joined by facing elbows and thinner bars. The upper region takes\nthe `upper` and `upper-nav` slots.",
               "default": "false",
               "fieldName": "split"
+            },
+            {
+              "name": "reveal",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Light the frame's parts one after another when it first appears. Off under reduced motion.",
+              "default": "false",
+              "fieldName": "reveal"
             },
             {
               "name": "upper-label",
@@ -2605,6 +2626,23 @@
             },
             {
               "kind": "field",
+              "name": "chosen",
+              "type": {
+                "text": "Wedge | null"
+              },
+              "privacy": "private",
+              "default": "null"
+            },
+            {
+              "kind": "field",
+              "name": "frame",
+              "type": {
+                "text": "number | undefined"
+              },
+              "privacy": "private"
+            },
+            {
+              "kind": "field",
               "name": "gap",
               "type": {
                 "text": "number"
@@ -2751,6 +2789,20 @@
                 }
               ],
               "description": "How far out the text sits: at the wedge's center of area, which is further out than\nthe middle of its depth because a wedge is wider at the rim. A wedge that wraps more\nthan half the circle keeps the middle of its depth."
+            },
+            {
+              "kind": "method",
+              "name": "follow",
+              "privacy": "private",
+              "parameters": [
+                {
+                  "name": "selected",
+                  "type": {
+                    "text": "Wedge | null"
+                  }
+                }
+              ],
+              "description": "When the choice moves from one key to another, the outline travels there: its angles\nand depth are eased from the old key's to the new one's, the short way round."
             },
             {
               "kind": "method",
