@@ -23,6 +23,7 @@ import {
   SfRadialKey as SfRadialKeyElement,
   SfRadialRing as SfRadialRingElement,
   SfReadout as SfReadoutElement,
+  SfSweep as SfSweepElement,
   SfTab as SfTabElement,
   SfTabPanel as SfTabPanelElement,
   SfTabs as SfTabsElement,
@@ -159,7 +160,12 @@ export const SfPanel = wrap({
   tagName: 'sf-panel',
   elementClass: SfPanelElement,
   displayName: 'SfPanel',
-  attributes: { heading: 'heading', collapsible: 'collapsible', collapsed: 'collapsed' },
+  attributes: {
+    heading: 'heading',
+    collapsible: 'collapsible',
+    collapsed: 'collapsed',
+    side: 'side',
+  },
   events: {
     onToggle: 'toggle' as EventName<Event>,
   },
@@ -197,7 +203,7 @@ export const SfQuad = wrap({
   attributes: { label: 'label', tone: 'tone', lowerTone: 'lower-tone', plain: 'plain' },
 });
 
-/** A radial dial: rings of wedge-shaped keys around a hub, like the round selectors on the consoles. Put `sf-radial-ring` elements inside, each holding `sf-radial-key` elements; the first ring is the innermost. A key can reach outward across several rings with `depth`, which makes the fanned, lopsided dials. Anything in the `center` slot sits on the hub, and an `sf-dpad` there is sized to fit. Renders `<sf-radial>`. */
+/** A radial dial: rings of wedge-shaped keys around a hub, like the round selectors on the consoles. Put `sf-radial-ring` elements inside, each holding `sf-radial-key` elements; the first ring is the innermost. A key can reach outward across several rings with `depth`, which makes the fanned, lopsided dials. Leave the rings outside a deep key `blank` over its span, or it will cover their keys. Anything in the `center` slot sits on the hub, which grows to hold it; an `sf-dpad` there is sized to fit. Renders `<sf-radial>`. */
 export const SfRadial = wrap({
   tagName: 'sf-radial',
   elementClass: SfRadialElement,
@@ -247,6 +253,14 @@ export const SfReadout = wrap({
     countUp: 'count-up',
     live: 'live',
   },
+});
+
+/** A sweep: one continuous S-shaped band joining two regions. A bar runs across the top of the first region, turns down into a shared arm, and turns again into a bar under the second region. With `flip`, the band is mirrored. Renders `<sf-sweep>`. */
+export const SfSweep = wrap({
+  tagName: 'sf-sweep',
+  elementClass: SfSweepElement,
+  displayName: 'SfSweep',
+  attributes: { tone: 'tone', flip: 'flip', label: 'label' },
 });
 
 /** One tab. Its host carries role="tab", so ARIA relationships with its panel stay in the light DOM. Selection adds a notch at the inline start, so it shows without color. Renders `<sf-tab>`. */

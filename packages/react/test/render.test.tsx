@@ -27,6 +27,7 @@ test('every element has a wrapper', () => {
     'SfRadialKey',
     'SfRadialRing',
     'SfReadout',
+    'SfSweep',
     'SfTab',
     'SfTabPanel',
     'SfTabs',

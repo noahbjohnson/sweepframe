@@ -22,6 +22,7 @@ import type {
   SfRadialKey,
   SfRadialRing,
   SfReadout,
+  SfSweep,
   SfTab,
   SfTabPanel,
   SfTabs,
@@ -64,7 +65,7 @@ declare module 'vue' {
       Props<SfMeter, 'label' | 'value' | 'min' | 'max' | 'valueText' | 'ticks' | 'tone'>
     >;
     'sf-panel': DefineComponent<
-      Props<SfPanel, 'heading' | 'collapsible' | 'collapsed'> & {
+      Props<SfPanel, 'heading' | 'collapsible' | 'collapsed' | 'side'> & {
         onToggle?: (event: Event) => void;
       }
     >;
@@ -86,6 +87,7 @@ declare module 'vue' {
     'sf-readout': DefineComponent<
       Props<SfReadout, 'value' | 'label' | 'digits' | 'countUp' | 'live'>
     >;
+    'sf-sweep': DefineComponent<Props<SfSweep, 'tone' | 'flip' | 'label'>>;
     'sf-tab': DefineComponent<Props<SfTab, 'selected'>>;
     'sf-tab-panel': DefineComponent<Props<SfTabPanel, never>>;
     'sf-tabs': DefineComponent<

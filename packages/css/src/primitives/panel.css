@@ -57,6 +57,23 @@
     );
   }
 
+  /* In right-to-left text the side is on the right, so the fillets curve the other way. */
+  .sf-panel__side:dir(rtl)::before {
+    mask: radial-gradient(
+      circle at 0 100%,
+      transparent calc(var(--sf-panel-inner) - 0.5px),
+      black var(--sf-panel-inner)
+    );
+  }
+
+  .sf-panel__side:dir(rtl)::after {
+    mask: radial-gradient(
+      circle at 0 0,
+      transparent calc(var(--sf-panel-inner) - 0.5px),
+      black var(--sf-panel-inner)
+    );
+  }
+
   .sf-panel__rail {
     --sf-bar-thickness: var(--sf-panel-rail);
 
@@ -103,5 +120,72 @@
 
   .sf-panel--collapsed {
     grid-template-rows: var(--sf-panel-rail) var(--sf-panel-leg) 0 var(--sf-panel-leg) var(--sf-panel-rail);
+  }
+
+  /*
+   * The bracket on the end side: the thick side sits after the content, and the rails
+   * read from the side back toward the start, ending in a cap.
+   */
+  .sf-panel--end {
+    grid-template-columns: minmax(min-content, 1fr) var(--sf-panel-side);
+  }
+
+  .sf-panel--end > .sf-panel__side {
+    grid-column: 2;
+    border-radius: 0;
+    border-start-end-radius: var(--sf-panel-outer);
+    border-end-end-radius: var(--sf-panel-outer);
+  }
+
+  .sf-panel--end > .sf-panel__side::before,
+  .sf-panel--end > .sf-panel__side::after {
+    inset-inline: auto 100%;
+  }
+
+  .sf-panel--end > .sf-panel__side::before {
+    mask: radial-gradient(
+      circle at 0 100%,
+      transparent calc(var(--sf-panel-inner) - 0.5px),
+      black var(--sf-panel-inner)
+    );
+  }
+
+  .sf-panel--end > .sf-panel__side::after {
+    mask: radial-gradient(
+      circle at 0 0,
+      transparent calc(var(--sf-panel-inner) - 0.5px),
+      black var(--sf-panel-inner)
+    );
+  }
+
+  .sf-panel--end > .sf-panel__side:dir(rtl)::before {
+    mask: radial-gradient(
+      circle at 100% 100%,
+      transparent calc(var(--sf-panel-inner) - 0.5px),
+      black var(--sf-panel-inner)
+    );
+  }
+
+  .sf-panel--end > .sf-panel__side:dir(rtl)::after {
+    mask: radial-gradient(
+      circle at 100% 0,
+      transparent calc(var(--sf-panel-inner) - 0.5px),
+      black var(--sf-panel-inner)
+    );
+  }
+
+  .sf-panel--end > .sf-panel__rail,
+  .sf-panel--end > .sf-panel__body {
+    grid-column: 1;
+  }
+
+  .sf-panel--end > .sf-panel__rail {
+    flex-direction: row-reverse;
+  }
+
+  .sf-panel--end > .sf-panel__rail > .sf-bar__cap {
+    border-radius: 0;
+    border-start-start-radius: var(--sf-shape-pill-radius);
+    border-end-start-radius: var(--sf-shape-pill-radius);
   }
 }

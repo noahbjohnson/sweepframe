@@ -120,3 +120,12 @@ export const Helm = {
     </div>
   </sf-panel>`,
 };
+
+/** Asked to be too small: the hub still holds its pad and every ring keeps a 24px target. */
+export const TooSmall = {
+  render: () => html`<sf-radial label="Cramped" hub="0.2" style="--sf-radial-size:8rem">
+    <sf-radial-ring>${keys(['1', '2', '3', '4'], ['accent', 'secondary'])}</sf-radial-ring>
+    <sf-radial-ring>${keys(['5', '6', '7', '8', '9'], ['tertiary', 'primary'])}</sf-radial-ring>
+    <sf-dpad slot="center" label="Step"></sf-dpad>
+  </sf-radial>`,
+};

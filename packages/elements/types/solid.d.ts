@@ -21,6 +21,7 @@ import type {
   SfRadialKey,
   SfRadialRing,
   SfReadout,
+  SfSweep,
   SfTab,
   SfTabPanel,
   SfTabs,
@@ -105,6 +106,7 @@ declare module '@solidjs/web' {
         heading?: SfPanel['heading'];
         collapsible?: SfPanel['collapsible'];
         collapsed?: SfPanel['collapsed'];
+        side?: SfPanel['side'];
         onToggle?: (event: Event) => void;
       };
       'sf-plot': HTMLAttributes<SfPlot> & {
@@ -156,6 +158,11 @@ declare module '@solidjs/web' {
         digits?: SfReadout['digits'];
         'count-up'?: SfReadout['countUp'];
         live?: SfReadout['live'];
+      };
+      'sf-sweep': HTMLAttributes<SfSweep> & {
+        tone?: SfSweep['tone'];
+        flip?: SfSweep['flip'];
+        label?: SfSweep['label'];
       };
       'sf-tab': HTMLAttributes<SfTab> & {
         selected?: SfTab['selected'];

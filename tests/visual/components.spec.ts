@@ -804,3 +804,123 @@ test.describe('sf-hook', () => {
     expect(Math.min(...sizes)).toBeGreaterThanOrEqual(24);
   });
 });
+
+test.describe('sf-sweep', () => {
+  test('is a named group whose regions never sit under the band, at every density', async ({
+    page,
+  }) => {
+    for (const density of ['standard', 'compact', 'comfortable']) {
+      for (const id of ['default', 'flipped', 'right-to-left']) {
+        await page.goto(
+          `http://localhost:4174/iframe.html?id=elements-sf-sweep--${id}&viewMode=story&globals=density:${density}`,
+        );
+        await page.locator('sf-sweep:defined').waitFor();
+        const gaps = await page.evaluate(() => {
+          const sweep = document.querySelector('sf-sweep') as HTMLElement;
+          const root = sweep.shadowRoot as ShadowRoot;
+          const box = (name: string) =>
+            (root.querySelector(name) as HTMLElement).getBoundingClientRect();
+          const upper = box('.sf-sweep__upper');
+          const lower = box('.sf-sweep__lower');
+          // The arm is the column the two elbows share.
+          const arm = {
+            left: Math.max(upper.left, lower.left),
+            right: Math.min(upper.right, lower.right),
+          };
+          const bar = Number.parseFloat(
+            getComputedStyle(root.querySelector('.sf-sweep') as HTMLElement).gridTemplateRows,
+          );
+          return [...sweep.children].map((child) => {
+            const c = child.getBoundingClientRect();
+            const first = !child.hasAttribute('slot');
+            const besideArm = c.right <= arm.left + 0.5 || c.left >= arm.right - 0.5;
+            const clearOfBar = first
+              ? c.top >= upper.top + bar - 0.5
+              : c.bottom <= lower.bottom - bar + 0.5;
+            return besideArm && clearOfBar;
+          });
+        });
+        expect(gaps, `${density} ${id}`).toEqual([true, true]);
+      }
+    }
+    await story(page, 'elements-sf-sweep--default');
+    await expect(page.getByRole('group', { name: 'Operations' })).toBeVisible();
+  });
+});
+
+test.describe('sf-panel on the end side', () => {
+  test('puts the side after the content and keeps the heading clear of the curve', async ({
+    page,
+  }) => {
+    await story(page, 'elements-sf-panel--end-side');
+    const panels = await page.evaluate(() =>
+      [...document.querySelectorAll('sf-panel')].map((panel) => {
+        const root = panel.shadowRoot as ShadowRoot;
+        const side = (root.querySelector('.sf-panel__side') as HTMLElement).getBoundingClientRect();
+        const body = (root.querySelector('.sf-panel__body') as HTMLElement).getBoundingClientRect();
+        const heading = (root.querySelector('.heading') as HTMLElement).getBoundingClientRect();
+        const rtl = getComputedStyle(panel).direction === 'rtl';
+        const end = panel.getAttribute('side') === 'end';
+        return {
+          sideOnRight: side.left >= body.right - 0.5,
+          expectRight: end !== rtl,
+          clear: Math.min(Math.abs(heading.left - side.right), Math.abs(side.left - heading.right)),
+        };
+      }),
+    );
+    expect(panels).toHaveLength(4);
+    for (const panel of panels) {
+      expect(panel.sideOnRight).toBe(panel.expectRight);
+      expect(panel.clear).toBeGreaterThan(8);
+    }
+    await expect(page.getByRole('region', { name: 'Primary access' })).toBeVisible();
+  });
+});
+
+test.describe('fit and contrast guards', () => {
+  test('a direction pad never draws its keys in the disc color', async ({ page }) => {
+    await story(page, 'elements-sf-dpad--tones');
+    const same = await page.evaluate(() =>
+      [...document.querySelectorAll('sf-dpad')].map((pad) => {
+        const root = pad.shadowRoot as ShadowRoot;
+        const disc = getComputedStyle(
+          root.querySelector('.sf-dpad') as HTMLElement,
+        ).backgroundColor;
+        return [...root.querySelectorAll('button')].some(
+          (key) => getComputedStyle(key).backgroundColor === disc,
+        );
+      }),
+    );
+    expect(same).toEqual([false, false, false, false, false]);
+  });
+
+  test('a dial asked to be too small still fits its pad and keeps 24px rings', async ({ page }) => {
+    await story(page, 'elements-sf-radial--too-small');
+    await page.waitForTimeout(200);
+    const fit = await page.evaluate(() => {
+      const dial = document.querySelector('sf-radial') as HTMLElement;
+      const pad = (dial.querySelector('sf-dpad') as HTMLElement).getBoundingClientRect();
+      const center = { x: pad.left + pad.width / 2, y: pad.top + pad.height / 2 };
+      const keys = [...(dial.shadowRoot?.querySelectorAll('[role="button"]') ?? [])];
+      // No wedge reaches inside the pad's circle.
+      const overlap = keys.some((key) => {
+        const shape = key.querySelector('.shape') as SVGGeometryElement;
+        const total = shape.getTotalLength();
+        const matrix = shape.getScreenCTM() as DOMMatrix;
+        for (let at = 0; at < total; at += 2) {
+          const point = shape.getPointAtLength(at).matrixTransform(matrix);
+          if (Math.hypot(point.x - center.x, point.y - center.y) < pad.width / 2 - 0.5) return true;
+        }
+        return false;
+      });
+      const sizes = keys.map((key) => {
+        const box = (key.querySelector('.shape') as Element).getBoundingClientRect();
+        return Math.min(box.width, box.height);
+      });
+      return { overlap, smallest: Math.min(...sizes), width: dial.getBoundingClientRect().width };
+    });
+    expect(fit.overlap).toBe(false);
+    expect(fit.smallest).toBeGreaterThanOrEqual(24);
+    expect(fit.width).toBeGreaterThan(128);
+  });
+});

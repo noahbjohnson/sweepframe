@@ -126,6 +126,10 @@
       "types": "./dist/sf-hook.d.ts",
       "default": "./dist/sf-hook.js"
     },
+    "./sf-sweep.js": {
+      "types": "./dist/sf-sweep.d.ts",
+      "default": "./dist/sf-sweep.js"
+    },
     "./sf-radial.js": {
       "types": "./dist/sf-radial.d.ts",
       "default": "./dist/sf-radial.js"

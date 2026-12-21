@@ -32,8 +32,9 @@ const toneOf = (value: string | null, fallback: Tone): Tone =>
  * A radial dial: rings of wedge-shaped keys around a hub, like the round selectors on the
  * consoles. Put `sf-radial-ring` elements inside, each holding `sf-radial-key` elements;
  * the first ring is the innermost. A key can reach outward across several rings with
- * `depth`, which makes the fanned, lopsided dials. Anything in the `center` slot sits on
- * the hub, and an `sf-dpad` there is sized to fit.
+ * `depth`, which makes the fanned, lopsided dials. Leave the rings outside a deep key
+ * `blank` over its span, or it will cover their keys. Anything in the `center` slot sits
+ * on the hub, which grows to hold it; an `sf-dpad` there is sized to fit.
  *
  * The dial is one tab stop. Left and Right move along a ring, Up and Down move between
  * rings, Home and End jump to the ends of a ring, and Enter or Space presses the key.
@@ -44,7 +45,7 @@ const toneOf = (value: string | null, fallback: Tone): Tone =>
  * @csspart dial - The drawing.
  * @csspart key - Each wedge.
  *
- * @cssprop --sf-radial-size - Diameter of the dial. Defaults to thirteen control heights.
+ * @cssprop --sf-radial-size - Diameter of the dial. Defaults to thirteen control heights. The dial never shrinks below what its rings and hub content need.
  *
  * @tagname sf-radial
  */
@@ -55,6 +56,7 @@ export class SfRadial extends LitElement {
     disabled: { type: Boolean, reflect: true },
     size: { state: true },
     current: { state: true },
+    center: { state: true },
   };
 
   static override styles = [
@@ -184,6 +186,11 @@ export class SfRadial extends LitElement {
   declare disabled: boolean;
   declare size: number;
   declare current: number;
+  declare center: number;
+
+  private gap = 4;
+  private reach = 1;
+  private centered: ResizeObserver | undefined;
 
   private resizes: ResizeObserver | undefined;
   private changes: MutationObserver | undefined;
@@ -195,6 +202,7 @@ export class SfRadial extends LitElement {
     this.disabled = false;
     this.size = 312;
     this.current = -1;
+    this.center = 0;
   }
 
   override connectedCallback() {
@@ -204,6 +212,8 @@ export class SfRadial extends LitElement {
       if (width > 0 && Math.abs(width - this.size) > 0.25) this.size = width;
     });
     this.resizes.observe(this);
+    // Whatever sits on the hub is measured, so the hub is never smaller than it.
+    this.centered = new ResizeObserver(() => this.measureCenter());
     // The rings and keys are read from the light DOM, so redraw when they change.
     this.changes = new MutationObserver((records) => {
       if (records.some((record) => record.target !== this)) this.requestUpdate();
@@ -220,6 +230,7 @@ export class SfRadial extends LitElement {
   override disconnectedCallback() {
     super.disconnectedCallback();
     this.resizes?.disconnect();
+    this.centered?.disconnect();
     this.changes?.disconnect();
   }
 
@@ -227,11 +238,34 @@ export class SfRadial extends LitElement {
     return Math.min(0.8, Math.max(0, Number.isFinite(this.hub) ? this.hub : 0.4));
   }
 
+  /** The hub's radius in pixels: its share of the dial, or enough to hold its content. */
+  private get hubRadius() {
+    const asked = (this.size / 2) * this.hubShare;
+    return this.center > 0 ? Math.max(asked, (this.center + this.gap) / 2) : asked;
+  }
+
+  private measureCenter() {
+    const items = [...this.querySelectorAll<HTMLElement>(':scope > [slot="center"]')];
+    const widest = Math.max(
+      0,
+      ...items.map((item) => Math.max(item.offsetWidth, item.offsetHeight)),
+    );
+    if (Math.abs(widest - this.center) > 0.5) this.center = widest;
+  }
+
+  private onCenterChange() {
+    this.centered?.disconnect();
+    for (const item of this.querySelectorAll(':scope > [slot="center"]')) {
+      this.centered?.observe(item);
+    }
+    this.measureCenter();
+  }
+
   /** Lay the rings and keys out as wedges, in pixels of the drawing. */
   private wedges(): Wedge[] {
     const rings = [...this.querySelectorAll(':scope > sf-radial-ring')];
     const radius = this.size / 2;
-    const hub = radius * this.hubShare;
+    const hub = Math.min(this.hubRadius, radius * 0.9);
     // The dial's reach, in ring widths: the furthest any key extends.
     let reach = rings.length;
     rings.forEach((ring, index) => {
@@ -239,7 +273,8 @@ export class SfRadial extends LitElement {
         reach = Math.max(reach, index + Math.max(1, number(key.getAttribute('depth'), 1)));
       }
     });
-    const band = (radius - hub) / Math.max(1, reach);
+    this.reach = Math.max(1, reach);
+    const band = (radius - hub) / this.reach;
     const wedges: Wedge[] = [];
     rings.forEach((ring, index) => {
       const keys = [...ring.querySelectorAll(':scope > sf-radial-key')];
@@ -368,17 +403,25 @@ export class SfRadial extends LitElement {
 
   override updated() {
     // An sf-dpad on the hub reads its size from this.
-    const hub = this.size * this.hubShare;
-    const gap = Number.parseFloat(getComputedStyle(this).getPropertyValue('--sf-segment-gap'));
     this.style.setProperty(
       '--sf-dpad-size',
-      `${Math.max(0, hub - (Number.isFinite(gap) ? gap : 4)).toFixed(1)}px`,
+      `${Math.max(0, this.hubRadius * 2 - this.gap).toFixed(1)}px`,
     );
+    // Never so small that a ring is thinner than a 24px target, or the hub's content
+    // does not fit.
+    const band = 24 + this.gap;
+    const share = this.hubShare;
+    const radius = Math.max(
+      (this.reach * band) / (1 - share),
+      (this.center > 0 ? (this.center + this.gap) / 2 : 0) + this.reach * band,
+    );
+    this.style.minInlineSize = `${Math.ceil(radius * 2)}px`;
   }
 
   override render() {
     const computed = Number.parseFloat(getComputedStyle(this).getPropertyValue('--sf-segment-gap'));
     const gap = Number.isFinite(computed) && computed > 0 ? computed : 4;
+    this.gap = gap;
     const wedges = this.wedges();
     const live = wedges.filter((wedge) => !wedge.fixed);
     const stop = live[this.current] ? this.current : live.findIndex((wedge) => !wedge.disabled);
@@ -427,7 +470,7 @@ export class SfRadial extends LitElement {
           >${drawing}</g>`;
         })}
       </svg>
-      <div class="hub"><slot name="center"></slot></div>
+      <div class="hub"><slot name="center" @slotchange=${this.onCenterChange}></slot></div>
       <slot></slot>`;
   }
 }

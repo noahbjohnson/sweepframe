@@ -55,7 +55,7 @@
 
   .sf-dpad__key--up { grid-area: 1 / 2; }
   .sf-dpad__key--left { grid-area: 2 / 1; }
-  .sf-dpad__key--center { grid-area: 2 / 2; background: var(--sf-color-primary); }
+  .sf-dpad__key--center { grid-area: 2 / 2; background: var(--sf-dpad-center, var(--sf-color-primary)); }
   .sf-dpad__key--right { grid-area: 2 / 3; }
   .sf-dpad__key--down { grid-area: 3 / 2; }
 

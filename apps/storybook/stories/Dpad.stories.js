@@ -54,3 +54,12 @@ export const Console = {
     <sf-dpad label="Pan view" center-label="Reset view" tone="secondary"></sf-dpad>
   </div>`,
 };
+
+/** Every disc color: the keys always take a color that stands apart from the disc. */
+export const Tones = {
+  render: () => html`<div style="display:flex;flex-wrap:wrap;gap:1.5rem">
+    ${['primary', 'secondary', 'tertiary', 'accent', 'neutral'].map(
+      (tone) => html`<sf-dpad label=${tone} center-label="Center" tone=${tone}></sf-dpad>`,
+    )}
+  </div>`,
+};

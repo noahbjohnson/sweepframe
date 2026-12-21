@@ -22,6 +22,7 @@ import type {
   SfRadialKey,
   SfRadialRing,
   SfReadout,
+  SfSweep,
   SfTab,
   SfTabPanel,
   SfTabs,
@@ -114,6 +115,7 @@ declare module 'svelte/elements' {
       heading?: SfPanel['heading'];
       collapsible?: SfPanel['collapsible'];
       collapsed?: SfPanel['collapsed'];
+      side?: SfPanel['side'];
       ontoggle?: (event: Event) => void;
       'on:toggle'?: (event: Event) => void;
     };
@@ -173,6 +175,11 @@ declare module 'svelte/elements' {
       countUp?: SfReadout['countUp'];
       'count-up'?: SfReadout['countUp'];
       live?: SfReadout['live'];
+    };
+    'sf-sweep': HTMLAttributes<SfSweep> & {
+      tone?: SfSweep['tone'];
+      flip?: SfSweep['flip'];
+      label?: SfSweep['label'];
     };
     'sf-tab': HTMLAttributes<SfTab> & {
       selected?: SfTab['selected'];

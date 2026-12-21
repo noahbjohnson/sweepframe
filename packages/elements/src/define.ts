@@ -14,6 +14,7 @@ import { SfPlot, SfPlotPoint } from './sf-plot.js';
 import { SfQuad } from './sf-quad.js';
 import { SfRadial, SfRadialKey, SfRadialRing } from './sf-radial.js';
 import { SfReadout } from './sf-readout.js';
+import { SfSweep } from './sf-sweep.js';
 import { SfTab, SfTabPanel, SfTabs } from './sf-tabs.js';
 import { SfToggle } from './sf-toggle.js';
 import { SfViewport } from './sf-viewport.js';
@@ -38,6 +39,7 @@ const elements = {
   'sf-radial-key': SfRadialKey,
   'sf-radial-ring': SfRadialRing,
   'sf-readout': SfReadout,
+  'sf-sweep': SfSweep,
   'sf-tab': SfTab,
   'sf-tab-panel': SfTabPanel,
   'sf-tabs': SfTabs,

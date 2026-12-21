@@ -39,6 +39,7 @@ const files = [
   'layout/quad.css',
   'layout/strip.css',
   'layout/hook.css',
+  'layout/sweep.css',
   'layout/wall.css',
   'layout/frame-narrow.css',
   'utilities.css',

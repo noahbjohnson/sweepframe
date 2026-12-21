@@ -21,6 +21,7 @@ import type {
   SfRadialKey,
   SfRadialRing,
   SfReadout,
+  SfSweep,
   SfTab,
   SfTabPanel,
   SfTabs,
@@ -113,6 +114,7 @@ declare global {
         heading?: SfPanel['heading'];
         collapsible?: SfPanel['collapsible'];
         collapsed?: SfPanel['collapsed'];
+        side?: SfPanel['side'];
         onToggle?: (event: Event) => void;
       };
       'sf-plot': preact.HTMLAttributes<SfPlot> & {
@@ -170,6 +172,11 @@ declare global {
         countUp?: SfReadout['countUp'];
         'count-up'?: SfReadout['countUp'];
         live?: SfReadout['live'];
+      };
+      'sf-sweep': preact.HTMLAttributes<SfSweep> & {
+        tone?: SfSweep['tone'];
+        flip?: SfSweep['flip'];
+        label?: SfSweep['label'];
       };
       'sf-tab': preact.HTMLAttributes<SfTab> & {
         selected?: SfTab['selected'];

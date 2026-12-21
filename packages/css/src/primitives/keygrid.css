@@ -7,7 +7,9 @@
 @layer sf.primitives {
   .sf-key-grid {
     display: grid;
-    grid-template-columns: repeat(var(--sf-key-grid-columns, 4), minmax(0, max-content));
+
+    /* Columns never shrink below their keys, so a bank reports its true width to its container. */
+    grid-template-columns: repeat(var(--sf-key-grid-columns, 4), max-content);
     gap: var(--sf-segment-gap) var(--sf-space-2);
     align-items: center;
     justify-content: start;

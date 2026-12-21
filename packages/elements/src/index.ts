@@ -18,6 +18,7 @@ export { SfPlot, SfPlotPoint } from './sf-plot.js';
 export { SfQuad } from './sf-quad.js';
 export { SfRadial, SfRadialKey, SfRadialRing } from './sf-radial.js';
 export { SfReadout } from './sf-readout.js';
+export { SfSweep } from './sf-sweep.js';
 export { SfTab, SfTabPanel, SfTabs } from './sf-tabs.js';
 export { SfToggle } from './sf-toggle.js';
 export { SfViewport } from './sf-viewport.js';

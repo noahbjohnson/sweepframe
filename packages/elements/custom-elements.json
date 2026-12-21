@@ -982,7 +982,7 @@
               "type": {
                 "text": "(typeof tones)[number]"
               },
-              "description": "Color of the disc.",
+              "description": "Color of the disc. The keys take a contrasting color.",
               "default": "'tertiary'",
               "attribute": "tone",
               "reflects": true
@@ -1165,7 +1165,7 @@
               "type": {
                 "text": "(typeof tones)[number]"
               },
-              "description": "Color of the disc.",
+              "description": "Color of the disc. The keys take a contrasting color.",
               "default": "'tertiary'",
               "fieldName": "tone"
             },
@@ -1948,6 +1948,18 @@
             },
             {
               "kind": "field",
+              "name": "side",
+              "privacy": "public",
+              "type": {
+                "text": "'start' | 'end'"
+              },
+              "description": "Which side the thick part of the bracket sits on: `start` (default) or `end`.",
+              "default": "'start'",
+              "attribute": "side",
+              "reflects": true
+            },
+            {
+              "kind": "field",
               "name": "ids",
               "type": {
                 "text": "object"
@@ -2002,6 +2014,15 @@
               "description": "Whether a collapsible panel is closed.",
               "default": "false",
               "fieldName": "collapsed"
+            },
+            {
+              "name": "side",
+              "type": {
+                "text": "'start' | 'end'"
+              },
+              "description": "Which side the thick part of the bracket sits on: `start` (default) or `end`.",
+              "default": "'start'",
+              "fieldName": "side"
             }
           ],
           "superclass": {
@@ -2477,11 +2498,11 @@
       "declarations": [
         {
           "kind": "class",
-          "description": "A radial dial: rings of wedge-shaped keys around a hub, like the round selectors on the\nconsoles. Put `sf-radial-ring` elements inside, each holding `sf-radial-key` elements;\nthe first ring is the innermost. A key can reach outward across several rings with\n`depth`, which makes the fanned, lopsided dials. Anything in the `center` slot sits on\nthe hub, and an `sf-dpad` there is sized to fit.\n\nThe dial is one tab stop. Left and Right move along a ring, Up and Down move between\nrings, Home and End jump to the ends of a ring, and Enter or Space presses the key.",
+          "description": "A radial dial: rings of wedge-shaped keys around a hub, like the round selectors on the\nconsoles. Put `sf-radial-ring` elements inside, each holding `sf-radial-key` elements;\nthe first ring is the innermost. A key can reach outward across several rings with\n`depth`, which makes the fanned, lopsided dials. Leave the rings outside a deep key\n`blank` over its span, or it will cover their keys. Anything in the `center` slot sits\non the hub, which grows to hold it; an `sf-dpad` there is sized to fit.\n\nThe dial is one tab stop. Left and Right move along a ring, Up and Down move between\nrings, Home and End jump to the ends of a ring, and Enter or Space presses the key.",
           "name": "SfRadial",
           "cssProperties": [
             {
-              "description": "Diameter of the dial. Defaults to thirteen control heights.",
+              "description": "Diameter of the dial. Defaults to thirteen control heights. The dial never shrinks below what its rings and hub content need.",
               "name": "--sf-radial-size"
             }
           ],
@@ -2542,6 +2563,32 @@
             },
             {
               "kind": "field",
+              "name": "gap",
+              "type": {
+                "text": "number"
+              },
+              "privacy": "private",
+              "default": "4"
+            },
+            {
+              "kind": "field",
+              "name": "reach",
+              "type": {
+                "text": "number"
+              },
+              "privacy": "private",
+              "default": "1"
+            },
+            {
+              "kind": "field",
+              "name": "centered",
+              "type": {
+                "text": "ResizeObserver | undefined"
+              },
+              "privacy": "private"
+            },
+            {
+              "kind": "field",
               "name": "resizes",
               "type": {
                 "text": "ResizeObserver | undefined"
@@ -2561,6 +2608,23 @@
               "name": "hubShare",
               "privacy": "private",
               "readonly": true
+            },
+            {
+              "kind": "field",
+              "name": "hubRadius",
+              "privacy": "private",
+              "description": "The hub's radius in pixels: its share of the dial, or enough to hold its content.",
+              "readonly": true
+            },
+            {
+              "kind": "method",
+              "name": "measureCenter",
+              "privacy": "private"
+            },
+            {
+              "kind": "method",
+              "name": "onCenterChange",
+              "privacy": "private"
             },
             {
               "kind": "method",
@@ -3203,6 +3267,125 @@
           "declaration": {
             "name": "SfReadout",
             "module": "src/sf-readout.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "src/sf-sweep.ts",
+      "declarations": [
+        {
+          "kind": "class",
+          "description": "A sweep: one continuous S-shaped band joining two regions. A bar runs across the top of\nthe first region, turns down into a shared arm, and turns again into a bar under the\nsecond region. With `flip`, the band is mirrored.",
+          "name": "SfSweep",
+          "cssProperties": [
+            {
+              "description": "Width of the shared arm. Defaults to three control heights.",
+              "name": "--sf-sweep-arm"
+            },
+            {
+              "description": "Thickness of the two bars. Defaults to the bar thickness.",
+              "name": "--sf-sweep-bar"
+            }
+          ],
+          "cssParts": [
+            {
+              "description": "The whole layout.",
+              "name": "sweep"
+            }
+          ],
+          "slots": [
+            {
+              "description": "The first region, under the top bar.",
+              "name": ""
+            },
+            {
+              "description": "The second region, over the bottom bar.",
+              "name": "second"
+            }
+          ],
+          "members": [
+            {
+              "kind": "field",
+              "name": "tone",
+              "privacy": "public",
+              "type": {
+                "text": "(typeof tones)[number]"
+              },
+              "description": "The color of the band.",
+              "default": "'primary'",
+              "attribute": "tone",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "flip",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Mirror the band: the top bar runs over the end side.",
+              "default": "false",
+              "attribute": "flip",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "label",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "description": "Names the two regions as one group.",
+              "default": "''",
+              "attribute": "label"
+            }
+          ],
+          "attributes": [
+            {
+              "name": "tone",
+              "type": {
+                "text": "(typeof tones)[number]"
+              },
+              "description": "The color of the band.",
+              "default": "'primary'",
+              "fieldName": "tone"
+            },
+            {
+              "name": "flip",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Mirror the band: the top bar runs over the end side.",
+              "default": "false",
+              "fieldName": "flip"
+            },
+            {
+              "name": "label",
+              "type": {
+                "text": "string"
+              },
+              "description": "Names the two regions as one group.",
+              "default": "''",
+              "fieldName": "label"
+            }
+          ],
+          "superclass": {
+            "name": "LitElement",
+            "package": "lit"
+          },
+          "tagName": "sf-sweep",
+          "customElement": true
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "SfSweep",
+          "declaration": {
+            "name": "SfSweep",
+            "module": "src/sf-sweep.ts"
           }
         }
       ]

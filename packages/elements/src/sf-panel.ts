@@ -20,6 +20,7 @@ export class SfPanel extends LitElement {
     heading: { type: String },
     collapsible: { type: Boolean, reflect: true },
     collapsed: { type: Boolean, reflect: true },
+    side: { type: String, reflect: true },
   };
 
   static override styles = [
@@ -89,6 +90,8 @@ export class SfPanel extends LitElement {
   declare collapsible: boolean;
   /** Whether a collapsible panel is closed. */
   declare collapsed: boolean;
+  /** Which side the thick part of the bracket sits on: `start` (default) or `end`. */
+  declare side: 'start' | 'end';
 
   private readonly ids = { heading: `sf-panel-heading-${++uid}`, body: `sf-panel-body-${uid}` };
 
@@ -97,6 +100,7 @@ export class SfPanel extends LitElement {
     this.heading = '';
     this.collapsible = false;
     this.collapsed = false;
+    this.side = 'start';
   }
 
   private toggle() {
@@ -124,7 +128,7 @@ export class SfPanel extends LitElement {
   override render() {
     const collapsed = this.collapsible && this.collapsed;
     return html`<section
-      class="sf-panel ${collapsed ? 'sf-panel--collapsed' : ''}"
+      class="sf-panel ${collapsed ? 'sf-panel--collapsed' : ''} ${this.side === 'end' ? 'sf-panel--end' : ''}"
       part="panel"
       aria-labelledby=${this.heading ? this.ids.heading : nothing}
     >

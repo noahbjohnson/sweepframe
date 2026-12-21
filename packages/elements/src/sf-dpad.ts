@@ -65,7 +65,7 @@ export class SfDpad extends LitElement {
   declare leftLabel: string;
   /** Accessible name of the right key. */
   declare rightLabel: string;
-  /** Color of the disc. */
+  /** Color of the disc. The keys take a contrasting color. */
   declare tone: (typeof tones)[number];
   /** Disables every key. */
   declare disabled: boolean;
@@ -145,7 +145,7 @@ export class SfDpad extends LitElement {
       class="sf-dpad"
       role="group"
       aria-label=${this.label}
-      style="--sf-dpad-color:var(--sf-color-${tone})"
+      style="--sf-dpad-color:var(--sf-color-${tone});--sf-dpad-key:var(--sf-color-${tone === 'accent' ? 'tertiary' : 'accent'});--sf-dpad-center:var(--sf-color-${tone === 'primary' ? 'secondary' : 'primary'})"
       @keydown=${this.onKeydown}
       @keyup=${this.onKeyup}
       @pointerup=${this.release}

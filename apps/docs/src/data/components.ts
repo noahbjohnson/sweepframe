@@ -84,6 +84,15 @@ export const entries: Entry[] = [
     story: 'elements-sf-panel--default',
     demos: [
       {
+        title: 'Bracket on the end side',
+        html: `<sf-panel heading="Primary access" side="end">
+  <sf-button-group label="Access">
+    <sf-button>Open</sf-button>
+    <sf-button tone="secondary">Seal</sf-button>
+  </sf-button-group>
+</sf-panel>`,
+      },
+      {
         title: 'A panel',
         html: `<sf-panel heading="Status">
   <sf-readout value="47" label="Systems"></sf-readout>
@@ -243,6 +252,46 @@ export const entries: Entry[] = [
   <sf-hook orientation="bottom-start" tone="tertiary" label="Bank 3"><p class="sf-status">Bottom start</p></sf-hook>
   <sf-hook orientation="bottom-end" tone="accent" label="Bank 4"><p class="sf-status">Bottom end</p></sf-hook>
 </div>`,
+      },
+    ],
+  },
+  {
+    slug: 'sweep',
+    name: 'sf-sweep',
+    kind: 'element',
+    group: 'Structure',
+    summary: 'One continuous S-shaped band joining two regions.',
+    story: 'elements-sf-sweep--default',
+    demos: [
+      {
+        title: 'Two regions, one band',
+        note: 'The default slot sits under the top bar and the second slot sits over the bottom bar. With a label, the two regions are one named group.',
+        html: `<sf-sweep label="Operations">
+  <div class="sf-key-grid" style="--sf-key-grid-columns:3">
+    <sf-button>Scan</sf-button>
+    <sf-button tone="secondary">Trace</sf-button>
+    <span class="sf-key-grid__number">30</span>
+    <sf-button tone="accent">Route</sf-button>
+    <sf-button>Relay</sf-button>
+    <span class="sf-key-grid__number">44</span>
+  </div>
+  <div slot="second" class="sf-key-grid" style="--sf-key-grid-columns:3">
+    <span class="sf-key-grid__number">55</span>
+    <sf-button tone="secondary">Vent</sf-button>
+    <sf-button tone="accent">Seal</sf-button>
+    <span class="sf-key-grid__number">32</span>
+    <sf-button>Trim</sf-button>
+    <sf-button tone="secondary">Bias</sf-button>
+  </div>
+</sf-sweep>`,
+      },
+      {
+        title: 'Flipped',
+        note: 'flip mirrors the band. --sf-sweep-arm sets the width of the shared arm.',
+        html: `<sf-sweep flip tone="secondary" style="--sf-sweep-arm:4rem">
+  <p class="sf-status">First region</p>
+  <p slot="second" class="sf-status">Second region</p>
+</sf-sweep>`,
       },
     ],
   },

@@ -1,0 +1,86 @@
+/*
+ * A sweep: one continuous S-shaped band joining two regions. A bar runs across the top of
+ * the first region, turns down into a shared arm, and turns again into a bar under the
+ * second region. It is drawn as two elbows that overlap along the straight middle of the
+ * arm, each stopping short of the other's turn.
+ *
+ * Markup: .sf-sweep > .sf-elbow.sf-sweep__upper + .sf-elbow.sf-sweep__lower (decorative)
+ * + .sf-sweep__first + .sf-sweep__second.
+ */
+@layer sf.layout {
+  .sf-sweep {
+    --sf-sweep-arm: round(calc(var(--sf-control-height) * 3), 1px);
+    --sf-sweep-bar: var(--sf-bar-thickness);
+    --sf-sweep-outer: round(calc(var(--sf-sweep-arm) * 0.5), 1px);
+    --sf-sweep-inner: round(calc(var(--sf-sweep-outer) * var(--sf-geometry-inner-ratio)), 1px);
+    --sf-sweep-color: var(--sf-color-primary);
+    --sf-sweep-clear: max(calc(var(--sf-segment-gap) * 3), calc(var(--sf-sweep-inner) * 0.3));
+    --sf-sweep-turn: max(calc(var(--sf-sweep-outer) - var(--sf-sweep-bar)), var(--sf-sweep-inner));
+
+    display: grid;
+
+    /* Each region is at least as wide as its content, so content never slides under the arm. */
+    grid-template-columns: minmax(min-content, 1fr) var(--sf-sweep-arm) minmax(min-content, 1fr);
+    grid-template-rows: var(--sf-sweep-bar) var(--sf-sweep-turn) auto var(--sf-sweep-turn) var(--sf-sweep-bar);
+  }
+
+  .sf-sweep > .sf-elbow {
+    --sf-elbow-arm: var(--sf-sweep-arm);
+    --sf-elbow-bar: var(--sf-sweep-bar);
+    --sf-elbow-outer: var(--sf-sweep-outer);
+    --sf-elbow-inner: var(--sf-sweep-inner);
+
+    min-inline-size: 0;
+    min-block-size: 0;
+    background: var(--sf-sweep-color);
+    pointer-events: none;
+  }
+
+  .sf-sweep__upper {
+    grid-column: 1 / 3;
+    grid-row: 1 / 4;
+  }
+
+  .sf-sweep__lower {
+    grid-column: 2 / 4;
+    grid-row: 3 / 6;
+  }
+
+  .sf-sweep__first,
+  .sf-sweep__second {
+    min-inline-size: 0;
+  }
+
+  .sf-sweep__first {
+    grid-column: 1;
+    grid-row: 2 / 6;
+    padding-block-start: var(--sf-sweep-clear);
+    padding-inline-end: var(--sf-sweep-clear);
+  }
+
+  .sf-sweep__second {
+    grid-column: 3;
+    grid-row: 1 / 5;
+    padding-block-end: var(--sf-sweep-clear);
+    padding-inline-start: var(--sf-sweep-clear);
+  }
+
+  /* Flipped: the top bar runs over the end side and the bottom bar under the start side. */
+  .sf-sweep--flip > .sf-sweep__upper {
+    grid-column: 2 / 4;
+  }
+
+  .sf-sweep--flip > .sf-sweep__lower {
+    grid-column: 1 / 3;
+  }
+
+  .sf-sweep--flip > .sf-sweep__first {
+    grid-column: 3;
+    padding-inline: var(--sf-sweep-clear) 0;
+  }
+
+  .sf-sweep--flip > .sf-sweep__second {
+    grid-column: 1;
+    padding-inline: 0 var(--sf-sweep-clear);
+  }
+}
