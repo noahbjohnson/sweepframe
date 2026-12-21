@@ -104,11 +104,16 @@ export class SfRadial extends LitElement {
         pointer-events: none;
       }
 
-      /* Selected is marked by a band along the rim as well as by a lighter fill. */
+      /*
+       * Selected is marked by an outline inside the wedge as well as by a lighter fill.
+       * The outline is closed and has the key's color on both sides, so it reads as a
+       * frame on the key and not as a gap between keys.
+       */
       .key .mark {
         fill: none;
         stroke: var(--sf-color-surface);
-        stroke-width: 3;
+        stroke-width: 2;
+        stroke-linejoin: round;
         pointer-events: none;
       }
 
@@ -334,12 +339,9 @@ export class SfRadial extends LitElement {
     ].join('');
   }
 
+  /** The selected mark: the wedge's own outline, drawn a little inside its edge. */
   private mark(wedge: Wedge, gap: number) {
-    const radius = wedge.outer - gap / 2 - 5;
-    const inset = (Math.asin(Math.min(1, (gap / 2 + 4) / radius)) * 180) / Math.PI;
-    const to = Math.min(wedge.to, wedge.from + 359.9);
-    const large = to - wedge.from - 2 * inset > 180 ? 1 : 0;
-    return `M${this.point(radius, wedge.from + inset)}A${radius} ${radius} 0 ${large} 1 ${this.point(radius, to - inset)}`;
+    return this.shape(wedge, gap + 12);
   }
 
   private press(wedge: Wedge) {

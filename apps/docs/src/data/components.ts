@@ -578,7 +578,7 @@ export const entries: Entry[] = [
       },
       {
         title: 'Choosing one',
-        note: 'The dial reports the key that was pressed with sf-select. The page marks the chosen key selected, which shows as a band along its rim as well as a lighter fill.',
+        note: 'The dial reports the key that was pressed with sf-select. The page marks the chosen key selected, which shows as an outline inside its edge as well as a lighter fill.',
         html: `<sf-radial id="docs-bearing" label="Bearing" hub="0.45" style="--sf-radial-size:18rem">
   <sf-radial-ring start="-22.5">
     <sf-radial-key label="Bearing 000" selected>000</sf-radial-key>

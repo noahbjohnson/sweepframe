@@ -2693,7 +2693,8 @@
                     "text": "number"
                   }
                 }
-              ]
+              ],
+              "description": "The selected mark: the wedge's own outline, drawn a little inside its edge."
             },
             {
               "kind": "method",
