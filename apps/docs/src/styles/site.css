@@ -13,8 +13,12 @@ body {
   min-block-size: calc(100dvh - 2 * clamp(0.5rem, 2vw, 1.5rem));
 }
 
-/* On wider screens the frame stays the height of the window and the page scrolls inside it. */
-@media (width >= 40rem) {
+/*
+ * On wider screens the frame stays the height of the window and the page scrolls inside it.
+ * A short window, such as a phone on its side, would leave only a sliver for the content,
+ * so there the frame grows and the page scrolls as a whole.
+ */
+@media (width >= 40rem) and (height >= 32rem) {
   .docs-site-frame {
     block-size: calc(100dvh - 2 * clamp(0.5rem, 2vw, 1.5rem));
     min-block-size: 0;
@@ -130,6 +134,9 @@ body {
 .docs-example {
   margin-block: 1rem;
   padding: 1rem;
+
+  /* A demo wider than a phone scrolls inside its own box and never widens the page. */
+  overflow-x: auto;
   border: 1px solid color-mix(in srgb, var(--sf-color-on-surface) 25%, var(--sf-color-surface));
 }
 
@@ -232,6 +239,21 @@ body {
   align-items: flex-start;
   padding: var(--sf-space-6);
   border: 1px solid color-mix(in srgb, var(--sf-color-on-surface) 25%, var(--sf-color-surface));
+
+  /* A demo wider than a phone scrolls inside its own box and never widens the page. */
+  max-inline-size: 100%;
+  overflow-x: auto;
+}
+
+.docs-stage:focus-visible {
+  outline: 2px solid var(--sf-color-focus);
+  outline-offset: 2px;
+}
+
+@media (width < 40rem) {
+  .docs-stage {
+    padding: var(--sf-space-3);
+  }
 }
 
 /* Things that should fill the stage's width, not sit side by side. */
@@ -295,7 +317,8 @@ body {
 }
 
 .docs-code summary {
-  margin-block-start: var(--sf-space-3);
+  /* Tall enough to tap comfortably. */
+  padding-block: 0.75rem;
   color: var(--sf-color-secondary);
   cursor: pointer;
   letter-spacing: var(--sf-font-tracking);
@@ -345,4 +368,33 @@ body {
 
 .docs-layout {
   scroll-margin-block-start: 1rem;
+}
+
+/*
+ * On a phone the display settings sit behind a disclosure so the page starts sooner. On
+ * wide screens the disclosure is opened as the page loads and its summary is hidden.
+ */
+.docs-settings-toggle > summary {
+  padding-block: 0.75rem;
+  color: var(--sf-color-secondary);
+  cursor: pointer;
+  letter-spacing: var(--sf-font-tracking);
+  text-transform: uppercase;
+}
+
+.docs-settings-toggle > summary:focus-visible {
+  outline: 2px solid var(--sf-color-focus);
+  outline-offset: 2px;
+}
+
+@media (width >= 40rem) {
+  .docs-settings-toggle > summary {
+    display: none;
+  }
+}
+
+@media (pointer: coarse) {
+  .docs-settings select {
+    min-block-size: 2.75rem;
+  }
 }

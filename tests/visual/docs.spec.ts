@@ -79,6 +79,40 @@ test('the Motion setting pauses the loops on the page and is remembered', async 
   expect(new Set(states)).toEqual(new Set(['paused']));
 });
 
+test('on a phone no page is wider than the screen, and wide demos scroll in their own box', async ({
+  browser,
+}) => {
+  const context = await browser.newContext({
+    viewport: { width: 360, height: 740 },
+    hasTouch: true,
+    reducedMotion: 'reduce',
+  });
+  const page = await context.newPage();
+  for (const path of [
+    '/',
+    '/layouts/',
+    '/components/hook/',
+    '/components/sweep/',
+    '/components/radial/',
+    '/components/strip/',
+    '/guide/controls/',
+  ]) {
+    await page.goto(`${docs}${path}`);
+    await page.locator('sf-frame:defined').first().waitFor();
+    await page.waitForTimeout(200);
+    const width = await page.evaluate(() => document.documentElement.scrollWidth);
+    expect(width, path).toBeLessThanOrEqual(360);
+  }
+  // A demo that scrolls sideways can be reached with the keyboard.
+  await page.goto(`${docs}/components/sweep/`);
+  await expect(page.locator('.docs-stage[tabindex="0"]').first()).toBeVisible();
+  // The settings start folded away, and open on request.
+  await expect(page.getByLabel('Theme')).toBeHidden();
+  await page.getByText('Display settings').click();
+  await expect(page.getByLabel('Theme')).toBeVisible();
+  await context.close();
+});
+
 test('a component page lists its reference from the manifest', async ({ page }) => {
   await page.goto(`${docs}/components/tabs/`);
   await expect(page.getByRole('heading', { name: 'Reference: sf-tabs' })).toBeVisible();

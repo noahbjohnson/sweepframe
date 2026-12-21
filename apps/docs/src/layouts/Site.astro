@@ -83,6 +83,10 @@ const settings = [
       } catch {
         // Storage can be unavailable; the defaults apply.
       }
+      // On a touch screen, start with the roomier density unless one was chosen.
+      if (!document.documentElement.hasAttribute('data-sf-density') && matchMedia('(pointer: coarse)').matches) {
+        document.documentElement.setAttribute('data-sf-density', 'comfortable');
+      }
     </script>
   </head>
   <body class="sf-root">
@@ -107,6 +111,8 @@ const settings = [
         >Source</a
       >
       <main class={Astro.props.wide ? 'docs-main docs-main--wide' : 'docs-main'}>
+        <details class="docs-settings-toggle" id="docs-settings">
+          <summary>Display settings</summary>
         <form class="docs-settings" aria-label="Display settings for this site">
           {
             settings.map((setting) => (
@@ -119,12 +125,36 @@ const settings = [
             ))
           }
         </form>
+        </details>
+        <script is:inline>
+          // Open on wide screens, where the summary is hidden; a phone starts with it closed.
+          if (matchMedia('(width >= 40rem)').matches) document.getElementById('docs-settings').open = true;
+        </script>
         <slot />
       </main>
     </sf-frame>
     <script>
       import { defineSweepframe } from '@sweepframe/elements';
       defineSweepframe();
+
+      // A demo that is wider than its box scrolls sideways, so it must be reachable by
+      // keyboard: such a box takes focus, and loses it again when it no longer scrolls.
+      const stages = document.querySelectorAll<HTMLElement>('.docs-stage');
+      const reach = () => {
+        for (const stage of stages) {
+          if (stage.scrollWidth > stage.clientWidth + 1) {
+            stage.tabIndex = 0;
+            stage.setAttribute('role', 'group');
+            stage.setAttribute('aria-label', 'Demo, scrolls sideways');
+          } else {
+            stage.removeAttribute('tabindex');
+            stage.removeAttribute('role');
+            stage.removeAttribute('aria-label');
+          }
+        }
+      };
+      customElements.whenDefined('sf-frame').then(() => requestAnimationFrame(reach));
+      addEventListener('resize', reach);
 
       // The display settings: set the attribute on the page and remember the choice.
       for (const select of document.querySelectorAll<HTMLSelectElement>('[data-setting]')) {
