@@ -65,7 +65,7 @@ test('a component page lists its reference from the manifest', async ({ page }) 
 
 test('the chart layout steers with the direction pad', async ({ page }) => {
   await page.goto(`${docs}/layouts/`);
-  await page.locator('sf-dpad:defined').waitFor();
+  await page.locator('#showcase-dpad:defined').waitFor();
   await page
     .getByRole('group', { name: 'Steer the craft' })
     .getByRole('button', { name: 'Right' })
@@ -82,7 +82,7 @@ test('the chart layout steers with the direction pad', async ({ page }) => {
 test('a long page scrolls inside the frame and never behind it', async ({ page }) => {
   await page.setViewportSize({ width: 1280, height: 900 });
   await page.goto(`${docs}/layouts/`);
-  await page.locator('sf-dpad:defined').waitFor();
+  await page.locator('#showcase-dpad:defined').waitFor();
   const heights = await page.evaluate(() => [document.documentElement.scrollHeight, innerHeight]);
   expect(heights[0]).toBe(heights[1]);
 });

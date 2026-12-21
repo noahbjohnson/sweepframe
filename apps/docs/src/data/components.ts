@@ -396,13 +396,13 @@ export const entries: Entry[] = [
       },
       {
         title: 'Words, more rings and other hubs',
-        note: 'Text on a key is one line and is not shrunk to fit, so keep it short and give the full name in label. The hub can hold a button or a readout, or be left out with hub="0".',
+        note: 'Text on a key is one line and is not shrunk to fit, so keep it short. A label can give a fuller name, and should include the words shown on the key. The hub can hold a button or a readout, or be left out with hub="0".',
         html: `<sf-radial label="Weapons" hub="0.5" style="--sf-radial-size:15rem">
   <sf-radial-ring start="-45">
-    <sf-radial-key label="Fore array">Fore</sf-radial-key>
-    <sf-radial-key label="Starboard array" tone="secondary">Star</sf-radial-key>
-    <sf-radial-key label="Aft array" tone="accent">Aft</sf-radial-key>
-    <sf-radial-key label="Port array" tone="primary">Port</sf-radial-key>
+    <sf-radial-key>Fore</sf-radial-key>
+    <sf-radial-key label="Star side" tone="secondary">Star</sf-radial-key>
+    <sf-radial-key tone="accent">Aft</sf-radial-key>
+    <sf-radial-key label="Port side" tone="primary">Port</sf-radial-key>
   </sf-radial-ring>
   <sf-button slot="center" tone="primary">Fire</sf-button>
 </sf-radial>
