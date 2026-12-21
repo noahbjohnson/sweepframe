@@ -56,6 +56,29 @@ test('the display settings change every demo and are remembered', async ({ page 
   await expect(page.getByLabel('Theme')).toHaveValue('emissary');
 });
 
+test('the Motion setting pauses the loops on the page and is remembered', async ({ page }) => {
+  await page.goto(`${docs}/components/data-cascade/`);
+  await page.locator('sf-data-cascade:defined').first().waitFor();
+  const cells = () =>
+    page
+      .locator('sf-data-cascade')
+      .first()
+      .evaluate((el) => el.shadowRoot?.textContent);
+  const first = await cells();
+  await page.waitForTimeout(1200);
+  expect(await cells()).not.toBe(first);
+  await page.getByLabel('Motion').selectOption('paused');
+  await page.waitForTimeout(300);
+  const held = await cells();
+  await page.waitForTimeout(1200);
+  expect(await cells()).toBe(held);
+  await page.goto(`${docs}/components/strip/`);
+  await expect(page.locator('html')).toHaveAttribute('data-sf-motion', 'paused');
+  const states = await page.evaluate(() => document.getAnimations().map((a) => a.playState));
+  expect(states.length).toBeGreaterThan(0);
+  expect(new Set(states)).toEqual(new Set(['paused']));
+});
+
 test('a component page lists its reference from the manifest', async ({ page }) => {
   await page.goto(`${docs}/components/tabs/`);
   await expect(page.getByRole('heading', { name: 'Reference: sf-tabs' })).toBeVisible();

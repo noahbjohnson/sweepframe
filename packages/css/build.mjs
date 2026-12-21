@@ -43,6 +43,7 @@ const files = [
   'layout/wall.css',
   'layout/frame-narrow.css',
   'utilities.css',
+  'motion.css',
 ];
 const tokens = await readFile(require.resolve('@sweepframe/tokens/tokens.css'), 'utf8');
 const parts = await Promise.all(

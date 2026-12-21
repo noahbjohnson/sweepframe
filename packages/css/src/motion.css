@@ -1,0 +1,123 @@
+/*
+ * Looping motion: decoration that keeps running, like the live consoles. Three things
+ * always hold. It is off for anyone who asks for reduced motion. It pauses inside any
+ * element with data-sf-motion="paused". And nothing flashes faster than once a second,
+ * far below the three flashes a second that can trigger seizures.
+ */
+@layer sf.tokens {
+  [data-sf-motion="paused"] {
+    --sf-motion-play: paused;
+  }
+
+  [data-sf-motion="running"] {
+    --sf-motion-play: running;
+  }
+}
+
+@layer sf.utilities {
+  @media (prefers-reduced-motion: no-preference) {
+    /* An alert's cap and pattern pulse for as long as the alert is shown. */
+    .sf-alert--pulse .sf-alert__cap,
+    .sf-alert--pulse .sf-alert__pattern {
+      animation: sf-alert-pulse 1.2s ease-in-out infinite;
+      animation-play-state: var(--sf-motion-play, running);
+    }
+
+    /* A status line that blinks slowly, for "working" and "stand by". */
+    .sf-status--blink {
+      animation: sf-blink 1.6s ease-in-out infinite;
+      animation-play-state: var(--sf-motion-play, running);
+    }
+
+    /* A strip whose blocks light one after another. */
+    .sf-strip--chase > .sf-strip__block {
+      animation: sf-chase 2.8s linear infinite;
+      animation-play-state: var(--sf-motion-play, running);
+    }
+
+    .sf-strip--chase > :nth-child(2) { animation-delay: 0.2s; }
+    .sf-strip--chase > :nth-child(3) { animation-delay: 0.4s; }
+    .sf-strip--chase > :nth-child(4) { animation-delay: 0.6s; }
+    .sf-strip--chase > :nth-child(5) { animation-delay: 0.8s; }
+    .sf-strip--chase > :nth-child(6) { animation-delay: 1s; }
+    .sf-strip--chase > :nth-child(7) { animation-delay: 1.2s; }
+    .sf-strip--chase > :nth-child(8) { animation-delay: 1.4s; }
+    .sf-strip--chase > :nth-child(n + 9) { animation-delay: 1.6s; }
+
+    /* A line that travels down a viewport. */
+    .sf-viewport__scan {
+      animation: sf-scan 3.2s linear infinite;
+      animation-play-state: var(--sf-motion-play, running);
+    }
+
+    /* A beam that turns about the center of a plot. */
+    .sf-plot__sweep::before {
+      animation: sf-turn 5s linear infinite;
+      animation-play-state: var(--sf-motion-play, running);
+    }
+  }
+
+  /* The scan line and the beam are only drawn while they can move. */
+  .sf-viewport__scan {
+    position: absolute;
+    inset-inline: 0;
+    inset-block-start: 0;
+    display: none;
+    block-size: 18%;
+    background: linear-gradient(
+      to bottom,
+      transparent,
+      color-mix(in srgb, var(--sf-viewport-color, var(--sf-color-secondary)) 30%, transparent) 92%,
+      var(--sf-viewport-color, var(--sf-color-secondary)) 92%
+    );
+    pointer-events: none;
+    translate: 0 -100%;
+  }
+
+  .sf-plot__sweep {
+    position: absolute;
+    inset: 0;
+    display: none;
+    overflow: hidden;
+    pointer-events: none;
+  }
+
+  .sf-plot__sweep::before {
+    content: "";
+    position: absolute;
+    inset-block-start: 50%;
+    inset-inline-start: 50%;
+    inline-size: 230%;
+    aspect-ratio: 1;
+    background: conic-gradient(
+      transparent 0 300deg,
+      color-mix(in srgb, var(--sf-color-accent) 45%, transparent) 360deg
+    );
+    translate: -50% -50%;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .sf-viewport__scan,
+    .sf-plot__sweep {
+      display: block;
+    }
+  }
+
+  @keyframes sf-blink {
+    50% { opacity: 0.3; }
+  }
+
+  @keyframes sf-chase {
+    0%, 24%, 100% { filter: none; }
+    8% { filter: brightness(1.45); }
+  }
+
+  @keyframes sf-scan {
+    from { inset-block-start: 0; }
+    to { inset-block-start: 118%; }
+  }
+
+  @keyframes sf-turn {
+    to { rotate: 1turn; }
+  }
+}

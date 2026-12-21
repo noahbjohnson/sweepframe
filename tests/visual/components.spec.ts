@@ -189,7 +189,9 @@ test.describe('sf-alert', () => {
     await expect(page.getByRole('status')).toHaveText('Yellow alert');
   });
 
-  test('pulse stops within five seconds and is off under reduced motion', async ({ page }) => {
+  test('pulse loops slowly, pauses on request and is off under reduced motion', async ({
+    page,
+  }) => {
     await story(page, 'elements-sf-alert--pulse');
     const timing = () =>
       page.evaluate(() => {
@@ -198,12 +200,16 @@ test.describe('sf-alert', () => {
           ?.shadowRoot?.querySelector('.sf-alert__cap') as HTMLElement;
         return cap.getAnimations().map((a) => {
           const t = a.effect?.getComputedTiming();
-          return Number(t?.duration) * Number(t?.iterations);
+          return [Number(t?.duration), t?.iterations, a.playState];
         });
       });
-    const durations = await timing();
-    expect(durations.length).toBe(1);
-    expect(durations[0]).toBeLessThanOrEqual(5000);
+    // One dip per cycle of at least a second: far below three flashes a second.
+    const [[duration, iterations, state]] = await timing();
+    expect(duration).toBeGreaterThanOrEqual(1000);
+    expect(iterations).toBe(Number.POSITIVE_INFINITY);
+    expect(state).toBe('running');
+    await page.evaluate(() => document.body.setAttribute('data-sf-motion', 'paused'));
+    expect((await timing())[0]?.[2]).toBe('paused');
     await page.emulateMedia({ reducedMotion: 'reduce' });
     await story(page, 'elements-sf-alert--pulse');
     expect(await timing()).toEqual([]);
@@ -238,8 +244,21 @@ test.describe('sf-data-cascade', () => {
     expect((await cells(page)).length).toBe(80);
   });
 
-  test('changes, then holds still after five seconds', async ({ page }) => {
+  test('keeps changing, and holds still inside a paused region', async ({ page }) => {
     await story(page, 'elements-sf-data-cascade--cascade');
+    await page.waitForTimeout(5600);
+    const late = await cells(page);
+    await page.waitForTimeout(1200);
+    expect(await cells(page)).not.toEqual(late);
+    await page.evaluate(() => document.body.setAttribute('data-sf-motion', 'paused'));
+    await page.waitForTimeout(300);
+    const held = await cells(page);
+    await page.waitForTimeout(1000);
+    expect(await cells(page)).toEqual(held);
+  });
+
+  test('with settle, changes and then holds still after five seconds', async ({ page }) => {
+    await story(page, 'elements-sf-data-cascade--settle');
     const first = await cells(page);
     await page.waitForTimeout(1000);
     expect(await cells(page)).not.toEqual(first);
@@ -257,7 +276,7 @@ test.describe('sf-data-cascade', () => {
     expect(await cells(page)).toEqual(first);
   });
 
-  test('pause stops a continuous cascade', async ({ page }) => {
+  test('pause stops the cascade', async ({ page }) => {
     await story(page, 'elements-sf-data-cascade--continuous');
     await page.getByRole('switch', { name: 'Pause' }).click();
     const paused = await cells(page);
@@ -959,5 +978,61 @@ test.describe('fit and contrast guards', () => {
       });
     });
     expect(justify).toBe('center');
+  });
+});
+
+test.describe('looping motion', () => {
+  const running = (page: Page) =>
+    page.evaluate(() => {
+      const all: Animation[] = [];
+      const walk = (root: Document | ShadowRoot) => {
+        all.push(...root.getAnimations());
+        for (const el of root.querySelectorAll('*')) if (el.shadowRoot) walk(el.shadowRoot);
+      };
+      walk(document);
+      return all.map((a) => ({
+        name: (a as CSSAnimation).animationName,
+        state: a.playState,
+        duration: Number(a.effect?.getComputedTiming().duration),
+        loops: a.effect?.getComputedTiming().iterations === Number.POSITIVE_INFINITY,
+      }));
+    });
+
+  test('every loop runs, and none cycles faster than once a second', async ({ page }) => {
+    await story(page, 'compositions-motion--loops');
+    const loops = await running(page);
+    const names = new Set(loops.map((loop) => loop.name));
+    for (const name of ['sf-alert-pulse', 'sf-blink', 'sf-chase', 'sf-scan', 'sf-turn']) {
+      expect(names, name).toContain(name);
+    }
+    for (const loop of loops) {
+      expect(loop.loops, loop.name).toBe(true);
+      expect(loop.state, loop.name).toBe('running');
+      expect(loop.duration, loop.name).toBeGreaterThanOrEqual(1000);
+    }
+  });
+
+  test('data-sf-motion="paused" pauses every loop inside it', async ({ page }) => {
+    await story(page, 'compositions-motion--paused');
+    const loops = await running(page);
+    expect(loops.length).toBeGreaterThan(5);
+    expect(new Set(loops.map((loop) => loop.state))).toEqual(new Set(['paused']));
+  });
+
+  test('nothing moves, and the scan line and beam are not drawn, under reduced motion', async ({
+    page,
+  }) => {
+    await page.emulateMedia({ reducedMotion: 'reduce' });
+    await story(page, 'compositions-motion--loops');
+    expect(await running(page)).toEqual([]);
+    const shown = await page.evaluate(() =>
+      ['sf-viewport', 'sf-plot'].map((tag) => {
+        const part = document
+          .querySelector(tag)
+          ?.shadowRoot?.querySelector('.sf-viewport__scan, .sf-plot__sweep') as HTMLElement;
+        return getComputedStyle(part).display;
+      }),
+    );
+    expect(shown).toEqual(['none', 'none']);
   });
 });

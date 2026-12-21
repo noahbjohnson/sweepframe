@@ -67,12 +67,19 @@ defineSweepframe();`}</code></pre>
         <code>data-sf-alert-frame</code> recolors a frame for the length of an alert. Set it
         to <code>red</code> for red and white, or to <code>blue</code> for blue and white.
       </li>
+      <li>
+        <code>data-sf-motion</code> set to <code>paused</code> holds every looping
+        animation inside it still.
+      </li>
     </ul>
 
     <h2>Accessibility</h2>
     <p>
-      Every theme meets WCAG 2.2 AA, no state is shown by color alone, and everything works
-      from the keyboard and respects reduced motion.
+      Every theme meets the WCAG 2.2 AA contrast levels, no state is shown by color alone,
+      and everything works from the keyboard. Some decoration loops, as it does on the
+      consoles: it never runs for anyone who asks for reduced motion, and
+      <code>data-sf-motion="paused"</code> stops it. A page that must meet WCAG in full
+      should offer its visitors that pause, as the Motion setting above does.
     </p>
 
     <h2>Next steps</h2>

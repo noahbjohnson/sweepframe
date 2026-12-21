@@ -62,6 +62,7 @@ declare module 'svelte/elements' {
       rows?: SfDataCascade['rows'];
       seed?: SfDataCascade['seed'];
       continuous?: SfDataCascade['continuous'];
+      settle?: SfDataCascade['settle'];
       paused?: SfDataCascade['paused'];
     };
     'sf-dpad': HTMLAttributes<SfDpad> & {
@@ -131,6 +132,7 @@ declare module 'svelte/elements' {
       'y-min'?: SfPlot['yMin'];
       yMax?: SfPlot['yMax'];
       'y-max'?: SfPlot['yMax'];
+      sweep?: SfPlot['sweep'];
     };
     'sf-plot-point': HTMLAttributes<SfPlotPoint> & {
       x?: SfPlotPoint['x'];
@@ -209,6 +211,7 @@ declare module 'svelte/elements' {
       label?: SfViewport['label'];
       brackets?: SfViewport['brackets'];
       grid?: SfViewport['grid'];
+      scan?: SfViewport['scan'];
       columns?: SfViewport['columns'];
       rows?: SfViewport['rows'];
       tone?: SfViewport['tone'];

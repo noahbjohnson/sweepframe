@@ -16,10 +16,10 @@ function generator(seed: number) {
  * A decorative data cascade: columns of numerals that change, as on the consoles. It is
  * hidden from assistive technology and carries no information.
  *
- * Motion is limited so it never distracts for long (WCAG 2.2.2): it changes for five
- * seconds after it appears and then holds still. Set `continuous` to keep it changing, and
- * give users a way to pause it, for example by toggling `paused`. With reduced motion
- * requested, it never changes.
+ * It keeps changing for as long as it is shown. It never changes for anyone who asks for
+ * reduced motion, and it holds still while `paused` is set or while it sits inside an
+ * element with `data-sf-motion="paused"`. Set `settle` to make it stop by itself after
+ * five seconds.
  *
  * @csspart cascade - The grid of columns.
  *
@@ -31,6 +31,7 @@ export class SfDataCascade extends LitElement {
     rows: { type: Number, reflect: true },
     seed: { type: Number, reflect: true },
     continuous: { type: Boolean, reflect: true },
+    settle: { type: Boolean, reflect: true },
     paused: { type: Boolean, reflect: true },
     cells: { state: true },
   };
@@ -55,8 +56,10 @@ export class SfDataCascade extends LitElement {
   declare rows: number;
   /** Seed for the numbers, so a page draws the same cascade every time. */
   declare seed: number;
-  /** Keep changing after the first five seconds. Pair it with a pause control. */
+  /** No longer needed: the cascade is continuous unless `settle` is set. */
   declare continuous: boolean;
+  /** Stop changing after five seconds. */
+  declare settle: boolean;
   /** Stop changing. */
   declare paused: boolean;
   declare cells: string[][];
@@ -71,6 +74,7 @@ export class SfDataCascade extends LitElement {
     this.rows = 8;
     this.seed = 47;
     this.continuous = false;
+    this.settle = false;
     this.paused = false;
     this.cells = [];
   }
@@ -95,7 +99,8 @@ export class SfDataCascade extends LitElement {
         Array.from({ length: this.rows }, () => this.number(column)),
       );
     }
-    if (changed.has('paused') || changed.has('continuous')) {
+    if (changed.has('paused') || changed.has('settle')) {
+      if (changed.has('settle')) this.stopAt = performance.now() + 5000;
       if (this.paused) this.stop();
       else this.start();
     }
@@ -122,10 +127,12 @@ export class SfDataCascade extends LitElement {
   }
 
   private tick() {
-    if (!this.continuous && performance.now() >= this.stopAt) {
+    if (this.settle && performance.now() >= this.stopAt) {
       this.stop();
       return;
     }
+    // An ancestor can pause every loop on the page.
+    if (getComputedStyle(this).getPropertyValue('--sf-motion-play').trim() === 'paused') return;
     const column = Math.floor(this.random() * this.columns);
     const row = Math.floor(this.random() * this.rows);
     const next = this.cells.map((cells) => [...cells]);

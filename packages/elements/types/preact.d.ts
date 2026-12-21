@@ -62,6 +62,7 @@ declare global {
         rows?: SfDataCascade['rows'];
         seed?: SfDataCascade['seed'];
         continuous?: SfDataCascade['continuous'];
+        settle?: SfDataCascade['settle'];
         paused?: SfDataCascade['paused'];
       };
       'sf-dpad': preact.HTMLAttributes<SfDpad> & {
@@ -129,6 +130,7 @@ declare global {
         'y-min'?: SfPlot['yMin'];
         yMax?: SfPlot['yMax'];
         'y-max'?: SfPlot['yMax'];
+        sweep?: SfPlot['sweep'];
       };
       'sf-plot-point': preact.HTMLAttributes<SfPlotPoint> & {
         x?: SfPlotPoint['x'];
@@ -204,6 +206,7 @@ declare global {
         label?: SfViewport['label'];
         brackets?: SfViewport['brackets'];
         grid?: SfViewport['grid'];
+        scan?: SfViewport['scan'];
         columns?: SfViewport['columns'];
         rows?: SfViewport['rows'];
         tone?: SfViewport['tone'];

@@ -1,4 +1,4 @@
-import { css, html, LitElement } from 'lit';
+import { css, html, LitElement, nothing } from 'lit';
 import { sweepframeStyles } from './styles.js';
 
 const tones = ['primary', 'secondary', 'tertiary', 'accent', 'alert', 'caution'] as const;
@@ -25,6 +25,7 @@ export class SfPlot extends LitElement {
     xMax: { type: Number, attribute: 'x-max' },
     yMin: { type: Number, attribute: 'y-min' },
     yMax: { type: Number, attribute: 'y-max' },
+    sweep: { type: Boolean, reflect: true },
   };
 
   static override styles = [
@@ -54,6 +55,8 @@ export class SfPlot extends LitElement {
   declare yMin: number;
   /** The y value at the top edge. */
   declare yMax: number;
+  /** Draw a beam that turns about the center. It is decoration and is off under reduced motion. */
+  declare sweep: boolean;
 
   constructor() {
     super();
@@ -64,6 +67,7 @@ export class SfPlot extends LitElement {
     this.xMax = 100;
     this.yMin = 0;
     this.yMax = 100;
+    this.sweep = false;
   }
 
   override connectedCallback() {
@@ -83,7 +87,9 @@ export class SfPlot extends LitElement {
 
   override render() {
     const style = `--sf-plot-columns:${Math.max(1, this.columns)};--sf-plot-rows:${Math.max(1, this.rows)}`;
-    return html`<div part="plot" class="sf-plot" style=${style}><slot></slot></div>`;
+    return html`<div part="plot" class="sf-plot" style=${style}>
+      ${this.sweep ? html`<div class="sf-plot__sweep" aria-hidden="true"></div>` : nothing}<slot></slot>
+    </div>`;
   }
 }
 

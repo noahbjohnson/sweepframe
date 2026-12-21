@@ -46,7 +46,7 @@ export class SfAlert extends LitElement {
 
   /** `red` (default), `yellow` (caution) or `blue`. */
   declare level: Level;
-  /** Pulse the caps and pattern briefly when the alert appears. Stops within five seconds. */
+  /** Pulse the cap and pattern for as long as the alert is shown. Off under reduced motion. */
   declare pulse: boolean;
 
   constructor() {

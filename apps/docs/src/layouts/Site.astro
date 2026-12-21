@@ -50,6 +50,14 @@ const settings = [
       ['comfortable', 'Comfortable'],
     ],
   },
+  {
+    key: 'motion',
+    label: 'Motion',
+    options: [
+      ['running', 'On'],
+      ['paused', 'Paused'],
+    ],
+  },
 ];
 ---
 
@@ -66,9 +74,9 @@ const settings = [
     />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <script is:inline>
-      // Apply the saved theme, frame and density before the first paint.
+      // Apply the saved theme, frame, density and motion before the first paint.
       try {
-        for (const key of ['theme', 'frame', 'density']) {
+        for (const key of ['theme', 'frame', 'density', 'motion']) {
           const value = localStorage.getItem(`sweepframe-docs-${key}`);
           if (value) document.documentElement.setAttribute(`data-sf-${key}`, value);
         }

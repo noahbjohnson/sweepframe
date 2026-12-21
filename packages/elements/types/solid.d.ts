@@ -62,6 +62,7 @@ declare module '@solidjs/web' {
         rows?: SfDataCascade['rows'];
         seed?: SfDataCascade['seed'];
         continuous?: SfDataCascade['continuous'];
+        settle?: SfDataCascade['settle'];
         paused?: SfDataCascade['paused'];
       };
       'sf-dpad': HTMLAttributes<SfDpad> & {
@@ -117,6 +118,7 @@ declare module '@solidjs/web' {
         'x-max'?: SfPlot['xMax'];
         'y-min'?: SfPlot['yMin'];
         'y-max'?: SfPlot['yMax'];
+        sweep?: SfPlot['sweep'];
       };
       'sf-plot-point': HTMLAttributes<SfPlotPoint> & {
         x?: SfPlotPoint['x'];
@@ -188,6 +190,7 @@ declare module '@solidjs/web' {
         label?: SfViewport['label'];
         brackets?: SfViewport['brackets'];
         grid?: SfViewport['grid'];
+        scan?: SfViewport['scan'];
         columns?: SfViewport['columns'];
         rows?: SfViewport['rows'];
         tone?: SfViewport['tone'];

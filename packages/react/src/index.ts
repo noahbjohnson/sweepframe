@@ -82,6 +82,7 @@ export const SfDataCascade = wrap({
     rows: 'rows',
     seed: 'seed',
     continuous: 'continuous',
+    settle: 'settle',
     paused: 'paused',
   },
 });
@@ -184,6 +185,7 @@ export const SfPlot = wrap({
     xMax: 'x-max',
     yMin: 'y-min',
     yMax: 'y-max',
+    sweep: 'sweep',
   },
 });
 
@@ -320,6 +322,7 @@ export const SfViewport = wrap({
     label: 'label',
     brackets: 'brackets',
     grid: 'grid',
+    scan: 'scan',
     columns: 'columns',
     rows: 'rows',
     tone: 'tone',

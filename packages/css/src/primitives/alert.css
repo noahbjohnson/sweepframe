@@ -81,17 +81,7 @@
     white-space: nowrap;
   }
 
-  /*
-   * An opt-in pulse that stops by itself: four 1.2 s cycles, under five seconds in all
-   * (WCAG 2.2.2) and far below three flashes a second (2.3.1). Off under reduced motion.
-   */
-  @media (prefers-reduced-motion: no-preference) {
-    .sf-alert--pulse .sf-alert__cap,
-    .sf-alert--pulse .sf-alert__pattern {
-      animation: sf-alert-pulse 1.2s ease-in-out 4;
-    }
-  }
-
+  /* The opt-in pulse is set up with the other looping motion, in motion.css. */
   @keyframes sf-alert-pulse {
     50% { opacity: 0.35; }
   }

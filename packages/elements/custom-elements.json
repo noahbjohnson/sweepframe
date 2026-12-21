@@ -46,7 +46,7 @@
               "type": {
                 "text": "boolean"
               },
-              "description": "Pulse the caps and pattern briefly when the alert appears. Stops within five seconds.",
+              "description": "Pulse the cap and pattern for as long as the alert is shown. Off under reduced motion.",
               "default": "false",
               "attribute": "pulse",
               "reflects": true
@@ -76,7 +76,7 @@
               "type": {
                 "text": "boolean"
               },
-              "description": "Pulse the caps and pattern briefly when the alert appears. Stops within five seconds.",
+              "description": "Pulse the cap and pattern for as long as the alert is shown. Off under reduced motion.",
               "default": "false",
               "fieldName": "pulse"
             }
@@ -697,7 +697,7 @@
       "declarations": [
         {
           "kind": "class",
-          "description": "A decorative data cascade: columns of numerals that change, as on the consoles. It is\nhidden from assistive technology and carries no information.\n\nMotion is limited so it never distracts for long (WCAG 2.2.2): it changes for five\nseconds after it appears and then holds still. Set `continuous` to keep it changing, and\ngive users a way to pause it, for example by toggling `paused`. With reduced motion\nrequested, it never changes.",
+          "description": "A decorative data cascade: columns of numerals that change, as on the consoles. It is\nhidden from assistive technology and carries no information.\n\nIt keeps changing for as long as it is shown. It never changes for anyone who asks for\nreduced motion, and it holds still while `paused` is set or while it sits inside an\nelement with `data-sf-motion=\"paused\"`. Set `settle` to make it stop by itself after\nfive seconds.",
           "name": "SfDataCascade",
           "cssParts": [
             {
@@ -749,9 +749,21 @@
               "type": {
                 "text": "boolean"
               },
-              "description": "Keep changing after the first five seconds. Pair it with a pause control.",
+              "description": "No longer needed: the cascade is continuous unless `settle` is set.",
               "default": "false",
               "attribute": "continuous",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "settle",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Stop changing after five seconds.",
+              "default": "false",
+              "attribute": "settle",
               "reflects": true
             },
             {
@@ -851,9 +863,18 @@
               "type": {
                 "text": "boolean"
               },
-              "description": "Keep changing after the first five seconds. Pair it with a pause control.",
+              "description": "No longer needed: the cascade is continuous unless `settle` is set.",
               "default": "false",
               "fieldName": "continuous"
+            },
+            {
+              "name": "settle",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Stop changing after five seconds.",
+              "default": "false",
+              "fieldName": "settle"
             },
             {
               "name": "paused",
@@ -2147,6 +2168,18 @@
               "description": "The y value at the top edge.",
               "default": "100",
               "attribute": "y-max"
+            },
+            {
+              "kind": "field",
+              "name": "sweep",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Draw a beam that turns about the center. It is decoration and is off under reduced motion.",
+              "default": "false",
+              "attribute": "sweep",
+              "reflects": true
             }
           ],
           "attributes": [
@@ -2212,6 +2245,15 @@
               "description": "The y value at the top edge.",
               "default": "100",
               "fieldName": "yMax"
+            },
+            {
+              "name": "sweep",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Draw a beam that turns about the center. It is decoration and is off under reduced motion.",
+              "default": "false",
+              "fieldName": "sweep"
             }
           ],
           "superclass": {
@@ -4028,6 +4070,18 @@
             },
             {
               "kind": "field",
+              "name": "scan",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Draw a line that travels down the window. It is decoration and is off under reduced motion.",
+              "default": "false",
+              "attribute": "scan",
+              "reflects": true
+            },
+            {
+              "kind": "field",
               "name": "columns",
               "privacy": "public",
               "type": {
@@ -4088,6 +4142,15 @@
               "description": "A reference grid over the content, with letters and numbers along the edges.",
               "default": "false",
               "fieldName": "grid"
+            },
+            {
+              "name": "scan",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Draw a line that travels down the window. It is decoration and is off under reduced motion.",
+              "default": "false",
+              "fieldName": "scan"
             },
             {
               "name": "columns",

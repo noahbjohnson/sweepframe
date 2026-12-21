@@ -40,7 +40,7 @@ declare module 'vue' {
     'sf-button-group': DefineComponent<Props<SfButtonGroup, 'orientation' | 'label'>>;
     'sf-callout': DefineComponent<Props<SfCallout, 'x' | 'y' | 'side' | 'below' | 'tone'>>;
     'sf-data-cascade': DefineComponent<
-      Props<SfDataCascade, 'columns' | 'rows' | 'seed' | 'continuous' | 'paused'>
+      Props<SfDataCascade, 'columns' | 'rows' | 'seed' | 'continuous' | 'settle' | 'paused'>
     >;
     'sf-dpad': DefineComponent<
       Props<
@@ -70,7 +70,7 @@ declare module 'vue' {
       }
     >;
     'sf-plot': DefineComponent<
-      Props<SfPlot, 'label' | 'columns' | 'rows' | 'xMin' | 'xMax' | 'yMin' | 'yMax'>
+      Props<SfPlot, 'label' | 'columns' | 'rows' | 'xMin' | 'xMax' | 'yMin' | 'yMax' | 'sweep'>
     >;
     'sf-plot-point': DefineComponent<Props<SfPlotPoint, 'x' | 'y' | 'tone' | 'marker'>>;
     'sf-quad': DefineComponent<Props<SfQuad, 'label' | 'tone' | 'lowerTone' | 'plain'>>;
@@ -102,7 +102,7 @@ declare module 'vue' {
       > & { onChange?: (event: Event) => void }
     >;
     'sf-viewport': DefineComponent<
-      Props<SfViewport, 'label' | 'brackets' | 'grid' | 'columns' | 'rows' | 'tone'>
+      Props<SfViewport, 'label' | 'brackets' | 'grid' | 'scan' | 'columns' | 'rows' | 'tone'>
     >;
   }
 }

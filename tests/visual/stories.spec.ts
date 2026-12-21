@@ -32,8 +32,8 @@ for (const id of stories) {
   for (const frame of ['standard', 'narrow']) {
     test(`story ${id} ${frame}`, async ({ page }) => {
       await page.setViewportSize({ width: 1100, height: 700 });
-      // The data cascade changes on a timer; reduced motion holds it still for the screenshot.
-      if (id.includes('data-cascade')) await page.emulateMedia({ reducedMotion: 'reduce' });
+      // Several pieces loop; reduced motion holds every one still for the screenshot.
+      await page.emulateMedia({ reducedMotion: 'reduce' });
       await page.goto(`${storybook}/iframe.html?id=${id}&viewMode=story&globals=frame:${frame}`);
       await page.locator('#storybook-root').waitFor();
       await page.evaluate(() => document.fonts.ready);

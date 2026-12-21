@@ -629,6 +629,18 @@ export const entries: Entry[] = [
         code: `<sf-viewport brackets tone="primary">${ring.shown}</sf-viewport>
 <sf-viewport grid columns="4" rows="3">${scan.shown}</sf-viewport>`,
       },
+      {
+        title: 'Scanning',
+        note: 'scan draws a line that travels down the window, over and over. It is not drawn for anyone who asks for reduced motion.',
+        html: `<sf-viewport scan style="max-inline-size:24rem">
+  ${stars.live}
+  <span slot="caption">Scanning</span>
+</sf-viewport>`,
+        code: `<sf-viewport scan>
+  ${stars.shown}
+  <span slot="caption">Scanning</span>
+</sf-viewport>`,
+      },
     ],
   },
   {
@@ -712,6 +724,14 @@ export const entries: Entry[] = [
   <sf-plot-point x="58" y="82" tone="alert" marker="square">Hazard</sf-plot-point>
 </sf-plot>`,
       },
+      {
+        title: 'With a turning beam',
+        note: 'sweep draws a beam that turns about the center. It is decoration: the points do not depend on it.',
+        html: `<sf-plot label="Contacts" sweep columns="6" rows="6" style="--sf-plot-ratio:1;max-inline-size:20rem">
+  <sf-plot-point x="30" y="70">Relay</sf-plot-point>
+  <sf-plot-point x="68" y="34" tone="alert" marker="square">Hazard</sf-plot-point>
+</sf-plot>`,
+      },
     ],
   },
   {
@@ -735,24 +755,29 @@ export const entries: Entry[] = [
     name: 'sf-data-cascade',
     kind: 'element',
     group: 'Displays',
-    summary: 'Decorative columns of numerals that settle after a few seconds.',
+    summary: 'Decorative columns of numerals that keep changing.',
     story: 'elements-sf-data-cascade--cascade',
     demos: [
       {
         title: 'A cascade',
-        note: 'It changes for five seconds and then holds still, so it never distracts for long. It is decoration and hidden from screen readers, and it never moves for anyone who asks for reduced motion.',
+        note: 'It keeps changing for as long as it is shown. It is decoration and hidden from screen readers, and it never moves for anyone who asks for reduced motion.',
         html: `<sf-data-cascade columns="8" rows="5" seed="47"></sf-data-cascade>`,
       },
       {
-        title: 'Continuous, with a pause control',
-        note: 'continuous keeps it changing. Anything that moves for more than five seconds needs a way to stop it, so pair it with a control that sets paused.',
-        html: `<sf-data-cascade id="docs-cascade" columns="8" rows="5" seed="12" continuous></sf-data-cascade>
+        title: 'With a pause control',
+        note: 'Set paused to hold it still. The Motion setting at the top of this page pauses it too, through data-sf-motion.',
+        html: `<sf-data-cascade id="docs-cascade" columns="8" rows="5" seed="12"></sf-data-cascade>
 <sf-toggle id="docs-cascade-run" checked>Running</sf-toggle>
 <script>
   document.getElementById('docs-cascade-run').addEventListener('change', (event) => {
     document.getElementById('docs-cascade').paused = !event.currentTarget.checked;
   });
 </script>`,
+      },
+      {
+        title: 'Settling',
+        note: 'settle makes it stop by itself after five seconds.',
+        html: `<sf-data-cascade columns="8" rows="5" seed="5" settle></sf-data-cascade>`,
       },
     ],
   },
@@ -830,6 +855,18 @@ export const entries: Entry[] = [
     <span class="sf-strip__block sf-strip__block--cap sf-role-tertiary" aria-hidden="true"></span>
   </div>
 </div>`,
+      },
+      {
+        title: 'Chasing, with a blinking status',
+        note: 'sf-strip--chase lights the blocks one after another, and sf-status--blink fades a status line in and out. Both loop, and both stop under reduced motion or inside data-sf-motion="paused".',
+        html: `<div class="sf-strip sf-strip--chase">
+  <span class="sf-strip__block sf-role-accent">RG 137</span>
+  <span class="sf-strip__block sf-role-tertiary">HE 214</span>
+  <span class="sf-strip__block sf-role-secondary">AN 805</span>
+  <span class="sf-strip__block sf-role-accent">CA 115</span>
+  <span class="sf-strip__block sf-role-tertiary">RI 715</span>
+</div>
+<p class="sf-status sf-status--caution sf-status--blink">Stand by</p>`,
       },
     ],
   },

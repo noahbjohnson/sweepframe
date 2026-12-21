@@ -28,6 +28,7 @@ export class SfViewport extends LitElement {
     label: { type: String },
     brackets: { type: Boolean, reflect: true },
     grid: { type: Boolean, reflect: true },
+    scan: { type: Boolean, reflect: true },
     columns: { type: Number },
     rows: { type: Number },
     tone: { type: String, reflect: true },
@@ -77,6 +78,8 @@ export class SfViewport extends LitElement {
   declare brackets: boolean;
   /** A reference grid over the content, with letters and numbers along the edges. */
   declare grid: boolean;
+  /** Draw a line that travels down the window. It is decoration and is off under reduced motion. */
+  declare scan: boolean;
   /** Grid columns. */
   declare columns: number;
   /** Grid rows, up to 26. */
@@ -89,6 +92,7 @@ export class SfViewport extends LitElement {
     this.label = '';
     this.brackets = false;
     this.grid = false;
+    this.scan = false;
     this.columns = 4;
     this.rows = 4;
     this.tone = 'secondary';
@@ -119,6 +123,7 @@ export class SfViewport extends LitElement {
         <div part="window" class="sf-viewport__window">
           <slot></slot>
           ${this.grid ? html`<div class="sf-viewport__grid" aria-hidden="true"></div>` : nothing}
+          ${this.scan ? html`<div class="sf-viewport__scan" aria-hidden="true"></div>` : nothing}
           <div class="sf-callout-layer"><slot name="overlay"></slot></div>
         </div>
       </div>
