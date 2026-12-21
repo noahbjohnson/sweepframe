@@ -3,7 +3,7 @@
   .sf-pill {
     display: inline-flex;
     align-items: center;
-    justify-content: flex-end;
+    justify-content: var(--sf-pill-justify, flex-end);
     box-sizing: border-box;
     min-block-size: var(--sf-control-height);
     min-inline-size: calc(var(--sf-control-height) * 2.5 * var(--sf-density-inline, 1));

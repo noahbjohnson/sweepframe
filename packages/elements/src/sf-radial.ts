@@ -97,7 +97,12 @@ export class SfRadial extends LitElement {
         cursor: pointer;
       }
 
+      /*
+       * Tracking adds space after the last letter too, which would pull centered text to
+       * one side, so the text is nudged back by half of it.
+       */
       .key text {
+        translate: calc(var(--sf-font-tracking, 0em) / 2) 0;
         fill: var(--sf-color-surface);
         text-anchor: middle;
         dominant-baseline: central;
@@ -153,6 +158,11 @@ export class SfRadial extends LitElement {
 
       .hub ::slotted(*) {
         pointer-events: auto;
+      }
+
+      /* A pill on the hub centers its label, since it has no edge to anchor to. */
+      :host {
+        --sf-pill-justify: center;
       }
 
       @media (forced-colors: active) {
@@ -344,6 +354,19 @@ export class SfRadial extends LitElement {
     return this.shape(wedge, gap + 12);
   }
 
+  /**
+   * How far out the text sits: at the wedge's center of area, which is further out than
+   * the middle of its depth because a wedge is wider at the rim. A wedge that wraps more
+   * than half the circle keeps the middle of its depth.
+   */
+  private centroid(wedge: Wedge) {
+    const half = radians(Math.min(wedge.to - wedge.from, 360)) / 2;
+    const { inner, outer } = wedge;
+    if (half > Math.PI / 2 || outer <= inner) return (inner + outer) / 2;
+    const area = ((2 / 3) * (outer ** 3 - inner ** 3)) / (outer ** 2 - inner ** 2);
+    return Math.max((inner + outer) / 2, (area * Math.sin(half)) / half);
+  }
+
   private press(wedge: Wedge) {
     if (wedge.disabled || wedge.fixed) return;
     this.dispatchEvent(
@@ -436,7 +459,7 @@ export class SfRadial extends LitElement {
         ${wedges.map((wedge) => {
           const index = live.indexOf(wedge);
           const middle = (wedge.from + wedge.to) / 2;
-          const [x, y] = this.point((wedge.inner + wedge.outer) / 2, middle).split(' ');
+          const [x, y] = this.point(this.centroid(wedge), middle).split(' ');
           const classes = [
             'key',
             wedge.fixed ? '' : 'key--live',

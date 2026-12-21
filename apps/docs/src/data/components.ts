@@ -740,8 +740,19 @@ export const entries: Entry[] = [
     demos: [
       {
         title: 'A cascade',
-        note: 'It is decoration and hidden from screen readers. It holds still for anyone who asks for reduced motion.',
+        note: 'It changes for five seconds and then holds still, so it never distracts for long. It is decoration and hidden from screen readers, and it never moves for anyone who asks for reduced motion.',
         html: `<sf-data-cascade columns="8" rows="5" seed="47"></sf-data-cascade>`,
+      },
+      {
+        title: 'Continuous, with a pause control',
+        note: 'continuous keeps it changing. Anything that moves for more than five seconds needs a way to stop it, so pair it with a control that sets paused.',
+        html: `<sf-data-cascade id="docs-cascade" columns="8" rows="5" seed="12" continuous></sf-data-cascade>
+<sf-toggle id="docs-cascade-run" checked>Running</sf-toggle>
+<script>
+  document.getElementById('docs-cascade-run').addEventListener('change', (event) => {
+    document.getElementById('docs-cascade').paused = !event.currentTarget.checked;
+  });
+</script>`,
       },
     ],
   },

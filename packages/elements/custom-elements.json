@@ -2698,6 +2698,20 @@
             },
             {
               "kind": "method",
+              "name": "centroid",
+              "privacy": "private",
+              "parameters": [
+                {
+                  "name": "wedge",
+                  "type": {
+                    "text": "Wedge"
+                  }
+                }
+              ],
+              "description": "How far out the text sits: at the wedge's center of area, which is further out than\nthe middle of its depth because a wedge is wider at the rim. A wedge that wraps more\nthan half the circle keeps the middle of its depth."
+            },
+            {
+              "kind": "method",
               "name": "press",
               "privacy": "private",
               "parameters": [

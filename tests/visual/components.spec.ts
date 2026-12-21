@@ -923,4 +923,41 @@ test.describe('fit and contrast guards', () => {
     expect(fit.smallest).toBeGreaterThanOrEqual(24);
     expect(fit.width).toBeGreaterThan(128);
   });
+
+  test('dial text sits at the center of area of its wedge, and a pill on the hub is centered', async ({
+    page,
+  }) => {
+    await story(page, 'elements-sf-radial--selector');
+    const offsets = await page.evaluate(() => {
+      const dial = document.querySelector('sf-radial') as HTMLElement;
+      const box = dial.getBoundingClientRect();
+      const center = { x: box.left + box.width / 2, y: box.top + box.height / 2 };
+      return [...(dial.shadowRoot?.querySelectorAll('.key') ?? [])].map((key) => {
+        const shape = (key.querySelector('.shape') as Element).getBoundingClientRect();
+        const text = (key.querySelector('text') as Element).getBoundingClientRect();
+        const radius = (rect: DOMRect) =>
+          Math.hypot(rect.left + rect.width / 2 - center.x, rect.top + rect.height / 2 - center.y);
+        const outer = box.width / 2;
+        // The text is further out than the middle of the ring, and inside the rim.
+        return { text: radius(text), outer, shape: shape.width };
+      });
+    });
+    const inner = (offsets[0]?.outer ?? 0) * 0.45;
+    for (const { text, outer } of offsets) {
+      expect(text).toBeGreaterThan((inner + outer) / 2);
+      expect(text).toBeLessThan(outer - 8);
+    }
+    const justify = await page.evaluate(() => {
+      const button = document.createElement('sf-button');
+      button.slot = 'center';
+      button.textContent = 'Fire';
+      document.querySelector('sf-radial')?.append(button);
+      return customElements.whenDefined('sf-button').then(async () => {
+        await (button as HTMLElement & { updateComplete: Promise<unknown> }).updateComplete;
+        return getComputedStyle(button.shadowRoot?.querySelector('.sf-pill') as Element)
+          .justifyContent;
+      });
+    });
+    expect(justify).toBe('center');
+  });
 });
