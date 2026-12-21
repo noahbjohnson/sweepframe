@@ -177,6 +177,55 @@ ${strip}`,
 </sf-frame>`,
   },
   {
+    slug: 'flight-console',
+    title: 'Flight console',
+    summary: 'A fanned dial around a direction pad, beside numbered keys and a status strip.',
+    html: `<sf-frame style="min-block-size:34rem">
+  <h3 slot="title">Flight control</h3>
+  ${nav([['Mode select', 'sf-role-accent', true], ['Shuttle ops', 'sf-role-tertiary'], ['Telemetry', 'sf-role-accent'], ['Course select', 'sf-role-secondary'], null])}
+  <div style="display:grid;gap:1.5rem">
+    <div style="display:flex;flex-wrap:wrap;gap:2rem;align-items:center">
+      <sf-radial id="showcase-dial" label="Course" hub="0.3" style="--sf-radial-size:24rem">
+        <sf-radial-ring>
+          <sf-radial-key tone="accent">12</sf-radial-key>
+          <sf-radial-key tone="secondary">41</sf-radial-key>
+          <sf-radial-key tone="accent">27</sf-radial-key>
+          <sf-radial-key tone="secondary">33</sf-radial-key>
+          <sf-radial-key tone="accent">08</sf-radial-key>
+          <sf-radial-key tone="secondary">54</sf-radial-key>
+        </sf-radial-ring>
+        <sf-radial-ring>
+          <sf-radial-key>351</sf-radial-key>
+          <sf-radial-key tone="primary">412</sf-radial-key>
+          <sf-radial-key>132</sf-radial-key>
+          <sf-radial-key tone="secondary">874</sf-radial-key>
+          <sf-radial-key tone="accent" depth="2">Probe</sf-radial-key>
+          <sf-radial-key tone="secondary" depth="3" span="1.5">Sweep</sf-radial-key>
+          <sf-radial-key depth="2">Mode</sf-radial-key>
+          <sf-radial-key tone="primary" depth="3" span="1.5">Launch</sf-radial-key>
+        </sf-radial-ring>
+        <sf-radial-ring start="15" sweep="140">
+          <sf-radial-key tone="secondary" span="2">700</sf-radial-key>
+          <sf-radial-key>200</sf-radial-key>
+          <sf-radial-key tone="accent">640</sf-radial-key>
+        </sf-radial-ring>
+        <sf-dpad slot="center" label="Heading" repeat></sf-dpad>
+      </sf-radial>
+      <div style="display:grid;gap:1.5rem">
+        <ol class="sf-keys">
+          <li><span class="sf-keys__number">92</span><sf-button tone="accent">Course select</sf-button></li>
+          <li><span class="sf-keys__number">14</span><sf-button tone="secondary">Calibrate</sf-button></li>
+          <li><span class="sf-keys__number">23</span><sf-button tone="tertiary">Sensor control</sf-button></li>
+          <li><span class="sf-keys__number">45</span><sf-button tone="primary">Engage</sf-button></li>
+        </ol>
+        <sf-readout id="showcase-course" value="None" label="Last key" live></sf-readout>
+      </div>
+    </div>
+    ${strip}
+  </div>
+</sf-frame>`,
+  },
+  {
     slug: 'diagnostics',
     title: 'Diagnostics',
     summary: 'A bar chart of meters with a status line.',

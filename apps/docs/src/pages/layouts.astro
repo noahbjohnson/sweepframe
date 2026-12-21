@@ -47,5 +47,16 @@ import Site from '../layouts/Site.astro';
       }
       position.value = `${craft.x} ${craft.y}`;
     });
+
+    // The flight console: the dial marks the pressed key and the readout names it.
+    const dial = document.getElementById('showcase-dial');
+    const course = document.getElementById('showcase-course') as (HTMLElement & { value: string }) | null;
+    dial?.addEventListener('sf-select', (event) => {
+      const { key, value } = (event as CustomEvent<{ key: Element; value: string }>).detail;
+      for (const other of dial.querySelectorAll('sf-radial-key')) {
+        other.toggleAttribute('selected', other === key);
+      }
+      if (course) course.value = value;
+    });
   </script>
 </Site>

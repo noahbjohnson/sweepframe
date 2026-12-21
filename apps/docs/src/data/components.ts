@@ -357,6 +357,89 @@ export const entries: Entry[] = [
 </sf-radial>`,
       },
       {
+        title: 'Arcs, gaps and uneven keys',
+        note: 'A ring with a sweep under 360 makes an arc. A blank key leaves a gap, and span sets how much of the ring a key takes.',
+        html: `<sf-radial label="Power level" hub="0.35" style="--sf-radial-size:16rem">
+  <sf-radial-ring start="-90" sweep="180">
+    <sf-radial-key>Low</sf-radial-key>
+    <sf-radial-key tone="secondary">Mid</sf-radial-key>
+    <sf-radial-key tone="accent">High</sf-radial-key>
+    <sf-radial-key tone="primary">Max</sf-radial-key>
+  </sf-radial-ring>
+  <sf-radial-ring start="-90" sweep="180">
+    <sf-radial-key tone="secondary">10</sf-radial-key>
+    <sf-radial-key tone="accent">20</sf-radial-key>
+    <sf-radial-key tone="primary">30</sf-radial-key>
+    <sf-radial-key>40</sf-radial-key>
+    <sf-radial-key tone="secondary">50</sf-radial-key>
+    <sf-radial-key tone="accent">60</sf-radial-key>
+  </sf-radial-ring>
+</sf-radial>
+<sf-radial label="Bays" hub="0.45" style="--sf-radial-size:14rem">
+  <sf-radial-ring>
+    <sf-radial-key>1</sf-radial-key>
+    <sf-radial-key blank></sf-radial-key>
+    <sf-radial-key tone="secondary">2</sf-radial-key>
+    <sf-radial-key tone="accent">3</sf-radial-key>
+    <sf-radial-key blank span="2"></sf-radial-key>
+    <sf-radial-key tone="primary">4</sf-radial-key>
+  </sf-radial-ring>
+</sf-radial>
+<sf-radial label="Feeds" hub="0.45" style="--sf-radial-size:14rem">
+  <sf-radial-ring>
+    <sf-radial-key tone="accent" span="4">Main</sf-radial-key>
+    <sf-radial-key>A</sf-radial-key>
+    <sf-radial-key tone="secondary">B</sf-radial-key>
+    <sf-radial-key tone="primary" span="2">Aux</sf-radial-key>
+  </sf-radial-ring>
+</sf-radial>`,
+      },
+      {
+        title: 'Words, more rings and other hubs',
+        note: 'Text on a key is one line and is not shrunk to fit, so keep it short and give the full name in label. The hub can hold a button or a readout, or be left out with hub="0".',
+        html: `<sf-radial label="Weapons" hub="0.5" style="--sf-radial-size:15rem">
+  <sf-radial-ring start="-45">
+    <sf-radial-key label="Fore array">Fore</sf-radial-key>
+    <sf-radial-key label="Starboard array" tone="secondary">Star</sf-radial-key>
+    <sf-radial-key label="Aft array" tone="accent">Aft</sf-radial-key>
+    <sf-radial-key label="Port array" tone="primary">Port</sf-radial-key>
+  </sf-radial-ring>
+  <sf-button slot="center" tone="primary">Fire</sf-button>
+</sf-radial>
+<sf-radial label="Sections" hub="0.2" style="--sf-radial-size:15rem">
+  <sf-radial-ring>
+    <sf-radial-key>1</sf-radial-key>
+    <sf-radial-key tone="secondary">2</sf-radial-key>
+    <sf-radial-key tone="accent">3</sf-radial-key>
+  </sf-radial-ring>
+  <sf-radial-ring>
+    <sf-radial-key tone="secondary">4</sf-radial-key>
+    <sf-radial-key tone="accent">5</sf-radial-key>
+    <sf-radial-key tone="primary">6</sf-radial-key>
+    <sf-radial-key>7</sf-radial-key>
+    <sf-radial-key tone="secondary">8</sf-radial-key>
+  </sf-radial-ring>
+  <sf-radial-ring>
+    <sf-radial-key tone="accent">9</sf-radial-key>
+    <sf-radial-key tone="primary">10</sf-radial-key>
+    <sf-radial-key>11</sf-radial-key>
+    <sf-radial-key tone="secondary">12</sf-radial-key>
+    <sf-radial-key tone="accent">13</sf-radial-key>
+    <sf-radial-key tone="primary">14</sf-radial-key>
+    <sf-radial-key>15</sf-radial-key>
+    <sf-radial-key tone="secondary">16</sf-radial-key>
+  </sf-radial-ring>
+</sf-radial>
+<sf-radial label="Compass" hub="0" style="--sf-radial-size:12rem">
+  <sf-radial-ring start="-45">
+    <sf-radial-key label="North">N</sf-radial-key>
+    <sf-radial-key label="East" tone="secondary">E</sf-radial-key>
+    <sf-radial-key label="South" tone="accent">S</sf-radial-key>
+    <sf-radial-key label="West" tone="primary">W</sf-radial-key>
+  </sf-radial-ring>
+</sf-radial>`,
+      },
+      {
         title: 'Choosing one',
         note: 'The dial reports the key that was pressed with sf-select. The page marks the chosen key selected, which shows as a band along its rim as well as a lighter fill.',
         html: `<sf-radial id="docs-bearing" label="Bearing" hub="0.45" style="--sf-radial-size:18rem">
