@@ -11,6 +11,7 @@ import type {
   SfDpad,
   SfElbow,
   SfFrame,
+  SfHook,
   SfMeter,
   SfPanel,
   SfPlot,
@@ -92,6 +93,11 @@ declare global {
         split?: SfFrame['split'];
         upperLabel?: SfFrame['upperLabel'];
         'upper-label'?: SfFrame['upperLabel'];
+      };
+      'sf-hook': preact.HTMLAttributes<SfHook> & {
+        orientation?: SfHook['orientation'];
+        tone?: SfHook['tone'];
+        label?: SfHook['label'];
       };
       'sf-meter': preact.HTMLAttributes<SfMeter> & {
         label?: SfMeter['label'];

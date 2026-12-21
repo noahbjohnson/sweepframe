@@ -159,6 +159,94 @@ export const entries: Entry[] = [
     ],
   },
   {
+    slug: 'hook',
+    name: 'sf-hook',
+    kind: 'element',
+    group: 'Structure',
+    summary:
+      'An elbow that wraps content in its inner corner. Hooks sit back to back and nest to build consoles.',
+    story: 'elements-sf-hook--orientations',
+    demos: [
+      {
+        title: 'Back to back',
+        note: 'Two hooks of opposite hands in a .sf-surface row. With a label, a hook is a named group and the label is printed on its arm.',
+        html: `<div class="sf-surface">
+  <sf-hook orientation="top-end" tone="accent" label="Sensor control">
+    <div class="sf-key-grid" style="--sf-key-grid-columns:4">
+      <sf-button tone="tertiary">Scan</sf-button>
+      <sf-button tone="secondary">Trace</sf-button>
+      <span class="sf-key-grid__number">30</span>
+      <sf-button tone="tertiary">Lock</sf-button>
+      <sf-button tone="secondary">Route</sf-button>
+      <sf-button tone="accent">Relay</sf-button>
+      <span class="sf-key-grid__number">44</span>
+      <sf-button tone="secondary">Hold</sf-button>
+      <sf-button tone="accent">Hail</sf-button>
+      <sf-button tone="tertiary">Log</sf-button>
+      <span class="sf-key-grid__number">71</span>
+      <sf-button tone="accent">Send</sf-button>
+    </div>
+  </sf-hook>
+  <sf-hook orientation="top-start" tone="secondary" label="Flight control">
+    <div class="sf-key-grid" style="--sf-key-grid-columns:4">
+      <span class="sf-key-grid__number">55</span>
+      <sf-button tone="secondary">Vent</sf-button>
+      <sf-button tone="accent">Seal</sf-button>
+      <span class="sf-key-grid__number">3</span>
+      <span class="sf-key-grid__number">32</span>
+      <sf-button tone="accent">Trim</sf-button>
+      <sf-button tone="tertiary">Bias</sf-button>
+      <span class="sf-key-grid__number">12</span>
+    </div>
+  </sf-hook>
+</div>`,
+      },
+      {
+        title: 'Nested',
+        note: 'A hook can hold another. Set --sf-hook-arm to slim the inner one.',
+        html: `<sf-hook label="Primary access">
+  <div style="display:grid;gap:1rem">
+    <div class="sf-key-grid" style="--sf-key-grid-columns:4">
+      <span class="sf-key-grid__number">55</span>
+      <sf-button tone="secondary">Vent</sf-button>
+      <sf-button tone="accent">Seal</sf-button>
+      <span class="sf-key-grid__number">3</span>
+      <span class="sf-key-grid__number">32</span>
+      <sf-button tone="accent">Trim</sf-button>
+      <sf-button tone="tertiary">Bias</sf-button>
+      <span class="sf-key-grid__number">12</span>
+    </div>
+    <sf-hook orientation="bottom-end" tone="tertiary" label="Auxiliary" style="--sf-hook-arm:4rem">
+      <div class="sf-key-grid" style="--sf-key-grid-columns:4">
+        <sf-button tone="tertiary">Scan</sf-button>
+        <sf-button tone="secondary">Trace</sf-button>
+        <span class="sf-key-grid__number">30</span>
+        <sf-button tone="tertiary">Lock</sf-button>
+        <sf-button tone="secondary">Route</sf-button>
+        <sf-button tone="accent">Relay</sf-button>
+        <span class="sf-key-grid__number">44</span>
+        <sf-button tone="secondary">Hold</sf-button>
+        <sf-button tone="accent">Hail</sf-button>
+        <sf-button tone="tertiary">Log</sf-button>
+        <span class="sf-key-grid__number">71</span>
+        <sf-button tone="accent">Send</sf-button>
+      </div>
+    </sf-hook>
+  </div>
+</sf-hook>`,
+      },
+      {
+        title: 'Orientations',
+        html: `<div style="display:grid;grid-template-columns:repeat(2,max-content);gap:1.5rem">
+  <sf-hook orientation="top-start" label="Bank 1"><p class="sf-status">Top start</p></sf-hook>
+  <sf-hook orientation="top-end" tone="secondary" label="Bank 2"><p class="sf-status">Top end</p></sf-hook>
+  <sf-hook orientation="bottom-start" tone="tertiary" label="Bank 3"><p class="sf-status">Bottom start</p></sf-hook>
+  <sf-hook orientation="bottom-end" tone="accent" label="Bank 4"><p class="sf-status">Bottom end</p></sf-hook>
+</div>`,
+      },
+    ],
+  },
+  {
     slug: 'elbow',
     name: 'sf-elbow',
     kind: 'element',
@@ -681,6 +769,34 @@ export const entries: Entry[] = [
     <span class="sf-strip__value">8692015</span>
     <span class="sf-strip__block sf-strip__block--cap sf-role-tertiary" aria-hidden="true"></span>
   </div>
+</div>`,
+      },
+    ],
+  },
+  {
+    slug: 'key-grid',
+    name: '.sf-key-grid',
+    kind: 'class',
+    group: 'Classes',
+    summary: 'A bank of short pills with large numerals set among them.',
+    story: 'elements-sf-hook--key-grid',
+    demos: [
+      {
+        title: 'A bank of keys',
+        note: 'Each child takes one cell: a button, a numeral, or an empty element for a gap. Set the number of columns with --sf-key-grid-columns.',
+        html: `<div class="sf-key-grid" style="--sf-key-grid-columns:4">
+  <sf-button tone="tertiary">Scan</sf-button>
+  <sf-button tone="secondary">Trace</sf-button>
+  <span class="sf-key-grid__number">30</span>
+  <sf-button tone="tertiary">Lock</sf-button>
+  <sf-button tone="secondary">Route</sf-button>
+  <sf-button tone="accent">Relay</sf-button>
+  <span class="sf-key-grid__number">44</span>
+  <sf-button tone="secondary">Hold</sf-button>
+  <sf-button tone="accent">Hail</sf-button>
+  <sf-button tone="tertiary">Log</sf-button>
+  <span class="sf-key-grid__number">71</span>
+  <sf-button tone="accent">Send</sf-button>
 </div>`,
       },
     ],

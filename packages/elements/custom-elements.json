@@ -1567,6 +1567,125 @@
     },
     {
       "kind": "javascript-module",
+      "path": "src/sf-hook.ts",
+      "declarations": [
+        {
+          "kind": "class",
+          "description": "A hook: an elbow that wraps content in its inner corner. The thick arm runs down one\nside and the thin bar across the top or bottom, and the other two sides are open. Hooks\nof opposite hands sit back to back, and a hook can go inside another, which is how the\ninterlocking consoles are built. With a `label`, the hook is a named group and the\nlabel is printed at the far end of the arm.",
+          "name": "SfHook",
+          "cssProperties": [
+            {
+              "description": "Width of the thick arm. Defaults to three control heights.",
+              "name": "--sf-hook-arm"
+            },
+            {
+              "description": "Thickness of the thin bar. Defaults to the bar thickness.",
+              "name": "--sf-hook-bar"
+            }
+          ],
+          "cssParts": [
+            {
+              "description": "The whole hook.",
+              "name": "hook"
+            },
+            {
+              "description": "The content region.",
+              "name": "body"
+            }
+          ],
+          "slots": [
+            {
+              "description": "The content held in the hook.",
+              "name": ""
+            }
+          ],
+          "members": [
+            {
+              "kind": "field",
+              "name": "orientation",
+              "privacy": "public",
+              "type": {
+                "text": "(typeof orientations)[number]"
+              },
+              "description": "Which corner the sweep sits in: `top-start`, `top-end`, `bottom-start` or `bottom-end`.",
+              "default": "'top-start'",
+              "attribute": "orientation",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "tone",
+              "privacy": "public",
+              "type": {
+                "text": "(typeof tones)[number]"
+              },
+              "description": "The color of the elbow.",
+              "default": "'primary'",
+              "attribute": "tone",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "label",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "description": "Names the group and is printed on the arm.",
+              "default": "''",
+              "attribute": "label"
+            }
+          ],
+          "attributes": [
+            {
+              "name": "orientation",
+              "type": {
+                "text": "(typeof orientations)[number]"
+              },
+              "description": "Which corner the sweep sits in: `top-start`, `top-end`, `bottom-start` or `bottom-end`.",
+              "default": "'top-start'",
+              "fieldName": "orientation"
+            },
+            {
+              "name": "tone",
+              "type": {
+                "text": "(typeof tones)[number]"
+              },
+              "description": "The color of the elbow.",
+              "default": "'primary'",
+              "fieldName": "tone"
+            },
+            {
+              "name": "label",
+              "type": {
+                "text": "string"
+              },
+              "description": "Names the group and is printed on the arm.",
+              "default": "''",
+              "fieldName": "label"
+            }
+          ],
+          "superclass": {
+            "name": "LitElement",
+            "package": "lit"
+          },
+          "tagName": "sf-hook",
+          "customElement": true
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "SfHook",
+          "declaration": {
+            "name": "SfHook",
+            "module": "src/sf-hook.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
       "path": "src/sf-meter.ts",
       "declarations": [
         {

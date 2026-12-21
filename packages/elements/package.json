@@ -122,6 +122,10 @@
       "types": "./dist/sf-callout.d.ts",
       "default": "./dist/sf-callout.js"
     },
+    "./sf-hook.js": {
+      "types": "./dist/sf-hook.d.ts",
+      "default": "./dist/sf-hook.js"
+    },
     "./sf-radial.js": {
       "types": "./dist/sf-radial.d.ts",
       "default": "./dist/sf-radial.js"

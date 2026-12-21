@@ -1,0 +1,106 @@
+/*
+ * A hook: an elbow that wraps content in its inner corner. The thick arm runs down one
+ * side and the thin bar across the top or bottom; the other two sides are open, so hooks
+ * of opposite hands sit back to back and nest inside each other to build a console.
+ *
+ * Markup: .sf-hook > .sf-elbow (decorative) + optional .sf-hook__label + .sf-hook__body.
+ * A surface is a row of hooks and other regions a hairline apart, which wraps when narrow.
+ */
+@layer sf.layout {
+  .sf-hook {
+    --sf-hook-arm: round(calc(var(--sf-control-height) * 3), 1px);
+    --sf-hook-bar: var(--sf-bar-thickness);
+    --sf-hook-outer: round(calc(var(--sf-hook-arm) * 0.5), 1px);
+    --sf-hook-inner: round(calc(var(--sf-hook-outer) * var(--sf-geometry-inner-ratio)), 1px);
+    --sf-hook-color: var(--sf-color-primary);
+
+    /* Far enough from the corner that square content clears the inner curve. */
+    --sf-hook-clear: max(calc(var(--sf-segment-gap) * 3), calc(var(--sf-hook-inner) * 0.3));
+
+    position: relative;
+    display: block;
+    box-sizing: border-box;
+    min-inline-size: calc(var(--sf-hook-arm) + var(--sf-hook-inner));
+    min-block-size: calc(var(--sf-hook-bar) + max(var(--sf-hook-outer) - var(--sf-hook-bar), var(--sf-hook-inner)) + var(--sf-control-height));
+    padding-block-start: var(--sf-hook-bar);
+    padding-inline-start: var(--sf-hook-arm);
+  }
+
+  .sf-hook > .sf-elbow {
+    --sf-elbow-arm: var(--sf-hook-arm);
+    --sf-elbow-bar: var(--sf-hook-bar);
+    --sf-elbow-outer: var(--sf-hook-outer);
+    --sf-elbow-inner: var(--sf-hook-inner);
+
+    position: absolute;
+    inset: 0;
+    min-inline-size: 0;
+    min-block-size: 0;
+    background: var(--sf-hook-color);
+    pointer-events: none;
+  }
+
+  .sf-hook__body {
+    padding-block: var(--sf-hook-clear) 0;
+    padding-inline: var(--sf-hook-clear) 0;
+  }
+
+  /* The label sits at the far end of the arm, like the label on a block. */
+  .sf-hook__label {
+    position: absolute;
+    inset-block-end: 0;
+    inset-inline-start: 0;
+    box-sizing: border-box;
+    inline-size: var(--sf-hook-arm);
+    padding: 0 var(--sf-space-2) 0.2em;
+    color: var(--sf-color-surface);
+    font-size: var(--sf-font-size-sm);
+    letter-spacing: var(--sf-font-tracking);
+    line-height: 1.1;
+    text-align: end;
+    text-transform: uppercase;
+    overflow-wrap: anywhere;
+  }
+
+  .sf-hook--top-end,
+  .sf-hook--bottom-end {
+    padding-inline: 0 var(--sf-hook-arm);
+  }
+
+  .sf-hook--bottom-start,
+  .sf-hook--bottom-end {
+    padding-block: 0 var(--sf-hook-bar);
+  }
+
+  :is(.sf-hook--top-end, .sf-hook--bottom-end) > .sf-hook__body {
+    padding-inline: 0 var(--sf-hook-clear);
+  }
+
+  :is(.sf-hook--bottom-start, .sf-hook--bottom-end) > .sf-hook__body {
+    padding-block: 0 var(--sf-hook-clear);
+  }
+
+  :is(.sf-hook--top-end, .sf-hook--bottom-end) > .sf-hook__label {
+    inset-inline: auto 0;
+  }
+
+  :is(.sf-hook--bottom-start, .sf-hook--bottom-end) > .sf-hook__label {
+    inset-block: 0 auto;
+  }
+
+  .sf-surface {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: stretch;
+    gap: calc(var(--sf-segment-gap) * 2);
+  }
+
+  .sf-surface > * {
+    flex: 1 1 auto;
+    min-inline-size: 0;
+  }
+
+  .sf-surface > .sf-surface__fixed {
+    flex: 0 0 auto;
+  }
+}

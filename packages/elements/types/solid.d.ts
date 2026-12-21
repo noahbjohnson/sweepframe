@@ -11,6 +11,7 @@ import type {
   SfDpad,
   SfElbow,
   SfFrame,
+  SfHook,
   SfMeter,
   SfPanel,
   SfPlot,
@@ -85,6 +86,11 @@ declare module '@solidjs/web' {
         fill?: SfFrame['fill'];
         split?: SfFrame['split'];
         'upper-label'?: SfFrame['upperLabel'];
+      };
+      'sf-hook': HTMLAttributes<SfHook> & {
+        orientation?: SfHook['orientation'];
+        tone?: SfHook['tone'];
+        label?: SfHook['label'];
       };
       'sf-meter': HTMLAttributes<SfMeter> & {
         label?: SfMeter['label'];

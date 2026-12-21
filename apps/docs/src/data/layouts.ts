@@ -226,6 +226,73 @@ ${strip}`,
 </sf-frame>`,
   },
   {
+    slug: 'console-surface',
+    title: 'Console surface',
+    summary: 'A dial beside banks of keys held in hooks: two back to back, and one nested.',
+    html: `<div class="sf-surface" style="align-items:start">
+  <sf-radial class="sf-surface__fixed" label="Course" hub="0.4" style="--sf-radial-size:17rem">
+    <sf-radial-ring>
+      <sf-radial-key tone="accent">12</sf-radial-key>
+      <sf-radial-key tone="secondary">41</sf-radial-key>
+      <sf-radial-key tone="accent">27</sf-radial-key>
+      <sf-radial-key tone="secondary">33</sf-radial-key>
+      <sf-radial-key tone="accent">08</sf-radial-key>
+      <sf-radial-key tone="secondary">54</sf-radial-key>
+    </sf-radial-ring>
+    <sf-radial-ring start="-100" sweep="200">
+      <sf-radial-key>351</sf-radial-key>
+      <sf-radial-key tone="primary">412</sf-radial-key>
+      <sf-radial-key>132</sf-radial-key>
+      <sf-radial-key tone="primary">874</sf-radial-key>
+      <sf-radial-key>205</sf-radial-key>
+    </sf-radial-ring>
+    <sf-dpad slot="center" label="Course heading"></sf-dpad>
+  </sf-radial>
+  <sf-hook orientation="top-end" tone="accent" label="Sensor control">
+    <div class="sf-key-grid" style="--sf-key-grid-columns:4">
+      <sf-button tone="tertiary">Scan</sf-button>
+      <sf-button tone="secondary">Trace</sf-button>
+      <span class="sf-key-grid__number">30</span>
+      <sf-button tone="tertiary">Lock</sf-button>
+      <sf-button tone="secondary">Route</sf-button>
+      <sf-button tone="accent">Relay</sf-button>
+      <span class="sf-key-grid__number">44</span>
+      <sf-button tone="secondary">Hold</sf-button>
+      <sf-button tone="accent">Hail</sf-button>
+      <sf-button tone="tertiary">Log</sf-button>
+      <span class="sf-key-grid__number">71</span>
+      <sf-button tone="accent">Send</sf-button>
+    </div>
+  </sf-hook>
+  <sf-hook orientation="top-start" tone="secondary" label="Flight control">
+    <div style="display:grid;gap:1rem">
+      <div class="sf-key-grid" style="--sf-key-grid-columns:4">
+        <span class="sf-key-grid__number">55</span>
+        <sf-button tone="secondary">Vent</sf-button>
+        <sf-button tone="accent">Seal</sf-button>
+        <span class="sf-key-grid__number">3</span>
+        <span class="sf-key-grid__number">32</span>
+        <sf-button tone="accent">Trim</sf-button>
+        <sf-button tone="tertiary">Bias</sf-button>
+        <span class="sf-key-grid__number">12</span>
+      </div>
+      <sf-hook orientation="bottom-start" tone="tertiary" label="Trim" style="--sf-hook-arm:4rem">
+        <div class="sf-key-grid" style="--sf-key-grid-columns:4">
+          <span class="sf-key-grid__number">55</span>
+          <sf-button tone="tertiary">Vent</sf-button>
+          <sf-button tone="accent">Seal</sf-button>
+          <span class="sf-key-grid__number">3</span>
+          <span class="sf-key-grid__number">32</span>
+          <sf-button tone="tertiary">Trim</sf-button>
+          <sf-button tone="accent">Bias</sf-button>
+          <span class="sf-key-grid__number">12</span>
+        </div>
+      </sf-hook>
+    </div>
+  </sf-hook>
+</div>`,
+  },
+  {
     slug: 'diagnostics',
     title: 'Diagnostics',
     summary: 'A bar chart of meters with a status line.',

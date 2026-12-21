@@ -2,7 +2,8 @@
  * A standalone elbow (G5 to G7): a thick arm and a thin arm meeting at a swept corner.
  * One element: border-radius draws the outer sweep, three mask layers cut the L shape
  * and the concave inner fillet. It fills its box, so the box sets the arm lengths.
- * Orientation flips the drawing; the mask and radius are drawn for the top-start corner.
+ * The fillet's layer overlaps the arms by a pixel so no seam shows where they meet at a
+ * fractional size. Orientation flips the drawing; the mask and radius are drawn for the top-start corner.
  */
 @layer sf.primitives {
   .sf-elbow {
@@ -24,7 +25,8 @@
           transparent calc(var(--sf-elbow-inner) - 0.5px),
           black var(--sf-elbow-inner)
         )
-        var(--sf-elbow-arm) var(--sf-elbow-bar) / var(--sf-elbow-inner) var(--sf-elbow-inner) no-repeat;
+        calc(var(--sf-elbow-arm) - 1px) calc(var(--sf-elbow-bar) - 1px) /
+        calc(var(--sf-elbow-inner) + 1px) calc(var(--sf-elbow-inner) + 1px) no-repeat;
   }
 
   .sf-elbow--top-end {

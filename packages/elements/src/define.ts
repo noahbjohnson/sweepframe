@@ -7,6 +7,7 @@ import { SfDataCascade } from './sf-data-cascade.js';
 import { SfDpad } from './sf-dpad.js';
 import { SfElbow } from './sf-elbow.js';
 import { SfFrame } from './sf-frame.js';
+import { SfHook } from './sf-hook.js';
 import { SfMeter } from './sf-meter.js';
 import { SfPanel } from './sf-panel.js';
 import { SfPlot, SfPlotPoint } from './sf-plot.js';
@@ -27,6 +28,7 @@ const elements = {
   'sf-dpad': SfDpad,
   'sf-elbow': SfElbow,
   'sf-frame': SfFrame,
+  'sf-hook': SfHook,
   'sf-meter': SfMeter,
   'sf-panel': SfPanel,
   'sf-plot': SfPlot,

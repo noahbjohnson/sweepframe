@@ -13,6 +13,7 @@ import {
   SfDpad as SfDpadElement,
   SfElbow as SfElbowElement,
   SfFrame as SfFrameElement,
+  SfHook as SfHookElement,
   SfMeter as SfMeterElement,
   SfPanel as SfPanelElement,
   SfPlot as SfPlotElement,
@@ -127,6 +128,14 @@ export const SfFrame = wrap({
     split: 'split',
     upperLabel: 'upper-label',
   },
+});
+
+/** A hook: an elbow that wraps content in its inner corner. The thick arm runs down one side and the thin bar across the top or bottom, and the other two sides are open. Hooks of opposite hands sit back to back, and a hook can go inside another, which is how the interlocking consoles are built. With a `label`, the hook is a named group and the label is printed at the far end of the arm. Renders `<sf-hook>`. */
+export const SfHook = wrap({
+  tagName: 'sf-hook',
+  elementClass: SfHookElement,
+  displayName: 'SfHook',
+  attributes: { orientation: 'orientation', tone: 'tone', label: 'label' },
 });
 
 /** A meter: a label, a horizontal bar on a ruled track, and the value in numerals. The value is always shown as text, so the reading never rests on the bar's length or color. Stack several inside an element with the `sf-meter-group` class for a bar chart whose labels and scales line up. Renders `<sf-meter>`. */

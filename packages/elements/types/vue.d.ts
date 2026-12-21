@@ -12,6 +12,7 @@ import type {
   SfDpad,
   SfElbow,
   SfFrame,
+  SfHook,
   SfMeter,
   SfPanel,
   SfPlot,
@@ -58,6 +59,7 @@ declare module 'vue' {
     'sf-frame': DefineComponent<
       Props<SfFrame, 'frame' | 'navLabel' | 'landmarks' | 'fill' | 'split' | 'upperLabel'>
     >;
+    'sf-hook': DefineComponent<Props<SfHook, 'orientation' | 'tone' | 'label'>>;
     'sf-meter': DefineComponent<
       Props<SfMeter, 'label' | 'value' | 'min' | 'max' | 'valueText' | 'ticks' | 'tone'>
     >;

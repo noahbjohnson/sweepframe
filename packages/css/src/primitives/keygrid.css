@@ -1,0 +1,33 @@
+/*
+ * A key grid: rows of short pills with large numerals set among them, like the banks of
+ * keys on a console. Each child takes one cell: a pill, a numeral or an empty cell.
+ *
+ * Markup: .sf-key-grid > .sf-pill or sf-button, .sf-key-grid__number, .sf-key-grid__gap.
+ */
+@layer sf.primitives {
+  .sf-key-grid {
+    display: grid;
+    grid-template-columns: repeat(var(--sf-key-grid-columns, 4), minmax(0, max-content));
+    gap: var(--sf-segment-gap) var(--sf-space-2);
+    align-items: center;
+    justify-content: start;
+  }
+
+  .sf-key-grid > :is(.sf-pill, sf-button) {
+    justify-self: stretch;
+    min-inline-size: calc(var(--sf-control-height) * 2.25);
+  }
+
+  .sf-key-grid__number {
+    color: var(--sf-color-accent);
+    font-size: calc(var(--sf-control-height) * 1.15);
+    font-variant-numeric: tabular-nums;
+    letter-spacing: var(--sf-font-tracking);
+    line-height: 1;
+    text-align: end;
+  }
+
+  .sf-key-grid__wide {
+    grid-column: span 2;
+  }
+}

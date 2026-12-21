@@ -12,6 +12,7 @@ import type {
   SfDpad,
   SfElbow,
   SfFrame,
+  SfHook,
   SfMeter,
   SfPanel,
   SfPlot,
@@ -93,6 +94,11 @@ declare module 'svelte/elements' {
       split?: SfFrame['split'];
       upperLabel?: SfFrame['upperLabel'];
       'upper-label'?: SfFrame['upperLabel'];
+    };
+    'sf-hook': HTMLAttributes<SfHook> & {
+      orientation?: SfHook['orientation'];
+      tone?: SfHook['tone'];
+      label?: SfHook['label'];
     };
     'sf-meter': HTMLAttributes<SfMeter> & {
       label?: SfMeter['label'];

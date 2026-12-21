@@ -11,6 +11,7 @@ export { SfDataCascade } from './sf-data-cascade.js';
 export { SfDpad } from './sf-dpad.js';
 export { SfElbow } from './sf-elbow.js';
 export { SfFrame } from './sf-frame.js';
+export { SfHook } from './sf-hook.js';
 export { SfMeter } from './sf-meter.js';
 export { SfPanel } from './sf-panel.js';
 export { SfPlot, SfPlotPoint } from './sf-plot.js';

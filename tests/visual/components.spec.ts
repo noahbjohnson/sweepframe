@@ -732,3 +732,75 @@ test.describe('sf-radial', () => {
     expect(shapes).toBe(5);
   });
 });
+
+test.describe('sf-hook', () => {
+  test('a labelled hook is a named group holding its keys', async ({ page }) => {
+    await story(page, 'elements-sf-hook--back-to-back');
+    await expect(page.getByRole('group', { name: 'Sensor control' })).toBeVisible();
+    await expect(page.getByRole('group', { name: 'Flight control' })).toBeVisible();
+    // The keys are slotted, so they are counted from the host.
+    await expect(page.locator('sf-hook[label="Sensor control"]').getByRole('button')).toHaveCount(
+      9,
+    );
+    await expect(page.locator('sf-hook[label="Flight control"]').getByRole('button')).toHaveCount(
+      4,
+    );
+  });
+
+  test('content stays clear of the arm and the bar in every orientation and density', async ({
+    page,
+  }) => {
+    for (const density of ['standard', 'compact', 'comfortable']) {
+      for (const id of ['orientations', 'nested', 'surface']) {
+        await page.goto(
+          `http://localhost:4174/iframe.html?id=elements-sf-hook--${id}&viewMode=story&globals=density:${density}`,
+        );
+        await page.locator('sf-hook:defined').first().waitFor();
+        const overlaps = await page.evaluate(() =>
+          [...document.querySelectorAll('sf-hook')].flatMap((hook) => {
+            const root = hook.shadowRoot as ShadowRoot;
+            const box = (root.querySelector('.sf-hook') as HTMLElement).getBoundingClientRect();
+            const style = getComputedStyle(root.querySelector('.sf-hook') as HTMLElement);
+            const arm =
+              Number.parseFloat(style.getPropertyValue('padding-inline-start')) ||
+              Number.parseFloat(style.getPropertyValue('padding-inline-end'));
+            const bar =
+              Number.parseFloat(style.getPropertyValue('padding-block-start')) ||
+              Number.parseFloat(style.getPropertyValue('padding-block-end'));
+            const orientation = hook.getAttribute('orientation') ?? 'top-start';
+            const inner = {
+              left: orientation.endsWith('start') ? box.left + arm : box.left,
+              right: orientation.endsWith('start') ? box.right : box.right - arm,
+              top: orientation.startsWith('top') ? box.top + bar : box.top,
+              bottom: orientation.startsWith('top') ? box.bottom : box.bottom - bar,
+            };
+            // Every direct child of the hook must sit inside the open region.
+            return [...hook.children].map((child) => {
+              const c = child.getBoundingClientRect();
+              return Math.max(
+                inner.left - c.left,
+                c.right - inner.right,
+                inner.top - c.top,
+                c.bottom - inner.bottom,
+              );
+            });
+          }),
+        );
+        expect(overlaps.length).toBeGreaterThan(0);
+        expect(Math.max(...overlaps), `${density} ${id}`).toBeLessThanOrEqual(0.5);
+      }
+    }
+  });
+
+  test('keys in a key grid meet the 24px target size', async ({ page }) => {
+    await story(page, 'elements-sf-hook--key-grid');
+    const sizes = await page.evaluate(() =>
+      [...document.querySelectorAll('.sf-key-grid sf-button')].map((button) => {
+        const box = button.getBoundingClientRect();
+        return Math.min(box.width, box.height);
+      }),
+    );
+    expect(sizes).toHaveLength(9);
+    expect(Math.min(...sizes)).toBeGreaterThanOrEqual(24);
+  });
+});
