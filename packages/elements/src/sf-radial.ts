@@ -111,14 +111,14 @@ export class SfRadial extends LitElement {
       }
 
       /*
-       * Selected is marked by an outline inside the wedge as well as by a lighter fill.
-       * The outline is closed and has the key's color on both sides, so it reads as a
-       * frame on the key and not as a gap between keys.
+       * Selected is marked by corner brackets inside the wedge as well as by a lighter
+       * fill, so it does not rest on color alone.
        */
       .mark {
         fill: none;
         stroke: var(--sf-color-surface);
         stroke-width: 2;
+        stroke-linecap: round;
         stroke-linejoin: round;
         pointer-events: none;
       }
@@ -368,9 +368,41 @@ export class SfRadial extends LitElement {
     ].join('');
   }
 
-  /** The selected mark: the wedge's own outline, drawn a little inside its edge. */
+  /**
+   * The selected mark: four small corner brackets just inside the wedge. They sit at the
+   * corners, so they never cross the text in the middle, however thin the wedge.
+   */
   private mark(wedge: Wedge, gap: number) {
-    return this.shape(wedge, gap + 12);
+    const inset = gap + 8;
+    const inner = wedge.inner + inset / 2;
+    const outer = wedge.outer - inset / 2;
+    if (outer <= inner) return '';
+    const degrees = (length: number, radius: number) =>
+      (length / Math.max(radius, 1)) * (180 / Math.PI);
+    const edge = (radius: number) =>
+      (Math.asin(Math.min(1, inset / 2 / Math.max(radius, 1))) * 180) / Math.PI;
+    const to = Math.min(wedge.to, wedge.from + 359.9);
+    const corner = (radius: number, other: number, at: number, sign: 1 | -1, otherAt: number) => {
+      // Each bracket runs a short way along the arc and a short way along the side.
+      const arc = Math.min(9, ((to - wedge.from) * Math.PI * radius) / 180 / 4);
+      const side = Math.min(9, Math.abs(other - radius) / 4);
+      const along = at + sign * degrees(arc, radius);
+      const [x0, y0] = this.point(radius, at).split(' ').map(Number) as [number, number];
+      const [x1, y1] = this.point(other, otherAt).split(' ').map(Number) as [number, number];
+      const reach = side / Math.max(Math.hypot(x1 - x0, y1 - y0), 1);
+      const down = `${(x0 + (x1 - x0) * reach).toFixed(2)} ${(y0 + (y1 - y0) * reach).toFixed(2)}`;
+      return `M${this.point(radius, along)}A${radius} ${radius} 0 0 ${sign === 1 ? 0 : 1} ${this.point(radius, at)}L${down}`;
+    };
+    const startOuter = wedge.from + edge(outer);
+    const endOuter = to - edge(outer);
+    const startInner = wedge.from + edge(inner);
+    const endInner = to - edge(inner);
+    return [
+      corner(outer, inner, startOuter, 1, startInner),
+      corner(outer, inner, endOuter, -1, endInner),
+      corner(inner, outer, startInner, 1, startOuter),
+      corner(inner, outer, endInner, -1, endOuter),
+    ].join('');
   }
 
   /**

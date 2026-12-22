@@ -2774,7 +2774,7 @@
                   }
                 }
               ],
-              "description": "The selected mark: the wedge's own outline, drawn a little inside its edge."
+              "description": "The selected mark: four small corner brackets just inside the wedge. They sit at the\ncorners, so they never cross the text in the middle, however thin the wedge."
             },
             {
               "kind": "method",
