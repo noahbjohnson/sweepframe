@@ -1077,6 +1077,12 @@ test.describe('looping motion', () => {
         };
       });
     expect(await marks()).toEqual({ traveling: 0, resting: 1 });
+    // The brackets are lines only: nothing is filled between their arms.
+    const fill = await page.evaluate(() => {
+      const root = document.querySelector('sf-radial')?.shadowRoot as ShadowRoot;
+      return getComputedStyle(root.querySelector('.key .mark') as Element).fill;
+    });
+    expect(fill).toBe('none');
     await dial.getByRole('button', { name: 'Bearing 180' }).click();
     await expect.poll(async () => (await marks()).traveling).toBe(1);
     await expect.poll(marks).toEqual({ traveling: 0, resting: 1 });

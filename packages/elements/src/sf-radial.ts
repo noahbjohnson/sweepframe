@@ -114,7 +114,8 @@ export class SfRadial extends LitElement {
        * Selected is marked by corner brackets inside the wedge as well as by a lighter
        * fill, so it does not rest on color alone.
        */
-      .mark {
+      .mark,
+      .key .mark {
         fill: none;
         stroke: var(--sf-color-surface);
         stroke-width: 2;
