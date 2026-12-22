@@ -1,5 +1,33 @@
 # @sweepframe/css
 
+## 0.5.0
+
+### Minor Changes
+
+- d921656: Add more compound layouts from the console displays.
+  
+  - `<sf-frame split>`: two regions sharing the side arm, a short upper one (the `upper` and `upper-nav` slots, colored by `--sf-frame-upper-color`) and the main one, joined by facing elbows and thinner bars.
+  - `sf-callout`: a label joined to a point on a picture by a right-angled leader line, placed in the new `overlay` slot of `sf-viewport`.
+  - `.sf-strip`: the status strip of blocks and large numerals that sits under a display.
+  - `.sf-keys`: a numbered key column.
+  - `.sf-wall`: several panels side by side between two shared bars.
+- 55f0ace: Add a density option. `data-sf-density="compact"`, `"standard"` or `"comfortable"` sets how tightly controls and content are packed, on any element and independently of theme and frame. Compact brings gaps closer, narrows pills and shrinks text by a tenth while keeping controls at the 24px minimum height. Comfortable makes controls half as tall again with looser spacing, for touch screens. The frame's bars, side arm and elbows do not change. Standard is the default and looks as before.
+- 0175b1a: Add `sf-hook`, an elbow that wraps content in its inner corner; hooks of opposite hands sit back to back and nest inside each other to build interlocking consoles. Add `.sf-key-grid`, a bank of short pills with numerals set among them, and `.sf-surface`, a wrapping row of console regions. Elbows no longer show a faint seam beside the inner curve at fractional sizes.
+- 4cccf5c: Motion now loops. `sf-data-cascade` keeps changing (set `settle` for the old five-second stop; `continuous` is no longer needed), and an alert's `pulse` runs for as long as the alert is shown. New loops: `scan` on `sf-viewport`, `sweep` on `sf-plot`, `.sf-strip--chase` and `.sf-status--blink`. Every loop is off under reduced motion, pauses inside `data-sf-motion="paused"`, and cycles no faster than once a second. Pages that must meet WCAG 2.2.2 should offer that pause.
+- b04459e: Add one-shot motion: `reveal` on `sf-frame` and the `.sf-reveal` class light parts one after another on load; pills, blocks, direction pad keys and dial keys flash when pressed; `.sf-typed` and `.sf-table--typed` type text in; and a dial's selection outline travels from the old key to the new one. All of it is off under reduced motion.
+- 1cd9db8: Add `sf-radial`, a dial of wedge-shaped keys in rings around a hub, with `sf-radial-ring` and `sf-radial-key`. A key can reach outward across several rings and a ring can sweep part of the circle, which makes the fanned dials; a direction pad in the `center` slot is sized to fit. The direction pad's keys now read as one cross that reaches close to the rim.
+- 7d9b49b: Add `sf-sweep`, one continuous S-shaped band joining two regions, and `side="end"` on `sf-panel`, which puts the bracket after the content. A dial's hub now grows to hold whatever is in its center slot, and a dial never shrinks below what its rings need for 24px targets. A direction pad's keys always take a color that stands apart from its disc. Key grid columns no longer shrink below their keys, and a panel's inner curves are drawn correctly in right-to-left text.
+- 55f0ace: Add `sf-quad`, a four-up display: four windows, each in its own small frame of an arm, an elbow and a thin bar, mirrored so the elbows sweep toward the center. Arms take blocks through the `first-arm` to `fourth-arm` slots. `plain` gives the minimal form, a simple cross with no arms, for the most display area. The CSS equivalent is `.sf-quad__grid--swept` with four `.sf-quadrant` elements; the plain `.sf-quad` cross from 0.4.0 still works.
+
+### Patch Changes
+
+- 52b5047: Center the direction pad's keys on its disc. At the default size the keys could not shrink to fit and pushed the cross about 4px down and toward the end edge. The pad is now five control heights across by default, its margin and gap scale with its size, and `--sf-dpad-size` set on the element is respected (it was being overridden).
+  
+  Also keep a `fill` frame's page from growing behind it: visually hidden text inside long scrolled content could stretch the document and add a second scrollbar.
+- b7532d4: Keep a panel's heading clear of the bracket's inner curve. On a panel only as wide as a narrow body, the top rail shrank to nothing and the heading (and the collapse marker) sat on top of the curve. The rail now always runs past the curve before the heading starts.
+- Updated dependencies [55f0ace]
+  - @sweepframe/tokens@0.4.0
+
 ## 0.4.0
 
 ### Minor Changes

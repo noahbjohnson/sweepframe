@@ -1,5 +1,11 @@
 # @sweepframe/tokens
 
+## 0.4.0
+
+### Minor Changes
+
+- 55f0ace: Add a density option. `data-sf-density="compact"`, `"standard"` or `"comfortable"` sets how tightly controls and content are packed, on any element and independently of theme and frame. Compact brings gaps closer, narrows pills and shrinks text by a tenth while keeping controls at the 24px minimum height. Comfortable makes controls half as tall again with looser spacing, for touch screens. The frame's bars, side arm and elbows do not change. Standard is the default and looks as before.
+
 ## 0.3.1
 
 ### Patch Changes
