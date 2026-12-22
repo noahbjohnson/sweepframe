@@ -8,9 +8,9 @@
  */
 @layer sf.layout {
   .sf-hook {
-    --sf-hook-arm: round(calc(var(--sf-control-height) * 3), 1px);
-    --sf-hook-bar: var(--sf-bar-thickness);
-    --sf-hook-outer: round(calc(var(--sf-hook-arm) * 0.5), 1px);
+    --sf-own-hook-arm: var(--sf-hook-arm, round(calc(var(--sf-control-height) * 3), 1px));
+    --sf-own-hook-bar: var(--sf-hook-bar, var(--sf-bar-thickness));
+    --sf-hook-outer: round(calc(var(--sf-own-hook-arm) * 0.5), 1px);
     --sf-hook-inner: round(calc(var(--sf-hook-outer) * var(--sf-geometry-inner-ratio)), 1px);
     --sf-hook-color: var(--sf-color-primary);
 
@@ -20,15 +20,15 @@
     position: relative;
     display: block;
     box-sizing: border-box;
-    min-inline-size: calc(var(--sf-hook-arm) + var(--sf-hook-inner));
-    min-block-size: calc(var(--sf-hook-bar) + max(var(--sf-hook-outer) - var(--sf-hook-bar), var(--sf-hook-inner)) + var(--sf-control-height));
-    padding-block-start: var(--sf-hook-bar);
-    padding-inline-start: var(--sf-hook-arm);
+    min-inline-size: calc(var(--sf-own-hook-arm) + var(--sf-hook-inner));
+    min-block-size: calc(var(--sf-own-hook-bar) + max(var(--sf-hook-outer) - var(--sf-own-hook-bar), var(--sf-hook-inner)) + var(--sf-control-height));
+    padding-block-start: var(--sf-own-hook-bar);
+    padding-inline-start: var(--sf-own-hook-arm);
   }
 
   .sf-hook > .sf-elbow {
-    --sf-elbow-arm: var(--sf-hook-arm);
-    --sf-elbow-bar: var(--sf-hook-bar);
+    --sf-elbow-arm: var(--sf-own-hook-arm);
+    --sf-elbow-bar: var(--sf-own-hook-bar);
     --sf-elbow-outer: var(--sf-hook-outer);
     --sf-elbow-inner: var(--sf-hook-inner);
 
@@ -51,7 +51,7 @@
     inset-block-end: 0;
     inset-inline-start: 0;
     box-sizing: border-box;
-    inline-size: var(--sf-hook-arm);
+    inline-size: var(--sf-own-hook-arm);
     padding: 0 var(--sf-space-2) 0.2em;
     color: var(--sf-color-surface);
     font-size: var(--sf-font-size-sm);
@@ -64,12 +64,12 @@
 
   .sf-hook--top-end,
   .sf-hook--bottom-end {
-    padding-inline: 0 var(--sf-hook-arm);
+    padding-inline: 0 var(--sf-own-hook-arm);
   }
 
   .sf-hook--bottom-start,
   .sf-hook--bottom-end {
-    padding-block: 0 var(--sf-hook-bar);
+    padding-block: 0 var(--sf-own-hook-bar);
   }
 
   :is(.sf-hook--top-end, .sf-hook--bottom-end) > .sf-hook__body {

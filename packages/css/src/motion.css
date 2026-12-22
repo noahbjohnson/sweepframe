@@ -172,7 +172,7 @@
   }
 
   @keyframes sf-blink {
-    50% { opacity: 0.3; }
+    50% { opacity: 0.5; }
   }
 
   @keyframes sf-chase {

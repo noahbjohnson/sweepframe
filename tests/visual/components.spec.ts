@@ -1097,3 +1097,44 @@ test.describe('looping motion', () => {
     expect(await marks()).toEqual({ traveling: 0, resting: 1 });
   });
 });
+
+test.describe('custom properties set on an element', () => {
+  test('reach inside it: hook and sweep arms, elbow arm, panel color', async ({ page }) => {
+    await story(page, 'elements-sf-hook--orientations');
+    const result = await page.evaluate(async () => {
+      const make = async (tag: string, style: string) => {
+        const el = document.createElement(tag) as HTMLElement & {
+          updateComplete?: Promise<unknown>;
+        };
+        el.setAttribute('style', style);
+        document.body.append(el);
+        await customElements.whenDefined(tag);
+        await el.updateComplete;
+        return el.shadowRoot as ShadowRoot;
+      };
+      const hook = await make('sf-hook', '--sf-hook-arm:150px;--sf-hook-bar:40px');
+      const sweep = await make('sf-sweep', '--sf-sweep-arm:130px');
+      const elbow = await make('sf-elbow', '--sf-elbow-arm:140px;display:block;block-size:200px');
+      const panel = await make('sf-panel', '--sf-panel-color:rgb(1, 2, 3)');
+      const inner = getComputedStyle(hook.querySelector('.sf-hook') as Element);
+      return {
+        hookArm: inner.paddingInlineStart,
+        hookBar: inner.paddingBlockStart,
+        sweepArm: getComputedStyle(
+          sweep.querySelector('.sf-sweep') as Element,
+        ).gridTemplateColumns.split(' ')[1],
+        elbowArm: getComputedStyle(elbow.querySelector('.sf-elbow') as Element)
+          .getPropertyValue('--sf-own-elbow-arm')
+          .trim(),
+        panel: getComputedStyle(panel.querySelector('.sf-panel__side') as Element).backgroundColor,
+      };
+    });
+    expect(result).toEqual({
+      hookArm: '150px',
+      hookBar: '40px',
+      sweepArm: '130px',
+      elbowArm: '140px',
+      panel: 'rgb(1, 2, 3)',
+    });
+  });
+});

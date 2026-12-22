@@ -9,24 +9,24 @@
  */
 @layer sf.layout {
   .sf-sweep {
-    --sf-sweep-arm: round(calc(var(--sf-control-height) * 3), 1px);
-    --sf-sweep-bar: var(--sf-bar-thickness);
-    --sf-sweep-outer: round(calc(var(--sf-sweep-arm) * 0.5), 1px);
+    --sf-own-sweep-arm: var(--sf-sweep-arm, round(calc(var(--sf-control-height) * 3), 1px));
+    --sf-own-sweep-bar: var(--sf-sweep-bar, var(--sf-bar-thickness));
+    --sf-sweep-outer: round(calc(var(--sf-own-sweep-arm) * 0.5), 1px);
     --sf-sweep-inner: round(calc(var(--sf-sweep-outer) * var(--sf-geometry-inner-ratio)), 1px);
     --sf-sweep-color: var(--sf-color-primary);
     --sf-sweep-clear: max(calc(var(--sf-segment-gap) * 3), calc(var(--sf-sweep-inner) * 0.3));
-    --sf-sweep-turn: max(calc(var(--sf-sweep-outer) - var(--sf-sweep-bar)), var(--sf-sweep-inner));
+    --sf-sweep-turn: max(calc(var(--sf-sweep-outer) - var(--sf-own-sweep-bar)), var(--sf-sweep-inner));
 
     display: grid;
 
     /* Each region is at least as wide as its content, so content never slides under the arm. */
-    grid-template-columns: minmax(min-content, 1fr) var(--sf-sweep-arm) minmax(min-content, 1fr);
-    grid-template-rows: var(--sf-sweep-bar) var(--sf-sweep-turn) auto var(--sf-sweep-turn) var(--sf-sweep-bar);
+    grid-template-columns: minmax(min-content, 1fr) var(--sf-own-sweep-arm) minmax(min-content, 1fr);
+    grid-template-rows: var(--sf-own-sweep-bar) var(--sf-sweep-turn) auto var(--sf-sweep-turn) var(--sf-own-sweep-bar);
   }
 
   .sf-sweep > .sf-elbow {
-    --sf-elbow-arm: var(--sf-sweep-arm);
-    --sf-elbow-bar: var(--sf-sweep-bar);
+    --sf-elbow-arm: var(--sf-own-sweep-arm);
+    --sf-elbow-bar: var(--sf-own-sweep-bar);
     --sf-elbow-outer: var(--sf-sweep-outer);
     --sf-elbow-inner: var(--sf-sweep-inner);
 

@@ -14,8 +14,8 @@
 
   .sf-callout {
     --sf-callout-color: var(--sf-color-caution);
-    --sf-callout-run: 3rem;
-    --sf-callout-rise: 1.5rem;
+    --sf-own-callout-run: var(--sf-callout-run, 3rem);
+    --sf-own-callout-rise: var(--sf-callout-rise, 1.5rem);
     --sf-callout-line: 1.5px;
 
     position: absolute;
@@ -31,7 +31,7 @@
     white-space: nowrap;
 
     /* Put the foot of the leader, not the box's corner, on the point. */
-    translate: 0 calc(-1 * var(--sf-callout-rise));
+    translate: 0 calc(-1 * var(--sf-own-callout-rise));
   }
 
   .sf-callout--alert { --sf-callout-color: var(--sf-color-alert); }
@@ -43,8 +43,8 @@
     position: relative;
     flex: none;
     box-sizing: border-box;
-    inline-size: var(--sf-callout-run);
-    block-size: var(--sf-callout-rise);
+    inline-size: var(--sf-own-callout-run);
+    block-size: var(--sf-own-callout-rise);
     border: 0 solid currentcolor;
     border-block-start-width: var(--sf-callout-line);
     border-inline-start-width: var(--sf-callout-line);
@@ -89,7 +89,7 @@
 
   .sf-callout--start {
     flex-direction: row-reverse;
-    translate: -100% calc(-1 * var(--sf-callout-rise));
+    translate: -100% calc(-1 * var(--sf-own-callout-rise));
   }
 
   .sf-callout--start.sf-callout--below {

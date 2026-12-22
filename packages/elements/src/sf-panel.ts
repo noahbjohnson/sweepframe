@@ -41,7 +41,7 @@ export class SfPanel extends LitElement {
         line-height: var(--sf-panel-rail);
         letter-spacing: var(--sf-font-tracking);
         text-transform: uppercase;
-        color: var(--sf-panel-color);
+        color: var(--sf-own-panel-color);
         white-space: nowrap;
       }
 

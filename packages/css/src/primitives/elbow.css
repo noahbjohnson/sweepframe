@@ -7,25 +7,25 @@
  */
 @layer sf.primitives {
   .sf-elbow {
-    --sf-elbow-arm: var(--sf-sidebar-width);
-    --sf-elbow-bar: var(--sf-bar-thickness);
+    --sf-own-elbow-arm: var(--sf-elbow-arm, var(--sf-sidebar-width));
+    --sf-own-elbow-bar: var(--sf-elbow-bar, var(--sf-bar-thickness));
     --sf-elbow-outer: var(--sf-elbow-outer-radius);
     --sf-elbow-inner: var(--sf-elbow-inner-radius);
 
     display: block;
-    min-inline-size: calc(var(--sf-elbow-arm) + var(--sf-elbow-inner));
-    min-block-size: calc(var(--sf-elbow-bar) + max(var(--sf-elbow-outer) - var(--sf-elbow-bar), var(--sf-elbow-inner)));
+    min-inline-size: calc(var(--sf-own-elbow-arm) + var(--sf-elbow-inner));
+    min-block-size: calc(var(--sf-own-elbow-bar) + max(var(--sf-elbow-outer) - var(--sf-own-elbow-bar), var(--sf-elbow-inner)));
     background: var(--sf-color-primary);
     border-top-left-radius: var(--sf-elbow-outer);
     mask:
-      linear-gradient(black 0 0) top left / 100% var(--sf-elbow-bar) no-repeat,
-      linear-gradient(black 0 0) top left / var(--sf-elbow-arm) 100% no-repeat,
+      linear-gradient(black 0 0) top left / 100% var(--sf-own-elbow-bar) no-repeat,
+      linear-gradient(black 0 0) top left / var(--sf-own-elbow-arm) 100% no-repeat,
       radial-gradient(
           circle at 100% 100%,
           transparent calc(var(--sf-elbow-inner) - 0.5px),
           black var(--sf-elbow-inner)
         )
-        calc(var(--sf-elbow-arm) - 1px) calc(var(--sf-elbow-bar) - 1px) /
+        calc(var(--sf-own-elbow-arm) - 1px) calc(var(--sf-own-elbow-bar) - 1px) /
         calc(var(--sf-elbow-inner) + 1px) calc(var(--sf-elbow-inner) + 1px) no-repeat;
   }
 
