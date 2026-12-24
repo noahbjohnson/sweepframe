@@ -117,7 +117,7 @@ export const SfElbow = wrap({
   attributes: { orientation: 'orientation', tone: 'tone' },
 });
 
-/** A frame: a side arm of navigation joined by elbows to a header bar and a footer bar, bounding the content. Sizes come from the frame tokens; below 36rem the side arm becomes a rail and the elbows reduce to caps. With `fill`, the frame takes the height of its host and the content scrolls inside it. Renders `<sf-frame>`. */
+/** A frame: a side arm of navigation joined by elbows to a header bar and a footer bar, bounding the content. Sizes come from the frame tokens; below 36rem the side arm becomes a rail and the elbows reduce to caps. With `fill`, the frame takes the height of its host and the content scrolls inside it. When collapsible, a button on the side arm collapses the frame to its navigation, which stays in view as a row between the two bars. Renders `<sf-frame>`. */
 export const SfFrame = wrap({
   tagName: 'sf-frame',
   elementClass: SfFrameElement,
@@ -129,7 +129,14 @@ export const SfFrame = wrap({
     fill: 'fill',
     split: 'split',
     reveal: 'reveal',
+    collapsible: 'collapsible',
+    collapsed: 'collapsed',
+    toggleLabel: 'toggle-label',
     upperLabel: 'upper-label',
+  },
+  events: {
+    /** When the user collapses or expands the frame. A collapsible panel inside the frame fires the same event and it bubbles, so check `event.target`. */
+    onToggle: 'toggle' as EventName<Event>,
   },
 });
 

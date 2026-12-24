@@ -44,6 +44,15 @@ import Guide from '../../layouts/Guide.astro';
       inside it, so the bars and the side arm are always in view. This site uses it.
     </p>
     <p>
+      For a page header that can get out of the way, add <code>collapsible</code>. A button on
+      the side arm then collapses the frame to its navigation, which stays in view as a row
+      between the two bars. Name the button with <code>toggle-label</code>, start closed with
+      <code>collapsed</code>, and listen for <code>toggle</code> to remember the choice. With
+      the CSS classes alone, put <code>sf-frame--collapsed</code> on the
+      <code>sf-frame</code> and draw your own button with
+      <code>sf-block sf-frame__toggle</code> and <code>aria-expanded</code>.
+    </p>
+    <p>
       On screens narrower than 36rem, the side arm turns into a rail above the content and the
       elbows shrink to caps. You don't need to do anything for this.
     </p>

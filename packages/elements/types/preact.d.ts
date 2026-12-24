@@ -94,8 +94,13 @@ declare global {
         fill?: SfFrame['fill'];
         split?: SfFrame['split'];
         reveal?: SfFrame['reveal'];
+        collapsible?: SfFrame['collapsible'];
+        collapsed?: SfFrame['collapsed'];
+        toggleLabel?: SfFrame['toggleLabel'];
+        'toggle-label'?: SfFrame['toggleLabel'];
         upperLabel?: SfFrame['upperLabel'];
         'upper-label'?: SfFrame['upperLabel'];
+        onToggle?: (event: Event) => void;
       };
       'sf-hook': preact.HTMLAttributes<SfHook> & {
         orientation?: SfHook['orientation'];

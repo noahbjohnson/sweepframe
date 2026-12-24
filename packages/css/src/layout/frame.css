@@ -98,12 +98,60 @@
     padding-block: var(--sf-segment-gap);
   }
 
+  /* A nav inside the side arm, next to the collapse button: its items lie on the arm. */
+  .sf-frame__sidebar > nav {
+    display: contents;
+  }
+
+  :where(.sf-frame__sidebar > nav) > *,
   .sf-frame__sidebar > * {
     flex: 1 1 auto;
   }
 
   .sf-frame__spacer {
     flex-grow: 4;
+  }
+
+  /*
+   * The button that collapses the frame: a block on the side arm, after the navigation.
+   * It is a button with aria-expanded, and its marker points down while the frame is open.
+   */
+  .sf-frame__toggle {
+    flex: 0 0 auto;
+    gap: 0.4em;
+    min-block-size: max(var(--sf-control-height), var(--sf-shape-target-min));
+    border: 0;
+    background: var(--sf-color-neutral);
+    color: var(--sf-color-on-neutral);
+    font-family: inherit;
+    cursor: pointer;
+  }
+
+  .sf-frame__toggle::before {
+    content: "";
+    border-block: 0.3em solid transparent;
+    border-inline-start: 0.45em solid currentcolor;
+    margin-block-end: 0.2em;
+    transition: rotate var(--sf-motion-duration-fast);
+  }
+
+  .sf-frame__toggle[aria-expanded="true"]::before {
+    rotate: 90deg;
+  }
+
+  .sf-frame__toggle[aria-expanded="true"]:dir(rtl)::before {
+    rotate: -90deg;
+  }
+
+  .sf-frame__toggle:focus-visible {
+    outline: 2px solid var(--sf-color-focus);
+    outline-offset: 2px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .sf-frame__toggle::before {
+      transition: none;
+    }
   }
 
   .sf-frame__content {
@@ -141,6 +189,51 @@
     overflow: hidden;
   }
 
+  /*
+   * Collapsed to its navigation: the content goes, and the items of the side arm lie in a
+   * row between the two bars, still in reach. The row wraps when the items need more room.
+   */
+  .sf-frame--collapsed,
+  .sf-frame--collapsed > .sf-frame__layout {
+    block-size: auto;
+    min-block-size: 0;
+  }
+
+  .sf-frame--collapsed > .sf-frame__layout > .sf-frame__content {
+    display: none;
+  }
+
+  @container sf-frame (inline-size >= 36rem) {
+    .sf-frame--collapsed > .sf-frame__layout {
+      grid-template-rows:
+        var(--sf-frame-top-bar) minmax(var(--sf-frame-top-leg), auto)
+        minmax(var(--sf-frame-bottom-leg), auto) var(--sf-frame-bottom-bar);
+      grid-template-areas:
+        "elbow-top header"
+        "elbow-top sidebar"
+        "elbow-bottom sidebar"
+        "elbow-bottom footer";
+    }
+
+    .sf-frame--collapsed > .sf-frame__layout > .sf-frame__sidebar {
+      flex-flow: row wrap;
+      align-items: center;
+      align-content: center;
+      padding-block: calc(var(--sf-segment-gap) * 3);
+      padding-inline-start: calc(var(--sf-frame-inner) + var(--sf-segment-gap));
+    }
+
+    .sf-frame--collapsed > .sf-frame__layout > .sf-frame__sidebar > *,
+    .sf-frame--collapsed > .sf-frame__layout > .sf-frame__sidebar > nav > * {
+      flex: 0 1 9rem;
+    }
+
+    /* The spacer takes the room left in the row, as it does on the side arm. */
+    .sf-frame--collapsed > .sf-frame__layout > .sf-frame__sidebar .sf-frame__spacer {
+      flex: 4 1 0;
+    }
+  }
+
   /* L11: below a set width the side arm becomes a rail and elbows reduce to caps. */
   @container sf-frame (inline-size < 36rem) {
     .sf-frame__layout {
@@ -170,8 +263,17 @@
       padding-block: 0;
     }
 
+    :where(.sf-frame__sidebar > nav) > *,
     .sf-frame__sidebar > * {
       flex: 1 1 6rem;
+    }
+
+    .sf-frame--collapsed > .sf-frame__layout {
+      grid-template-rows: var(--sf-frame-top-bar) auto var(--sf-frame-bottom-bar);
+      grid-template-areas:
+        "header"
+        "sidebar"
+        "footer";
     }
 
     .sf-frame__content {

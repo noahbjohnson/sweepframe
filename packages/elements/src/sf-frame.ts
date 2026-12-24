@@ -1,11 +1,14 @@
 import { css, html, LitElement, nothing } from 'lit';
 import { sweepframeStyles } from './styles.js';
 
+let uid = 0;
+
 /**
  * A frame: a side arm of navigation joined by elbows to a header bar and a footer bar,
  * bounding the content. Sizes come from the frame tokens; below 36rem the side arm becomes
  * a rail and the elbows reduce to caps. With `fill`, the frame takes the height of its host
- * and the content scrolls inside it.
+ * and the content scrolls inside it. When collapsible, a button on the side arm collapses the
+ * frame to its navigation, which stays in view as a row between the two bars.
  *
  * @slot - The frame's content.
  * @slot title - A heading shown in the header bar, at its capped end.
@@ -18,12 +21,15 @@ import { sweepframeStyles } from './styles.js';
  * @csspart elbow-bottom - The bottom elbow.
  * @csspart header - The header bar.
  * @csspart sidebar - The side arm.
+ * @csspart toggle - The button that collapses the frame, when collapsible.
  * @csspart content - The content region.
  * @csspart footer - The footer bar.
  *
  * @slot upper - Content of the upper region of a split frame.
  * @slot upper-nav - Blocks for the upper region's part of the side arm.
  * @csspart upper - The upper region of a split frame.
+ *
+ * @fires toggle - When the user collapses or expands the frame. A collapsible panel inside the frame fires the same event and it bubbles, so check `event.target`.
  *
  * @cssprop --sf-frame-color - Fill of the elbows and the first bar segments. Defaults to primary.
  * @cssprop --sf-frame-upper-color - The same for the upper region of a split frame. Defaults to secondary.
@@ -38,6 +44,9 @@ export class SfFrame extends LitElement {
     fill: { type: Boolean, reflect: true },
     split: { type: Boolean, reflect: true },
     reveal: { type: Boolean, reflect: true },
+    collapsible: { type: Boolean, reflect: true },
+    collapsed: { type: Boolean, reflect: true },
+    toggleLabel: { type: String, attribute: 'toggle-label' },
     upperLabel: { type: String, attribute: 'upper-label' },
     hasTitle: { state: true },
   };
@@ -56,6 +65,12 @@ export class SfFrame extends LitElement {
 
       .sf-frame {
         min-block-size: inherit;
+      }
+
+      /* Collapsed, the frame is as tall as its navigation, whatever height the page gave it. */
+      :host([collapsible][collapsed]:not([split])) {
+        block-size: auto !important;
+        min-block-size: 0 !important;
       }
 
       .sf-frame__elbow,
@@ -104,6 +119,16 @@ export class SfFrame extends LitElement {
         flex-grow: 4;
       }
 
+      @container sf-frame (inline-size >= 36rem) {
+        .sf-frame--collapsed .sf-frame__sidebar ::slotted(*) {
+          flex: 0 1 9rem;
+        }
+
+        .sf-frame--collapsed .sf-frame__sidebar ::slotted(.sf-frame__spacer) {
+          flex: 4 1 0;
+        }
+      }
+
       @container sf-frame (inline-size < 36rem) {
         .sf-frame__sidebar ::slotted(*) {
           flex: 1 1 6rem;
@@ -143,9 +168,22 @@ export class SfFrame extends LitElement {
   declare split: boolean;
   /** Light the frame's parts one after another when it first appears. Off under reduced motion. */
   declare reveal: boolean;
+  /**
+   * Add a button to the side arm that collapses the frame to its navigation and opens it
+   * again. It has no effect on a split frame.
+   */
+  declare collapsible: boolean;
+  /** Whether a collapsible frame is collapsed to its navigation. */
+  declare collapsed: boolean;
+  /** Text of the collapse button. Name what it shows and hides, for example `Intro`. */
+  declare toggleLabel: string;
   /** Accessible name of the upper region's side arm, when it has links. */
   declare upperLabel: string;
   declare hasTitle: boolean;
+
+  private readonly contentId = `sf-frame-content-${++uid}`;
+  /** Set once the frame has been collapsed or expanded, so reveal does not play again. */
+  private revealed = false;
 
   constructor() {
     super();
@@ -154,8 +192,15 @@ export class SfFrame extends LitElement {
     this.fill = false;
     this.split = false;
     this.reveal = false;
+    this.collapsible = false;
+    this.collapsed = false;
+    this.toggleLabel = 'Details';
     this.upperLabel = 'Summary sections';
     this.hasTitle = false;
+  }
+
+  override willUpdate(changed: Map<string, unknown>) {
+    if (this.hasUpdated && changed.has('collapsed')) this.revealed = true;
   }
 
   override updated(changed: Map<string, unknown>) {
@@ -169,6 +214,11 @@ export class SfFrame extends LitElement {
   private onTitleSlotChange(event: Event) {
     const slot = event.target as HTMLSlotElement;
     this.hasTitle = slot.assignedNodes({ flatten: true }).length > 0;
+  }
+
+  private toggle() {
+    this.collapsed = !this.collapsed;
+    this.dispatchEvent(new Event('toggle', { bubbles: true, composed: true }));
   }
 
   private header() {
@@ -202,30 +252,52 @@ export class SfFrame extends LitElement {
       </div>`;
   }
 
+  /** The side arm. When collapsible, the button sits on it next to the navigation landmark. */
+  private sidebar() {
+    if (!this.collapsible || this.split) {
+      return html`<nav class="sf-frame__sidebar" part="sidebar" aria-label=${this.navLabel}>
+        <slot name="nav"></slot>
+      </nav>`;
+    }
+    return html`<div class="sf-frame__sidebar" part="sidebar">
+      <nav aria-label=${this.navLabel}><slot name="nav"></slot></nav>
+      <button
+        class="sf-block sf-frame__toggle"
+        part="toggle"
+        type="button"
+        aria-expanded=${this.collapsed ? 'false' : 'true'}
+        aria-controls=${this.contentId}
+        @click=${this.toggle}
+      >
+        ${this.toggleLabel}
+      </button>
+    </div>`;
+  }
+
   private main() {
     const content = html`<slot></slot>`;
     // A scrolling region has to be reachable from the keyboard.
     const scroll = this.fill ? '0' : nothing;
-    return html`<nav class="sf-frame__sidebar" part="sidebar" aria-label=${this.navLabel}>
-        <slot name="nav"></slot>
-      </nav>
+    return html`${this.sidebar()}
       ${
         this.landmarks
-          ? html`<main class="sf-frame__content" part="content" tabindex=${scroll}>${content}</main>`
-          : html`<div class="sf-frame__content" part="content" tabindex=${scroll}>${content}</div>`
+          ? html`<main class="sf-frame__content" part="content" id=${this.contentId} tabindex=${scroll}>${content}</main>`
+          : html`<div class="sf-frame__content" part="content" id=${this.contentId} tabindex=${scroll}>${content}</div>`
       }`;
   }
 
   override render() {
-    const frame = this.fill ? 'sf-frame sf-frame--fill' : 'sf-frame';
+    const collapsed = this.collapsible && this.collapsed && !this.split;
+    const frame = `sf-frame ${this.fill ? 'sf-frame--fill' : ''} ${collapsed ? 'sf-frame--collapsed' : ''}`;
+    const layout = `sf-frame__layout ${this.reveal && !this.revealed ? 'sf-reveal' : ''}`;
     if (!this.split) {
       return html`<div class=${frame} part="frame">
-        <div class="sf-frame__layout ${this.reveal ? 'sf-reveal' : ''}">${this.header()} ${this.main()} ${this.footer()}</div>
+        <div class=${layout}>${this.header()} ${this.main()} ${this.footer()}</div>
       </div>`;
     }
     return html`<div class="sf-split" part="split">
       <div class="sf-frame upper" part="upper">
-        <div class="sf-frame__layout ${this.reveal ? 'sf-reveal' : ''}">
+        <div class=${layout}>
           ${this.header()}
           <div class="sf-frame__sidebar" part="upper-sidebar" role="group" aria-label=${this.upperLabel}>
             <slot name="upper-nav">
@@ -237,7 +309,7 @@ export class SfFrame extends LitElement {
         </div>
       </div>
       <div class=${frame} part="frame">
-        <div class="sf-frame__layout ${this.reveal ? 'sf-reveal' : ''}">${this.plainBar('top')} ${this.main()} ${this.footer()}</div>
+        <div class=${layout}>${this.plainBar('top')} ${this.main()} ${this.footer()}</div>
       </div>
     </div>`;
   }

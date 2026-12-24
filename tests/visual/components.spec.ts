@@ -146,6 +146,77 @@ test.describe('sf-panel', () => {
   });
 });
 
+test.describe('sf-frame collapsible', () => {
+  test('collapses to its navigation, which stays usable', async ({ page }) => {
+    await page.setViewportSize({ width: 1100, height: 700 });
+    await story(page, 'elements-sf-frame--collapsible');
+    const frame = page.locator('sf-frame');
+    const toggle = page.getByRole('button', { name: 'Intro' });
+    const link = page.getByRole('link', { name: 'Sensors' });
+    const content = page.getByRole('link', { name: 'a link' });
+    const height = async () => (await frame.boundingBox())?.height ?? 0;
+    await expect(toggle).toHaveAttribute('aria-expanded', 'true');
+    await expect(content).toBeVisible();
+    const open = await height();
+
+    await toggle.click();
+    await expect(toggle).toHaveAttribute('aria-expanded', 'false');
+    await expect(toggle).toBeFocused();
+    await expect(content).toBeHidden();
+    // Shorter, even though the page gave the frame a minimum height.
+    expect(await height()).toBeLessThan(open / 2);
+    await link.click();
+    expect(new URL(page.url()).hash).toBe('#sensors');
+
+    await toggle.press('Enter');
+    await expect(content).toBeVisible();
+    expect(await height()).toBe(open);
+  });
+
+  test('fires toggle for the user, not for a change from script', async ({ page }) => {
+    await story(page, 'elements-sf-frame--collapsible');
+    const frame = page.locator('sf-frame');
+    await frame.evaluate((el) => {
+      const target = el as HTMLElement & { collapsed: boolean };
+      target.addEventListener('toggle', () => {
+        target.dataset.log = `${target.dataset.log ?? ''}${target.collapsed} `;
+      });
+      target.collapsed = true;
+    });
+    const toggle = page.getByRole('button', { name: 'Intro' });
+    await expect(toggle).toHaveAttribute('aria-expanded', 'false');
+    await expect(frame).not.toHaveAttribute('data-log');
+    await toggle.click();
+    await expect(frame).toHaveAttribute('data-log', 'false ');
+  });
+
+  test('keeps every link inside the frame when the row has to wrap', async ({ page }) => {
+    await page.setViewportSize({ width: 700, height: 700 });
+    await story(page, 'elements-sf-frame--collapsed-to-nav');
+    const outside = await page.locator('sf-frame').evaluate((frame) => {
+      for (let i = 0; i < 6; i++) {
+        const link = document.createElement('a');
+        link.slot = 'nav';
+        link.className = 'sf-block';
+        link.href = '#extra';
+        link.textContent = `Extra ${i}`;
+        frame.append(link);
+      }
+      const root = frame.shadowRoot as ShadowRoot;
+      const box = (selector: string) =>
+        (root.querySelector(selector) as Element).getBoundingClientRect();
+      const top = box('.sf-frame__header').bottom;
+      const bottom = box('.sf-frame__footer').top;
+      const end = frame.getBoundingClientRect().right;
+      return [...frame.querySelectorAll('a[slot="nav"]')].filter((link) => {
+        const rect = link.getBoundingClientRect();
+        return rect.top < top || rect.bottom > bottom || rect.right > end;
+      }).length;
+    });
+    expect(outside).toBe(0);
+  });
+});
+
 test.describe('sf-readout', () => {
   test('pads digits', async ({ page }) => {
     await story(page, 'elements-sf-readout--values');

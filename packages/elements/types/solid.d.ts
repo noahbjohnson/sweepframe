@@ -88,7 +88,11 @@ declare module '@solidjs/web' {
         fill?: SfFrame['fill'];
         split?: SfFrame['split'];
         reveal?: SfFrame['reveal'];
+        collapsible?: SfFrame['collapsible'];
+        collapsed?: SfFrame['collapsed'];
+        'toggle-label'?: SfFrame['toggleLabel'];
         'upper-label'?: SfFrame['upperLabel'];
+        onToggle?: (event: Event) => void;
       };
       'sf-hook': HTMLAttributes<SfHook> & {
         orientation?: SfHook['orientation'];

@@ -95,8 +95,14 @@ declare module 'svelte/elements' {
       fill?: SfFrame['fill'];
       split?: SfFrame['split'];
       reveal?: SfFrame['reveal'];
+      collapsible?: SfFrame['collapsible'];
+      collapsed?: SfFrame['collapsed'];
+      toggleLabel?: SfFrame['toggleLabel'];
+      'toggle-label'?: SfFrame['toggleLabel'];
       upperLabel?: SfFrame['upperLabel'];
       'upper-label'?: SfFrame['upperLabel'];
+      ontoggle?: (event: Event) => void;
+      'on:toggle'?: (event: Event) => void;
     };
     'sf-hook': HTMLAttributes<SfHook> & {
       orientation?: SfHook['orientation'];

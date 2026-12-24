@@ -1323,7 +1323,7 @@
       "declarations": [
         {
           "kind": "class",
-          "description": "A frame: a side arm of navigation joined by elbows to a header bar and a footer bar,\nbounding the content. Sizes come from the frame tokens; below 36rem the side arm becomes\na rail and the elbows reduce to caps. With `fill`, the frame takes the height of its host\nand the content scrolls inside it.",
+          "description": "A frame: a side arm of navigation joined by elbows to a header bar and a footer bar,\nbounding the content. Sizes come from the frame tokens; below 36rem the side arm becomes\na rail and the elbows reduce to caps. With `fill`, the frame takes the height of its host\nand the content scrolls inside it. When collapsible, a button on the side arm collapses the\nframe to its navigation, which stays in view as a row between the two bars.",
           "name": "SfFrame",
           "cssProperties": [
             {
@@ -1355,6 +1355,10 @@
             {
               "description": "The side arm.",
               "name": "sidebar"
+            },
+            {
+              "description": "The button that collapses the frame, when collapsible.",
+              "name": "toggle"
             },
             {
               "description": "The content region.",
@@ -1472,6 +1476,41 @@
             },
             {
               "kind": "field",
+              "name": "collapsible",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Add a button to the side arm that collapses the frame to its navigation and opens it\nagain. It has no effect on a split frame.",
+              "default": "false",
+              "attribute": "collapsible",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "collapsed",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Whether a collapsible frame is collapsed to its navigation.",
+              "default": "false",
+              "attribute": "collapsed",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "toggleLabel",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "description": "Text of the collapse button. Name what it shows and hides, for example `Intro`.",
+              "default": "'Details'",
+              "attribute": "toggle-label"
+            },
+            {
+              "kind": "field",
               "name": "upperLabel",
               "privacy": "public",
               "type": {
@@ -1480,6 +1519,23 @@
               "description": "Accessible name of the upper region's side arm, when it has links.",
               "default": "'Summary sections'",
               "attribute": "upper-label"
+            },
+            {
+              "kind": "field",
+              "name": "contentId",
+              "privacy": "private",
+              "readonly": true,
+              "default": "`sf-frame-content-${++uid}`"
+            },
+            {
+              "kind": "field",
+              "name": "revealed",
+              "type": {
+                "text": "boolean"
+              },
+              "privacy": "private",
+              "default": "false",
+              "description": "Set once the frame has been collapsed or expanded, so reveal does not play again."
             },
             {
               "kind": "method",
@@ -1493,6 +1549,11 @@
                   }
                 }
               ]
+            },
+            {
+              "kind": "method",
+              "name": "toggle",
+              "privacy": "private"
             },
             {
               "kind": "method",
@@ -1520,8 +1581,23 @@
             },
             {
               "kind": "method",
+              "name": "sidebar",
+              "privacy": "private",
+              "description": "The side arm. When collapsible, the button sits on it next to the navigation landmark."
+            },
+            {
+              "kind": "method",
               "name": "main",
               "privacy": "private"
+            }
+          ],
+          "events": [
+            {
+              "name": "toggle",
+              "type": {
+                "text": "Event"
+              },
+              "description": "When the user collapses or expands the frame. A collapsible panel inside the frame fires the same event and it bubbles, so check `event.target`."
             }
           ],
           "attributes": [
@@ -1577,6 +1653,33 @@
               "description": "Light the frame's parts one after another when it first appears. Off under reduced motion.",
               "default": "false",
               "fieldName": "reveal"
+            },
+            {
+              "name": "collapsible",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Add a button to the side arm that collapses the frame to its navigation and opens it\nagain. It has no effect on a split frame.",
+              "default": "false",
+              "fieldName": "collapsible"
+            },
+            {
+              "name": "collapsed",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Whether a collapsible frame is collapsed to its navigation.",
+              "default": "false",
+              "fieldName": "collapsed"
+            },
+            {
+              "name": "toggle-label",
+              "type": {
+                "text": "string"
+              },
+              "description": "Text of the collapse button. Name what it shows and hides, for example `Intro`.",
+              "default": "'Details'",
+              "fieldName": "toggleLabel"
             },
             {
               "name": "upper-label",
