@@ -37,6 +37,30 @@ export const CustomColor = {
     html`<div style="--sf-frame-color: var(--sf-color-secondary)">${Default.render(args)}</div>`,
 };
 
+const intro = (collapsed, width) => html`
+  <sf-frame
+    collapsible
+    ?collapsed=${collapsed}
+    toggle-label="Intro"
+    style="inline-size:${width}px;max-inline-size:100%;min-block-size:24rem"
+  >
+    <h1 slot="title">Sweepframe</h1>
+    ${nav}
+    <p style="margin:0;color:var(--sf-color-neutral);text-transform:uppercase">
+      An introduction, with <a href="#more" style="color:inherit">a link</a>.
+    </p>
+  </sf-frame>
+`;
+
+/** A button on the side arm collapses the frame to its navigation. */
+export const Collapsible = { render: ({ width }) => intro(false, width) };
+
+/** Collapsed, the navigation stays in reach as a row between the two bars. */
+export const CollapsedToNav = { render: ({ width }) => intro(true, width) };
+
+/** The same below 36rem, where the navigation is a rail already. */
+export const CollapsedToNavSmall = { ...CollapsedToNav, args: { width: 320 } };
+
 /** An app shell: the frame keeps the height of its host and the content scrolls inside. */
 export const Fill = {
   render: () => html`<sf-frame fill style="block-size:26rem;max-inline-size:900px">

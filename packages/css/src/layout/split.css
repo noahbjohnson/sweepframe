@@ -14,6 +14,11 @@
     min-block-size: 32rem;
   }
 
+  /* A collapsed upper region takes only the height of its navigation. */
+  .sf-split:has(> .sf-frame--collapsed:first-child) {
+    grid-template-rows: auto minmax(0, 1fr);
+  }
+
   .sf-split > .sf-frame > .sf-frame__layout {
     --sf-frame-inner: calc(var(--sf-elbow-outer-radius) * 0.53);
 

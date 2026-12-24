@@ -60,8 +60,17 @@ declare module 'vue' {
     'sf-frame': DefineComponent<
       Props<
         SfFrame,
-        'frame' | 'navLabel' | 'landmarks' | 'fill' | 'split' | 'reveal' | 'upperLabel'
-      >
+        | 'frame'
+        | 'navLabel'
+        | 'landmarks'
+        | 'fill'
+        | 'split'
+        | 'reveal'
+        | 'collapsible'
+        | 'collapsed'
+        | 'toggleLabel'
+        | 'upperLabel'
+      > & { onToggle?: (event: Event) => void }
     >;
     'sf-hook': DefineComponent<Props<SfHook, 'orientation' | 'tone' | 'label'>>;
     'sf-meter': DefineComponent<

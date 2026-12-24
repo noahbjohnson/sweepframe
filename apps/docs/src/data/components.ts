@@ -55,6 +55,15 @@ export const entries: Entry[] = [
 </sf-frame>`,
       },
       {
+        title: 'Collapsible',
+        note: 'A button on the side arm collapses the frame to its navigation, which stays in view as a row between the bars. toggle-label names the button.',
+        html: `<sf-frame collapsible toggle-label="Intro" style="min-block-size:20rem">
+  <h2 slot="title">Operations</h2>
+  ${navBlocks}
+  <p class="sf-status">Introduction</p>
+</sf-frame>`,
+      },
+      {
         title: 'Split into two regions',
         note: 'With split, a short upper region sits above the main one on the same side arm. Its color comes from --sf-frame-upper-color.',
         html: `<sf-frame split style="min-block-size:24rem">
