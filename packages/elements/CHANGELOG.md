@@ -1,5 +1,18 @@
 # @sweepframe/elements
 
+## 0.6.0
+
+### Minor Changes
+
+- 03e928e: Add a collapsible frame. `<sf-frame collapsible>` puts a button on the side arm that collapses the frame to its navigation: the content goes, and the links stay in view as a row between the two bars. `collapsed` sets the state, `toggle-label` names the button, and `toggle` fires when the user changes it. In plain CSS, use `.sf-frame--collapsed` with a `.sf-frame__toggle` button; it also works on the upper region of an `.sf-split`.
+
+### Patch Changes
+
+- dc87ac3: Custom properties set on an element now reach inside it. `--sf-hook-arm`, `--sf-hook-bar`, `--sf-sweep-arm`, `--sf-sweep-bar`, `--sf-elbow-arm`, `--sf-elbow-bar`, `--sf-panel-color`, `--sf-callout-run` and `--sf-callout-rise` were documented but had no effect when set on the element itself.
+- Updated dependencies [03e928e]
+- Updated dependencies [dc87ac3]
+  - @sweepframe/css@0.6.0
+
 ## 0.5.0
 
 ### Minor Changes
