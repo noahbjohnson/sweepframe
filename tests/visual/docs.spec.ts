@@ -113,6 +113,22 @@ test('on a phone no page is wider than the screen, and wide demos scroll in thei
   await context.close();
 });
 
+test('every page carries a link preview with an absolute image that exists', async ({ page }) => {
+  for (const path of ['/', '/components/radial/', '/guide/controls/']) {
+    await page.goto(`${docs}${path}`);
+    const meta = (name: string) =>
+      page.locator(`meta[property="${name}"], meta[name="${name}"]`).getAttribute('content');
+    expect(await meta('og:image')).toBe('https://sweepframe.dev/social.png');
+    expect(await meta('og:url')).toBe(`https://sweepframe.dev${path}`);
+    expect(await meta('twitter:card')).toBe('summary_large_image');
+    expect(await meta('og:title')).toBeTruthy();
+    expect(await meta('og:description')).toBeTruthy();
+  }
+  const image = await page.request.get(`${docs}/social.png`);
+  expect(image.status()).toBe(200);
+  expect(image.headers()['content-type']).toContain('image/png');
+});
+
 test('a component page lists its reference from the manifest', async ({ page }) => {
   await page.goto(`${docs}/components/tabs/`);
   await expect(page.getByRole('heading', { name: 'Reference: sf-tabs' })).toBeVisible();
