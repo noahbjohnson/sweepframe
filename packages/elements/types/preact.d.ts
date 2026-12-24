@@ -96,8 +96,6 @@ declare global {
         reveal?: SfFrame['reveal'];
         collapsible?: SfFrame['collapsible'];
         collapsed?: SfFrame['collapsed'];
-        toggleLabel?: SfFrame['toggleLabel'];
-        'toggle-label'?: SfFrame['toggleLabel'];
         upperLabel?: SfFrame['upperLabel'];
         'upper-label'?: SfFrame['upperLabel'];
         onToggle?: (event: Event) => void;

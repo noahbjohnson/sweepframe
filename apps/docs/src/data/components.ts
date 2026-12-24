@@ -56,8 +56,8 @@ export const entries: Entry[] = [
       },
       {
         title: 'Collapsible',
-        note: 'A button on the side arm collapses the frame to its navigation, which stays in view as a row between the bars. toggle-label names the button.',
-        html: `<sf-frame collapsible toggle-label="Intro" style="min-block-size:20rem">
+        note: 'The title becomes a button that collapses the frame to its navigation, which stays in view as a row between the bars.',
+        html: `<sf-frame collapsible style="min-block-size:20rem">
   <h2 slot="title">Operations</h2>
   ${navBlocks}
   <p class="sf-status">Introduction</p>

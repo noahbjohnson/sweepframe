@@ -97,8 +97,6 @@ declare module 'svelte/elements' {
       reveal?: SfFrame['reveal'];
       collapsible?: SfFrame['collapsible'];
       collapsed?: SfFrame['collapsed'];
-      toggleLabel?: SfFrame['toggleLabel'];
-      'toggle-label'?: SfFrame['toggleLabel'];
       upperLabel?: SfFrame['upperLabel'];
       'upper-label'?: SfFrame['upperLabel'];
       ontoggle?: (event: Event) => void;

@@ -44,42 +44,6 @@ export class SfPanel extends LitElement {
         color: var(--sf-own-panel-color);
         white-space: nowrap;
       }
-
-      button.heading {
-        display: inline-flex;
-        align-items: center;
-        gap: 0.4em;
-        min-block-size: var(--sf-shape-target-min);
-        margin-block: calc((var(--sf-panel-rail) - var(--sf-shape-target-min)) / 2);
-        padding: 0 0.2em;
-        border: 0;
-        background: transparent;
-        cursor: pointer;
-      }
-
-      button.heading:focus-visible {
-        outline: 2px solid var(--sf-color-focus);
-        outline-offset: 2px;
-      }
-
-      .marker {
-        display: inline-block;
-        inline-size: 0;
-        block-size: 0;
-        border-block: 0.3em solid transparent;
-        border-inline-start: 0.45em solid currentcolor;
-        transition: rotate var(--sf-motion-duration-fast);
-      }
-
-      :host(:not([collapsed])) .marker {
-        rotate: 90deg;
-      }
-
-      @media (prefers-reduced-motion: reduce) {
-        .marker {
-          transition: none;
-        }
-      }
     `,
   ];
 
@@ -111,16 +75,19 @@ export class SfPanel extends LitElement {
   private renderHeading() {
     if (!this.heading) return nothing;
     if (this.collapsible) {
-      return html`<button
-        class="heading sf-bar__title"
-        part="heading"
-        id=${this.ids.heading}
-        aria-expanded=${this.collapsed ? 'false' : 'true'}
-        aria-controls=${this.ids.body}
-        @click=${this.toggle}
-      >
-        <span class="marker" aria-hidden="true"></span>${this.heading}
-      </button>`;
+      return html`<span class="heading sf-bar__title"
+        ><button
+          class="sf-bar__toggle"
+          part="heading"
+          type="button"
+          id=${this.ids.heading}
+          aria-expanded=${this.collapsed ? 'false' : 'true'}
+          aria-controls=${this.ids.body}
+          @click=${this.toggle}
+        >
+          ${this.heading}
+        </button></span
+      >`;
     }
     return html`<span class="heading sf-bar__title" part="heading" id=${this.ids.heading}>${this.heading}</span>`;
   }

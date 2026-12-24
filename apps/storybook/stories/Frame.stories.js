@@ -41,7 +41,6 @@ const intro = (collapsed, width) => html`
   <sf-frame
     collapsible
     ?collapsed=${collapsed}
-    toggle-label="Intro"
     style="inline-size:${width}px;max-inline-size:100%;min-block-size:24rem"
   >
     <h1 slot="title">Sweepframe</h1>
@@ -52,7 +51,7 @@ const intro = (collapsed, width) => html`
   </sf-frame>
 `;
 
-/** A button on the side arm collapses the frame to its navigation. */
+/** The title is a button that collapses the frame to its navigation, as on a panel. */
 export const Collapsible = { render: ({ width }) => intro(false, width) };
 
 /** Collapsed, the navigation stays in reach as a row between the two bars. */

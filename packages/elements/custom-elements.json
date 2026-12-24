@@ -1323,7 +1323,7 @@
       "declarations": [
         {
           "kind": "class",
-          "description": "A frame: a side arm of navigation joined by elbows to a header bar and a footer bar,\nbounding the content. Sizes come from the frame tokens; below 36rem the side arm becomes\na rail and the elbows reduce to caps. With `fill`, the frame takes the height of its host\nand the content scrolls inside it. When collapsible, a button on the side arm collapses the\nframe to its navigation, which stays in view as a row between the two bars.",
+          "description": "A frame: a side arm of navigation joined by elbows to a header bar and a footer bar,\nbounding the content. Sizes come from the frame tokens; below 36rem the side arm becomes\na rail and the elbows reduce to caps. With `fill`, the frame takes the height of its host\nand the content scrolls inside it. When collapsible, the title becomes a disclosure button\nthat collapses the frame to its navigation, which stays in view as a row between the bars.",
           "name": "SfFrame",
           "cssProperties": [
             {
@@ -1357,7 +1357,7 @@
               "name": "sidebar"
             },
             {
-              "description": "The button that collapses the frame, when collapsible.",
+              "description": "The button around the title that collapses the frame, when collapsible.",
               "name": "toggle"
             },
             {
@@ -1379,7 +1379,7 @@
               "name": ""
             },
             {
-              "description": "A heading shown in the header bar, at its capped end.",
+              "description": "A heading shown in the header bar, at its capped end. When collapsible, it is the label of a button, so keep links and controls out of it.",
               "name": "title"
             },
             {
@@ -1481,7 +1481,7 @@
               "type": {
                 "text": "boolean"
               },
-              "description": "Add a button to the side arm that collapses the frame to its navigation and opens it\nagain. It has no effect on a split frame.",
+              "description": "Make the title a button that collapses the frame to its navigation and opens it again.\nWithout a title there is no button, and only `collapsed` changes the state. It has no\neffect on a split frame.",
               "default": "false",
               "attribute": "collapsible",
               "reflects": true
@@ -1500,17 +1500,6 @@
             },
             {
               "kind": "field",
-              "name": "toggleLabel",
-              "privacy": "public",
-              "type": {
-                "text": "string"
-              },
-              "description": "Text of the collapse button. Name what it shows and hides, for example `Intro`.",
-              "default": "'Details'",
-              "attribute": "toggle-label"
-            },
-            {
-              "kind": "field",
               "name": "upperLabel",
               "privacy": "public",
               "type": {
@@ -1519,6 +1508,14 @@
               "description": "Accessible name of the upper region's side arm, when it has links.",
               "default": "'Summary sections'",
               "attribute": "upper-label"
+            },
+            {
+              "kind": "field",
+              "name": "titleObserver",
+              "type": {
+                "text": "MutationObserver | undefined"
+              },
+              "privacy": "private"
             },
             {
               "kind": "field",
@@ -1552,8 +1549,27 @@
             },
             {
               "kind": "method",
+              "name": "readTitle",
+              "privacy": "private",
+              "parameters": [
+                {
+                  "name": "title",
+                  "type": {
+                    "text": "Element[]"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "method",
               "name": "toggle",
               "privacy": "private"
+            },
+            {
+              "kind": "method",
+              "name": "titleBar",
+              "privacy": "private",
+              "description": "The title. When collapsible, it is a button inside a heading of the title's own level.\nBrowsers disagree on whether a heading inside a button counts, so the slotted one is\nhidden from assistive technology and the button carries its text: one heading everywhere."
             },
             {
               "kind": "method",
@@ -1582,8 +1598,7 @@
             {
               "kind": "method",
               "name": "sidebar",
-              "privacy": "private",
-              "description": "The side arm. When collapsible, the button sits on it next to the navigation landmark."
+              "privacy": "private"
             },
             {
               "kind": "method",
@@ -1659,7 +1674,7 @@
               "type": {
                 "text": "boolean"
               },
-              "description": "Add a button to the side arm that collapses the frame to its navigation and opens it\nagain. It has no effect on a split frame.",
+              "description": "Make the title a button that collapses the frame to its navigation and opens it again.\nWithout a title there is no button, and only `collapsed` changes the state. It has no\neffect on a split frame.",
               "default": "false",
               "fieldName": "collapsible"
             },
@@ -1671,15 +1686,6 @@
               "description": "Whether a collapsible frame is collapsed to its navigation.",
               "default": "false",
               "fieldName": "collapsed"
-            },
-            {
-              "name": "toggle-label",
-              "type": {
-                "text": "string"
-              },
-              "description": "Text of the collapse button. Name what it shows and hides, for example `Intro`.",
-              "default": "'Details'",
-              "fieldName": "toggleLabel"
             },
             {
               "name": "upper-label",

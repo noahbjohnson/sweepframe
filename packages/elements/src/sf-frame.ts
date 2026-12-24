@@ -7,11 +7,11 @@ let uid = 0;
  * A frame: a side arm of navigation joined by elbows to a header bar and a footer bar,
  * bounding the content. Sizes come from the frame tokens; below 36rem the side arm becomes
  * a rail and the elbows reduce to caps. With `fill`, the frame takes the height of its host
- * and the content scrolls inside it. When collapsible, a button on the side arm collapses the
- * frame to its navigation, which stays in view as a row between the two bars.
+ * and the content scrolls inside it. When collapsible, the title becomes a disclosure button
+ * that collapses the frame to its navigation, which stays in view as a row between the bars.
  *
  * @slot - The frame's content.
- * @slot title - A heading shown in the header bar, at its capped end.
+ * @slot title - A heading shown in the header bar, at its capped end. When collapsible, it is the label of a button, so keep links and controls out of it.
  * @slot nav - Navigation items for the side arm, usually `a.sf-block` elements.
  * @slot header - Extra header bar segments, between the first segment and the title.
  * @slot footer - Extra footer bar segments, before the end cap.
@@ -21,7 +21,7 @@ let uid = 0;
  * @csspart elbow-bottom - The bottom elbow.
  * @csspart header - The header bar.
  * @csspart sidebar - The side arm.
- * @csspart toggle - The button that collapses the frame, when collapsible.
+ * @csspart toggle - The button around the title that collapses the frame, when collapsible.
  * @csspart content - The content region.
  * @csspart footer - The footer bar.
  *
@@ -46,9 +46,10 @@ export class SfFrame extends LitElement {
     reveal: { type: Boolean, reflect: true },
     collapsible: { type: Boolean, reflect: true },
     collapsed: { type: Boolean, reflect: true },
-    toggleLabel: { type: String, attribute: 'toggle-label' },
     upperLabel: { type: String, attribute: 'upper-label' },
     hasTitle: { state: true },
+    titleLevel: { state: true },
+    titleText: { state: true },
   };
 
   static override styles = [
@@ -169,17 +170,20 @@ export class SfFrame extends LitElement {
   /** Light the frame's parts one after another when it first appears. Off under reduced motion. */
   declare reveal: boolean;
   /**
-   * Add a button to the side arm that collapses the frame to its navigation and opens it
-   * again. It has no effect on a split frame.
+   * Make the title a button that collapses the frame to its navigation and opens it again.
+   * Without a title there is no button, and only `collapsed` changes the state. It has no
+   * effect on a split frame.
    */
   declare collapsible: boolean;
   /** Whether a collapsible frame is collapsed to its navigation. */
   declare collapsed: boolean;
-  /** Text of the collapse button. Name what it shows and hides, for example `Intro`. */
-  declare toggleLabel: string;
   /** Accessible name of the upper region's side arm, when it has links. */
   declare upperLabel: string;
   declare hasTitle: boolean;
+  /** Level of the heading in the title slot, or 0 when the title is not a heading. */
+  declare titleLevel: number;
+  declare titleText: string;
+  private titleObserver?: MutationObserver;
 
   private readonly contentId = `sf-frame-content-${++uid}`;
   /** Set once the frame has been collapsed or expanded, so reveal does not play again. */
@@ -194,9 +198,10 @@ export class SfFrame extends LitElement {
     this.reveal = false;
     this.collapsible = false;
     this.collapsed = false;
-    this.toggleLabel = 'Details';
     this.upperLabel = 'Summary sections';
     this.hasTitle = false;
+    this.titleLevel = 0;
+    this.titleText = '';
   }
 
   override willUpdate(changed: Map<string, unknown>) {
@@ -212,8 +217,25 @@ export class SfFrame extends LitElement {
   }
 
   private onTitleSlotChange(event: Event) {
-    const slot = event.target as HTMLSlotElement;
-    this.hasTitle = slot.assignedNodes({ flatten: true }).length > 0;
+    const title = (event.target as HTMLSlotElement).assignedElements({ flatten: true });
+    this.hasTitle = title.length > 0;
+    this.readTitle(title);
+    // The button's name is a copy of the title, so it has to follow the title's text.
+    this.titleObserver?.disconnect();
+    this.titleObserver = new MutationObserver(() => this.readTitle(title));
+    for (const element of title) {
+      this.titleObserver.observe(element, { childList: true, characterData: true, subtree: true });
+    }
+  }
+
+  private readTitle(title: Element[]) {
+    this.titleText = title.map((element) => element.textContent?.trim()).join(' ');
+    const heading = title.find((element) =>
+      element.matches('h1, h2, h3, h4, h5, h6, [role="heading"]'),
+    );
+    const level =
+      heading?.getAttribute('aria-level') ?? heading?.localName.match(/^h([1-6])$/)?.[1];
+    this.titleLevel = heading ? Number(level ?? 2) : 0;
   }
 
   private toggle() {
@@ -221,14 +243,41 @@ export class SfFrame extends LitElement {
     this.dispatchEvent(new Event('toggle', { bubbles: true, composed: true }));
   }
 
+  /**
+   * The title. When collapsible, it is a button inside a heading of the title's own level.
+   * Browsers disagree on whether a heading inside a button counts, so the slotted one is
+   * hidden from assistive technology and the button carries its text: one heading everywhere.
+   */
+  private titleBar() {
+    const slot = html`<slot name="title" @slotchange=${this.onTitleSlotChange}></slot>`;
+    if (!this.collapsible || this.split) {
+      return html`<span class="sf-bar__title" ?hidden=${!this.hasTitle}>${slot}</span>`;
+    }
+    return html`<span
+      class="sf-bar__title"
+      role=${this.titleLevel ? 'heading' : nothing}
+      aria-level=${this.titleLevel || nothing}
+      ?hidden=${!this.hasTitle}
+      ><button
+        class="sf-bar__toggle"
+        part="toggle"
+        type="button"
+        aria-expanded=${this.collapsed ? 'false' : 'true'}
+        aria-label=${this.titleText || nothing}
+        aria-controls=${this.contentId}
+        @click=${this.toggle}
+      >
+        <span aria-hidden=${this.titleText ? 'true' : nothing}>${slot}</span>
+      </button></span
+    >`;
+  }
+
   private header() {
     return html`<div class="sf-frame__elbow sf-frame__elbow--top" part="elbow-top"></div>
       <div class="sf-frame__header sf-bar" part="header" role=${this.landmarks ? 'banner' : nothing}>
         <span class="sf-bar__segment"></span>
         <slot name="header"></slot>
-        <span class="sf-bar__title" ?hidden=${!this.hasTitle}>
-          <slot name="title" @slotchange=${this.onTitleSlotChange}></slot>
-        </span>
+        ${this.titleBar()}
         <span class="sf-bar__cap"></span>
       </div>`;
   }
@@ -252,26 +301,10 @@ export class SfFrame extends LitElement {
       </div>`;
   }
 
-  /** The side arm. When collapsible, the button sits on it next to the navigation landmark. */
   private sidebar() {
-    if (!this.collapsible || this.split) {
-      return html`<nav class="sf-frame__sidebar" part="sidebar" aria-label=${this.navLabel}>
-        <slot name="nav"></slot>
-      </nav>`;
-    }
-    return html`<div class="sf-frame__sidebar" part="sidebar">
-      <nav aria-label=${this.navLabel}><slot name="nav"></slot></nav>
-      <button
-        class="sf-block sf-frame__toggle"
-        part="toggle"
-        type="button"
-        aria-expanded=${this.collapsed ? 'false' : 'true'}
-        aria-controls=${this.contentId}
-        @click=${this.toggle}
-      >
-        ${this.toggleLabel}
-      </button>
-    </div>`;
+    return html`<nav class="sf-frame__sidebar" part="sidebar" aria-label=${this.navLabel}>
+      <slot name="nav"></slot>
+    </nav>`;
   }
 
   private main() {
