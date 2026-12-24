@@ -98,7 +98,7 @@
     padding-block: var(--sf-segment-gap);
   }
 
-  /* A nav inside the side arm, next to the collapse button: its items lie on the arm. */
+  /* A nav inside the side arm, next to other blocks: its items lie on the arm. */
   .sf-frame__sidebar > nav {
     display: contents;
   }
@@ -110,48 +110,6 @@
 
   .sf-frame__spacer {
     flex-grow: 4;
-  }
-
-  /*
-   * The button that collapses the frame: a block on the side arm, after the navigation.
-   * It is a button with aria-expanded, and its marker points down while the frame is open.
-   */
-  .sf-frame__toggle {
-    flex: 0 0 auto;
-    gap: 0.4em;
-    min-block-size: max(var(--sf-control-height), var(--sf-shape-target-min));
-    border: 0;
-    background: var(--sf-color-neutral);
-    color: var(--sf-color-on-neutral);
-    font-family: inherit;
-    cursor: pointer;
-  }
-
-  .sf-frame__toggle::before {
-    content: "";
-    border-block: 0.3em solid transparent;
-    border-inline-start: 0.45em solid currentcolor;
-    margin-block-end: 0.2em;
-    transition: rotate var(--sf-motion-duration-fast);
-  }
-
-  .sf-frame__toggle[aria-expanded="true"]::before {
-    rotate: 90deg;
-  }
-
-  .sf-frame__toggle[aria-expanded="true"]:dir(rtl)::before {
-    rotate: -90deg;
-  }
-
-  .sf-frame__toggle:focus-visible {
-    outline: 2px solid var(--sf-color-focus);
-    outline-offset: 2px;
-  }
-
-  @media (prefers-reduced-motion: reduce) {
-    .sf-frame__toggle::before {
-      transition: none;
-    }
   }
 
   .sf-frame__content {
@@ -192,6 +150,7 @@
   /*
    * Collapsed to its navigation: the content goes, and the items of the side arm lie in a
    * row between the two bars, still in reach. The row wraps when the items need more room.
+   * The button for it is the title in the header bar, a .sf-bar__toggle as on a panel.
    */
   .sf-frame--collapsed,
   .sf-frame--collapsed > .sf-frame__layout {

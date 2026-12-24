@@ -151,7 +151,7 @@ test.describe('sf-frame collapsible', () => {
     await page.setViewportSize({ width: 1100, height: 700 });
     await story(page, 'elements-sf-frame--collapsible');
     const frame = page.locator('sf-frame');
-    const toggle = page.getByRole('button', { name: 'Intro' });
+    const toggle = page.getByRole('button', { name: 'Sweepframe' });
     const link = page.getByRole('link', { name: 'Sensors' });
     const content = page.getByRole('link', { name: 'a link' });
     const height = async () => (await frame.boundingBox())?.height ?? 0;
@@ -183,7 +183,7 @@ test.describe('sf-frame collapsible', () => {
       });
       target.collapsed = true;
     });
-    const toggle = page.getByRole('button', { name: 'Intro' });
+    const toggle = page.getByRole('button', { name: 'Sweepframe' });
     await expect(toggle).toHaveAttribute('aria-expanded', 'false');
     await expect(frame).not.toHaveAttribute('data-log');
     await toggle.click();
@@ -214,6 +214,55 @@ test.describe('sf-frame collapsible', () => {
       }).length;
     });
     expect(outside).toBe(0);
+  });
+
+  test('has its button in the title, which stays a heading, and only links on the arm', async ({
+    page,
+  }) => {
+    for (const width of [1100, 390]) {
+      await page.setViewportSize({ width, height: 700 });
+      await story(page, 'elements-sf-frame--collapsible');
+      const heading = page.locator('sf-frame .sf-bar__title');
+      await expect(heading).toHaveRole('heading');
+      await expect(heading).toHaveAttribute('aria-level', '1');
+      await expect(heading.getByRole('button', { name: 'Sweepframe' })).toBeVisible();
+      // The slotted heading is hidden from assistive technology, so there is one, not two.
+      // Role locators do not follow aria-hidden through a slot, so look at the markup.
+      await expect(heading.locator('[aria-hidden="true"] > slot[name="title"]')).toHaveCount(1);
+      const inside = await page.locator('sf-frame').evaluate((frame) => {
+        const root = frame.shadowRoot as ShadowRoot;
+        const box = (selector: string) =>
+          (root.querySelector(selector) as Element).getBoundingClientRect();
+        const bar = box('.sf-frame__header');
+        const button = box('[part="toggle"]');
+        return {
+          centered: Math.abs(bar.top + bar.bottom - button.top - button.bottom) < 1,
+          tall: button.height >= 24,
+          onArm: root.querySelectorAll('.sf-frame__sidebar button').length,
+        };
+      });
+      expect(inside, `${width}px`).toEqual({ centered: true, tall: true, onArm: 0 });
+    }
+  });
+
+  test('keeps the button named after a title that changes', async ({ page }) => {
+    await story(page, 'elements-sf-frame--collapsible');
+    await page.locator('sf-frame h1').evaluate((title) => {
+      title.textContent = 'Archive';
+    });
+    await expect(page.getByRole('button', { name: 'Archive' })).toBeVisible();
+  });
+
+  test('without a title has no button, and collapses from script only', async ({ page }) => {
+    await story(page, 'elements-sf-frame--collapsible');
+    const frame = page.locator('sf-frame');
+    await frame.evaluate((el) => el.querySelector('[slot="title"]')?.remove());
+    await expect(frame.getByRole('button')).toHaveCount(0);
+    await frame.evaluate((el) => {
+      (el as HTMLElement & { collapsed: boolean }).collapsed = true;
+    });
+    await expect(page.getByRole('link', { name: 'a link' })).toBeHidden();
+    await expect(page.getByRole('link', { name: 'Sensors' })).toBeVisible();
   });
 });
 

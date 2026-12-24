@@ -28,6 +28,57 @@
     white-space: nowrap;
   }
 
+  /*
+   * A title that shows and hides something: a button inside .sf-bar__title, with
+   * aria-expanded. It takes the title's lettering, and its marker points down while open.
+   * On a bar thinner than the smallest target it reaches past the bar's edges equally.
+   */
+  .sf-bar__toggle {
+    display: flex;
+    align-items: center;
+    gap: 0.4em;
+    min-block-size: var(--sf-shape-target-min);
+    margin-block: calc(
+      (var(--sf-bar-thickness) - max(var(--sf-bar-thickness), var(--sf-shape-target-min))) / 2
+    );
+    margin-inline: 0;
+    padding: 0 0.2em;
+    border: 0;
+    background: transparent;
+    color: inherit;
+    font: inherit;
+    letter-spacing: inherit;
+    text-transform: inherit;
+    white-space: inherit;
+    cursor: pointer;
+  }
+
+  .sf-bar__toggle::before {
+    content: "";
+    border-block: 0.3em solid transparent;
+    border-inline-start: 0.45em solid currentcolor;
+    transition: rotate var(--sf-motion-duration-fast);
+  }
+
+  .sf-bar__toggle[aria-expanded="true"]::before {
+    rotate: 90deg;
+  }
+
+  .sf-bar__toggle[aria-expanded="true"]:dir(rtl)::before {
+    rotate: -90deg;
+  }
+
+  .sf-bar__toggle:focus-visible {
+    outline: 2px solid var(--sf-color-focus);
+    outline-offset: 2px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .sf-bar__toggle::before {
+      transition: none;
+    }
+  }
+
   /* A half disc whose diameter is the bar, extended to about 0.7 B. */
   .sf-bar__cap {
     flex: 0 0 auto;

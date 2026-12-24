@@ -68,7 +68,6 @@ declare module 'vue' {
         | 'reveal'
         | 'collapsible'
         | 'collapsed'
-        | 'toggleLabel'
         | 'upperLabel'
       > & { onToggle?: (event: Event) => void }
     >;

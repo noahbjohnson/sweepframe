@@ -90,7 +90,6 @@ declare module '@solidjs/web' {
         reveal?: SfFrame['reveal'];
         collapsible?: SfFrame['collapsible'];
         collapsed?: SfFrame['collapsed'];
-        'toggle-label'?: SfFrame['toggleLabel'];
         'upper-label'?: SfFrame['upperLabel'];
         onToggle?: (event: Event) => void;
       };
